@@ -89,7 +89,7 @@
 .map{margin-top:40px}
 
 /* contact */
-.contact{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.contact{display:block}
 .big{font-size:clamp(34px,4.4vw,52px);font-weight:800;letter-spacing:-.03em;line-height:1.05;text-decoration:none;display:inline-block}
 .big:hover{color:var(--red)}
 .cl{margin-top:26px;display:grid;gap:14px}
@@ -117,6 +117,15 @@ details.pay[open] summary::after{content:"–"}
 .copy-btn{border:1.5px solid var(--red);background:#fff;color:var(--red);font-family:inherit;font-weight:700;font-size:14px;padding:7px 14px;border-radius:999px;cursor:pointer;flex:0 0 auto}
 .copy-btn.ok{background:#1a9e57;border-color:#1a9e57;color:#fff}
 .note{font-size:15px;color:#8A1016;background:var(--blush);border-radius:12px;padding:12px 14px;margin:6px 0 14px}
+
+/* payment section */
+#payment{background:var(--blush)}
+.paygrid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:start}
+.pm{background:#fff;border-radius:20px;padding:24px 24px 18px;border:1.5px solid var(--line)}
+.pm h3{font-size:22px;font-weight:700;margin-bottom:6px}
+.steps{padding-left:20px;display:grid;gap:8px;margin-top:6px}
+.after{margin-top:28px;font-size:17px}
+@media (max-width:900px){.paygrid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -127,6 +136,7 @@ details.pay[open] summary::after{content:"–"}
     <nav aria-label="Main">
       <a href="products.html">Products</a>
       <a href="#offices">Offices</a>
+      <a href="#payment">Payment</a>
       <a href="#contact">Contact</a>
     </nav>
     <a class="call" href="tel:+201095033737">Call 01095033737</a>
@@ -228,16 +238,39 @@ details.pay[open] summary::after{content:"–"}
         </div>
       </div>
 
-      <details class="pay" id="payment">
-        <summary>Payment details <span>Vodafone Cash, CIB, InstaPay</span></summary>
-        <div class="pr"><div class="t"><div class="k">Vodafone Cash</div><div class="v">01000069431</div></div><button class="copy-btn" data-copy="01000069431">Copy</button></div>
-        <div class="pr"><div class="t"><div class="k">Vodafone Cash</div><div class="v">01036315989</div></div><button class="copy-btn" data-copy="01036315989">Copy</button></div>
-        <div class="pr"><div class="t"><div class="k">Vodafone Cash</div><div class="v">01022874520</div></div><button class="copy-btn" data-copy="01022874520">Copy</button></div>
-        <p class="note">Vodafone Cash transfers carry a 1% fee. To pay EGP 1,000, send EGP 1,010.</p>
-        <div class="pr"><div class="t"><div class="k">CIB account number</div><div class="v">100069957093</div></div><button class="copy-btn" data-copy="100069957093">Copy</button></div>
-        <div class="pr"><div class="t"><div class="k">Beneficiary name, exactly as registered with the bank</div><div class="v" lang="ar">شركة بليزا فارما لمستحضرات التجميل والمكملات الغذائية</div></div><button class="copy-btn" data-copy="شركة بليزا فارما لمستحضرات التجميل والمكملات الغذائية">Copy</button></div>
-        <p class="note">InstaPay: open the app, choose Send Money, then Bank Account, select CIB and enter the account number and beneficiary name.</p>
-      </details>
+    </div>
+  </section>
+  <section id="payment">
+    <div class="wrap">
+      <div class="head">
+        <h2>Payment methods</h2>
+        <p>Pay your invoice by Vodafone Cash, bank transfer to our CIB account, or InstaPay.</p>
+      </div>
+      <div class="paygrid">
+        <div class="pm">
+          <h3>Vodafone Cash</h3>
+          <div class="pr"><div class="t"><div class="v">01000069431</div></div><button class="copy-btn" data-copy="01000069431">Copy</button></div>
+          <div class="pr"><div class="t"><div class="v">01036315989</div></div><button class="copy-btn" data-copy="01036315989">Copy</button></div>
+          <div class="pr"><div class="t"><div class="v">01022874520</div></div><button class="copy-btn" data-copy="01022874520">Copy</button></div>
+          <p class="note">A 1% transfer fee applies. To pay EGP 1,000, send EGP 1,010.</p>
+        </div>
+        <div class="pm">
+          <h3>Bank transfer — CIB</h3>
+          <div class="pr"><div class="t"><div class="k">Account number</div><div class="v">100069957093</div></div><button class="copy-btn" data-copy="100069957093">Copy</button></div>
+          <div class="pr"><div class="t"><div class="k">Beneficiary name, exactly as registered with the bank</div><div class="v" lang="ar">شركة بليزا فارما لمستحضرات التجميل والمكملات الغذائية</div></div><button class="copy-btn" data-copy="شركة بليزا فارما لمستحضرات التجميل والمكملات الغذائية">Copy</button></div>
+          <div class="pr"><div class="t"><div class="k">Bank</div><div class="v">Commercial International Bank (CIB)</div></div></div>
+        </div>
+        <div class="pm">
+          <h3>InstaPay</h3>
+          <ol class="steps">
+            <li>Open the InstaPay app and choose <b>Send Money</b>.</li>
+            <li>Choose <b>Bank Account</b> and select <b>CIB</b>.</li>
+            <li>Enter account number <b>100069957093</b> and the beneficiary name shown under bank transfer.</li>
+          </ol>
+          <button class="copy-btn" data-copy="100069957093" style="margin-top:14px">Copy account number</button>
+        </div>
+      </div>
+      <p class="after">After paying, send a screenshot of the transfer to <a href="https://wa.me/201095033737">01095033737 on WhatsApp</a> so we can confirm your payment.</p>
     </div>
   </section>
 </main>
