@@ -1,17 +1,18 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Bellezza Pharma | Contact Us</title>
-<meta name="description" content="Bellezza Pharma (بليزا فارما) — Egyptian cosmetics and food-supplements company since 2015, with offices in Giza, Tanta and Sohag. Phone numbers, payment methods, addresses and our full product and price list.">
+<title>Bellezza Pharma — Cosmetics &amp; Food Supplements, Egypt</title>
+<meta name="description" content="Bellezza Pharma (بليزا فارما) is an Egyptian cosmetics and food-supplements company founded in 2015, supplying pharmacies and cosmetics shops from offices in Giza, Tanta and Sohag. Brands include Pedro, Suez, Baby Locca, Norgin, Sevapure and Colors Lab.">
 <link rel="canonical" href="https://bellezzapharma.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Bellezza Pharma">
-<meta property="og:description" content="Cosmetics & food supplements since 2015 — Giza · Tanta · Sohag, Egypt">
+<meta property="og:description" content="Cosmetics and food supplements for Egyptian pharmacies and cosmetics shops, since 2015.">
 <meta property="og:url" content="https://bellezzapharma.github.io/">
 <meta property="og:image" content="https://bellezzapharma.github.io/assets/logo.png">
 <meta property="og:locale" content="en_US">
+<meta name="theme-color" content="#E3141B">
 <link rel="icon" href="assets/logo.png">
 <script type="application/ld+json">
 {
@@ -41,146 +42,220 @@
 }
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
 <style>
-:root{--red:#E3141B;--ink:#1d1d1f;--muted:#6b6b70;--line:#eee;--bg:#f6f4f4}
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--ink);
- padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);-webkit-tap-highlight-color:transparent}
-.wrap{max-width:460px;margin:0 auto;padding:18px 16px 40px}
-.hero{background:#fff;border-radius:22px;padding:22px 20px 18px;text-align:center;position:relative;overflow:hidden;box-shadow:0 2px 14px rgba(0,0,0,.05)}
-.hero::after{content:"";position:absolute;right:-40px;bottom:-60px;width:220px;height:120px;background:var(--red);opacity:.07;border-radius:50%;transform:rotate(12deg)}
-.hero img{width:78%;max-width:300px;height:auto;display:block;margin:0 auto}
-.hero p{color:var(--muted);font-size:14px;margin-top:8px}
-.cta{display:block;margin-top:14px;background:var(--red);color:#fff;text-align:center;text-decoration:none;font-weight:700;font-size:15px;padding:13px;border-radius:14px}
-h2{font-size:14px;color:var(--muted);font-weight:700;margin:24px 6px 10px}
-.social{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.soc{background:#fff;border-radius:16px;padding:14px 4px 10px;text-align:center;text-decoration:none;color:var(--ink);font-size:12px;font-weight:600;box-shadow:0 1px 6px rgba(0,0,0,.04)}
-.soc .ic{width:42px;height:42px;border-radius:12px;margin:0 auto 6px;display:grid;place-items:center;color:#fff}
-.soc svg{width:22px;height:22px;fill:currentColor}
-.card{background:#fff;border-radius:18px;box-shadow:0 1px 6px rgba(0,0,0,.04);overflow:hidden}
-.row{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
-.row:last-child{border-bottom:0}
-.row .ic{flex:0 0 40px;height:40px;border-radius:12px;display:grid;place-items:center;background:#fdecec;color:var(--red)}
-.row .ic svg{width:20px;height:20px;fill:currentColor}
-.row .tx{flex:1;min-width:0}
-.row .lb{font-size:12px;color:var(--muted)}
-.row .vl{font-size:16px;font-weight:700;word-break:break-word}
-.row .vl.txt{font-size:14px;font-weight:600;line-height:1.6}
-.row .vl.ar{direction:rtl;text-align:left;unicode-bidi:plaintext;font-size:14px;font-weight:700;line-height:1.6}
-.btn{flex:0 0 auto;border:0;background:var(--red);color:#fff;font-family:inherit;font-weight:700;font-size:13px;padding:8px 14px;border-radius:10px;cursor:pointer;text-decoration:none}
-.btn.ok{background:#1a9e57}
-.btn.ghost{background:#fdecec;color:var(--red)}
-.pay .ic{background:#fff1f1}
-.vf{background:#E60000!important;color:#fff!important}
-.cib{background:#003B71!important;color:#fff!important;font-weight:800;font-size:11px}
-.note{font-size:12.5px;color:#a3141a;line-height:1.7}
-.br{font-size:15px;font-weight:700;color:var(--red)}
-.foot{text-align:center;color:var(--muted);font-size:12px;margin-top:26px;line-height:1.8}
+/* hero */
+.hero{padding:0;border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;min-height:560px}
+.hero .copy{padding:80px 56px 80px 0;display:flex;flex-direction:column;justify-content:center}
+.hero h1{font-size:clamp(40px,5.6vw,68px);line-height:1.02;font-weight:800;letter-spacing:-.035em}
+.hero .lede{font-size:19px;color:var(--grey);margin:22px 0 34px;max-width:30em}
+.hero .acts{display:flex;gap:12px;flex-wrap:wrap}
+.hero .brands{background:var(--wine);color:#fff;padding:56px 48px;display:flex;flex-direction:column;justify-content:center;margin-right:calc(-1 * max(24px, (100vw - var(--max)) / 2 + 24px))}
+.hero .brands p{color:#F0C9CC;font-size:15px;margin-bottom:18px}
+.hero .brands ul{list-style:none}
+.hero .brands li{font-size:clamp(30px,3.6vw,46px);font-weight:700;line-height:1.18;letter-spacing:-.02em}
+.hero .brands li a{text-decoration:none}
+.hero .brands li a:hover{color:#FF8A8F}
+@media (max-width:900px){
+  .hero .wrap{grid-template-columns:1fr;min-height:0}
+  .hero .copy{padding:56px 0 44px}
+  .hero .brands{margin:0 -24px;padding:40px 24px}
+}
+
+/* about line */
+.about{padding:56px 0;background:var(--blush)}
+.about p{font-size:clamp(20px,2.4vw,26px);line-height:1.45;max-width:46em;font-weight:600;letter-spacing:-.01em}
+
+/* product lines */
+.lines{border-top:2px solid var(--ink)}
+.ln{display:grid;grid-template-columns:240px 1fr auto;gap:8px 32px;align-items:baseline;padding:24px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.ln:hover h3{color:var(--red)}
+.ln h3{font-size:26px;font-weight:700;letter-spacing:-.015em}
+.ln .what{color:var(--grey)}
+.ln .price{font-weight:600;white-space:nowrap}
+@media (max-width:700px){.ln{grid-template-columns:1fr auto}.ln .what{grid-column:1/-1;order:3}}
+.more{margin-top:32px}
+
+/* offices */
+#offices{background:var(--blush)}
+.offices{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.office h3{font-size:22px;font-weight:700;margin-bottom:2px}
+.office .region{color:var(--red);font-weight:600;font-size:15px;margin-bottom:12px}
+.office address{font-style:normal;color:var(--ink)}
+@media (max-width:800px){.offices{grid-template-columns:1fr;gap:28px}}
+.map{margin-top:40px}
+
+/* contact */
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.big{font-size:clamp(34px,4.4vw,52px);font-weight:800;letter-spacing:-.03em;line-height:1.05;text-decoration:none;display:inline-block}
+.big:hover{color:var(--red)}
+.cl{margin-top:26px;display:grid;gap:14px}
+.cl .k{color:var(--grey);font-size:14px}
+.cl .v{font-weight:600;font-size:18px}
+.socials{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+.socials a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;border:1.5px solid var(--line);padding:10px 16px;border-radius:999px}
+.socials a:hover{border-color:var(--red);color:var(--red)}
+.socials svg{width:18px;height:18px;fill:currentColor}
+@media (max-width:800px){.contact{grid-template-columns:1fr;gap:40px}}
+
+/* payment */
+details.pay{border:1.5px solid var(--line);border-radius:18px;padding:0 24px;background:#fff}
+details.pay[open]{border-color:var(--ink)}
+details.pay summary{cursor:pointer;list-style:none;padding:22px 0;font-weight:700;font-size:20px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+details.pay summary::-webkit-details-marker{display:none}
+details.pay summary span{color:var(--grey);font-weight:500;font-size:15px}
+details.pay summary::after{content:"+";font-size:28px;font-weight:400;color:var(--red);line-height:1}
+details.pay[open] summary::after{content:"–"}
+.pr{display:flex;align-items:center;gap:16px;padding:14px 0;border-top:1px solid var(--line)}
+.pr .t{flex:1;min-width:0}
+.pr .k{font-size:14px;color:var(--grey)}
+.pr .v{font-weight:700;font-size:19px;word-break:break-word}
+.pr .v[lang=ar]{font-size:17px;direction:rtl;unicode-bidi:plaintext}
+.copy-btn{border:1.5px solid var(--red);background:#fff;color:var(--red);font-family:inherit;font-weight:700;font-size:14px;padding:7px 14px;border-radius:999px;cursor:pointer;flex:0 0 auto}
+.copy-btn.ok{background:#1a9e57;border-color:#1a9e57;color:#fff}
+.note{font-size:15px;color:#8A1016;background:var(--blush);border-radius:12px;padding:12px 14px;margin:6px 0 14px}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <div class="hero">
-    <img src="assets/logo.png" alt="Bellezza Pharma — Inspire Confidence">
-    <p>Reach us from anywhere</p>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="./" aria-label="Bellezza Pharma home"><img src="assets/logo.png" alt="Bellezza Pharma" width="74" height="46"></a>
+    <nav aria-label="Main">
+      <a href="products.html">Products</a>
+      <a href="#offices">Offices</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="call" href="tel:+201095033737">Call 01095033737</a>
   </div>
+</header>
 
-  <a class="cta" href="products.html">🛍️ Our Products &amp; Prices</a>
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="copy">
+        <h1>Hair, skin and wellness care, made for Egyptian pharmacies.</h1>
+        <p class="lede">Bellezza Pharma has supplied cosmetics and food supplements to pharmacies and beauty shops since 2015, from offices in Giza, Tanta and Sohag.</p>
+        <div class="acts">
+          <a class="btn" href="products.html">See products and prices</a>
+          <a class="btn line" href="#contact">Contact us</a>
+        </div>
+      </div>
+      <div class="brands">
+        <p>Our brands</p>
+        <ul>
+          <li><a href="products.html#pedro">Pedro</a></li>
+          <li><a href="products.html#suez">Suez</a></li>
+          <li><a href="products.html#baby-locca">Baby Locca</a></li>
+          <li><a href="products.html#norgin">Norgin</a></li>
+          <li><a href="products.html#sevapure">Sevapure</a></li>
+          <li><a href="products.html#colors-lab">Colors Lab</a></li>
+          <li><a href="products.html#supplements">Bellezza Supplements</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
 
-  <h2>Follow us</h2>
-  <div class="social">
-    <a class="soc" href="https://www.facebook.com/share/1CLthyuSmF/" target="_blank" rel="noopener">
-      <div class="ic" style="background:#1877F2"><svg viewBox="0 0 24 24"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.5 1.6-1.5h1.7V4.4c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.1v2.4H7.7V14h2.7v8h3.1z"/></svg></div>Facebook</a>
-    <a class="soc" href="https://www.instagram.com/bellezzapharma" target="_blank" rel="noopener">
-      <div class="ic" style="background:linear-gradient(45deg,#F58529,#DD2A7B,#8134AF)"><svg viewBox="0 0 24 24"><path d="M12 7.3a4.7 4.7 0 1 0 0 9.4 4.7 4.7 0 0 0 0-9.4zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm6-7.9a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0zM12 4.6c2.4 0 2.7 0 3.6.1 2.4.1 3.6 1.3 3.7 3.7.1.9.1 1.2.1 3.6s0 2.7-.1 3.6c-.1 2.4-1.3 3.6-3.7 3.7-.9.1-1.2.1-3.6.1s-2.7 0-3.6-.1c-2.4-.1-3.6-1.3-3.7-3.7-.1-.9-.1-1.2-.1-3.6s0-2.7.1-3.6c.1-2.4 1.3-3.6 3.7-3.7.9-.1 1.2-.1 3.6-.1zM12 3c-2.4 0-2.8 0-3.7.1C5 3.2 3.2 5 3.1 8.3 3 9.2 3 9.6 3 12s0 2.8.1 3.7c.1 3.3 1.9 5.1 5.2 5.2.9.1 1.3.1 3.7.1s2.8 0 3.7-.1c3.3-.1 5.1-1.9 5.2-5.2.1-.9.1-1.3.1-3.7s0-2.8-.1-3.7C20.8 5 19 3.2 15.7 3.1 14.8 3 14.4 3 12 3z"/></svg></div>Instagram</a>
-    <a class="soc" href="https://www.tiktok.com/@bellezza.pharma" target="_blank" rel="noopener">
-      <div class="ic" style="background:#111"><svg viewBox="0 0 24 24"><path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-1.8-2.5V9.7a5.7 5.7 0 1 0 4.9 5.7V9.1a7.3 7.3 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.2-1.6z"/></svg></div>TikTok</a>
-    <a class="soc" href="mailto:Bellezzapharma@gmail.com">
-      <div class="ic" style="background:var(--red)"><svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4.2-8 5-8-5V6l8 5 8-5v2.2z"/></svg></div>Email</a>
+  <section class="about">
+    <div class="wrap">
+      <p>We develop and market 33 products across hair care, skin and sun care, oral care, deodorants, cosmetics and food supplements. Our sales teams visit pharmacies and cosmetics shops across Greater Cairo, the Delta and Upper Egypt.</p>
+    </div>
+  </section>
+
+  <section id="lines">
+    <div class="wrap">
+      <div class="head">
+        <h2>Product lines</h2>
+        <p>Consumer prices in Egyptian pounds, updated December 2026.</p>
+      </div>
+      <div class="lines">
+        <a class="ln" href="products.html#pedro"><h3>Pedro</h3><span class="what">Hair serum and shampoo, lightening cream, mouth spray and feminine wash</span><span class="price">6 products, EGP 79–280</span></a>
+        <a class="ln" href="products.html#suez"><h3>Suez</h3><span class="what">Skin emollient cream</span><span class="price">2 sizes, EGP 78–110</span></a>
+        <a class="ln" href="products.html#baby-locca"><h3>Baby Locca</h3><span class="what">Baby spray</span><span class="price">2 sizes, EGP 60–75</span></a>
+        <a class="ln" href="products.html#norgin"><h3>Norgin</h3><span class="what">Sun block</span><span class="price">2 sizes, EGP 200–400</span></a>
+        <a class="ln" href="products.html#sevapure"><h3>Sevapure</h3><span class="what">Roll-on deodorants and body sprays in five scents</span><span class="price">7 products, EGP 140–160</span></a>
+        <a class="ln" href="products.html#colors-lab"><h3>Colors Lab</h3><span class="what">Concealer in light and medium</span><span class="price">2 shades, EGP 140</span></a>
+        <a class="ln" href="products.html#supplements"><h3>Bellezza Supplements</h3><span class="what">Omega, vitamin D, multivitamin sachets, ivy cough syrup and alpha-amylase</span><span class="price">6 products, EGP 58–230</span></a>
+        <a class="ln" href="products.html#other"><h3>More care</h3><span class="what">Jackstrill facial wash, Treo serum, Strands leave-in and body mists</span><span class="price">6 products, EGP 150–290</span></a>
+      </div>
+      <a class="btn line more" href="products.html">Full price list</a>
+    </div>
+  </section>
+
+  <section id="offices">
+    <div class="wrap">
+      <div class="head">
+        <h2>Our offices</h2>
+        <p>Three offices so our teams can reach pharmacies across the country.</p>
+      </div>
+      <div class="offices">
+        <div class="office">
+          <h3>Giza</h3>
+          <div class="region">Head office</div>
+          <address>Al Salam Tower, 2nd Floor<br>Al Taawon Area, King Faisal Main Street<br>Giza</address>
+        </div>
+        <div class="office">
+          <h3>Tanta</h3>
+          <div class="region">Delta branch</div>
+          <address>Al Taqwa Tower, 2nd Floor<br>Al Wafaa Street, Stadium Area<br>Tanta, Gharbia</address>
+        </div>
+        <div class="office">
+          <h3>Sohag</h3>
+          <div class="region">Upper Egypt branch</div>
+          <address>Al Tahrir Tower, 3rd Floor<br>Al Tahrir Street, Al Malek City Area<br>Sohag</address>
+        </div>
+      </div>
+      <a class="btn line map" href="https://share.google/cEU23NBuKIfzssGTL" target="_blank" rel="noopener">Open in Google Maps</a>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap contact">
+      <div>
+        <div class="head" style="margin-bottom:28px"><h2>Talk to us</h2><p>For orders, distribution and export enquiries.</p></div>
+        <a class="big" href="tel:+201095033737">01095033737</a>
+        <div class="cl">
+          <div><div class="k">Landline</div><a class="v" href="tel:+20403759602" style="text-decoration:none">040 375 9602</a></div>
+          <div><div class="k">Email</div><a class="v" href="mailto:Bellezzapharma@gmail.com">Bellezzapharma@gmail.com</a></div>
+        </div>
+        <div class="socials">
+          <a href="https://www.facebook.com/share/1CLthyuSmF/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.5 1.6-1.5h1.7V4.4c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.1v2.4H7.7V14h2.7v8h3.1z"/></svg>Facebook</a>
+          <a href="https://www.instagram.com/bellezzapharma" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7.3a4.7 4.7 0 1 0 0 9.4 4.7 4.7 0 0 0 0-9.4zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm6-7.9a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0zM12 4.6c2.4 0 2.7 0 3.6.1 2.4.1 3.6 1.3 3.7 3.7.1.9.1 1.2.1 3.6s0 2.7-.1 3.6c-.1 2.4-1.3 3.6-3.7 3.7-.9.1-1.2.1-3.6.1s-2.7 0-3.6-.1c-2.4-.1-3.6-1.3-3.7-3.7-.1-.9-.1-1.2-.1-3.6s0-2.7.1-3.6c.1-2.4 1.3-3.6 3.7-3.7.9-.1 1.2-.1 3.6-.1zM12 3c-2.4 0-2.8 0-3.7.1C5 3.2 3.2 5 3.1 8.3 3 9.2 3 9.6 3 12s0 2.8.1 3.7c.1 3.3 1.9 5.1 5.2 5.2.9.1 1.3.1 3.7.1s2.8 0 3.7-.1c3.3-.1 5.1-1.9 5.2-5.2.1-.9.1-1.3.1-3.7s0-2.8-.1-3.7C20.8 5 19 3.2 15.7 3.1 14.8 3 14.4 3 12 3z"/></svg>Instagram</a>
+          <a href="https://www.tiktok.com/@bellezza.pharma" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-1.8-2.5V9.7a5.7 5.7 0 1 0 4.9 5.7V9.1a7.3 7.3 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.2-1.6z"/></svg>TikTok</a>
+        </div>
+      </div>
+
+      <details class="pay" id="payment">
+        <summary>Payment details <span>Vodafone Cash, CIB, InstaPay</span></summary>
+        <div class="pr"><div class="t"><div class="k">Vodafone Cash</div><div class="v">01000069431</div></div><button class="copy-btn" data-copy="01000069431">Copy</button></div>
+        <div class="pr"><div class="t"><div class="k">Vodafone Cash</div><div class="v">01036315989</div></div><button class="copy-btn" data-copy="01036315989">Copy</button></div>
+        <div class="pr"><div class="t"><div class="k">Vodafone Cash</div><div class="v">01022874520</div></div><button class="copy-btn" data-copy="01022874520">Copy</button></div>
+        <p class="note">Vodafone Cash transfers carry a 1% fee. To pay EGP 1,000, send EGP 1,010.</p>
+        <div class="pr"><div class="t"><div class="k">CIB account number</div><div class="v">100069957093</div></div><button class="copy-btn" data-copy="100069957093">Copy</button></div>
+        <div class="pr"><div class="t"><div class="k">Beneficiary name, exactly as registered with the bank</div><div class="v" lang="ar">شركة بليزا فارما لمستحضرات التجميل والمكملات الغذائية</div></div><button class="copy-btn" data-copy="شركة بليزا فارما لمستحضرات التجميل والمكملات الغذائية">Copy</button></div>
+        <p class="note">InstaPay: open the app, choose Send Money, then Bank Account, select CIB and enter the account number and beneficiary name.</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><strong>Bellezza Pharma</strong>Inspire confidence. Founded 2015.</div>
+    <div>Giza, Tanta and Sohag, Egypt<br><a href="mailto:Bellezzapharma@gmail.com">Bellezzapharma@gmail.com</a></div>
+    <div class="soc"><a href="https://www.facebook.com/share/1CLthyuSmF/">Facebook</a><a href="https://www.instagram.com/bellezzapharma">Instagram</a><a href="https://www.tiktok.com/@bellezza.pharma">TikTok</a></div>
   </div>
+</footer>
 
-  <h2>Call us</h2>
-  <div class="card">
-    <div class="row">
-      <div class="ic"><svg viewBox="0 0 24 24"><path d="M17 1H7a2 2 0 0 0-2 2v18a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3a2 2 0 0 0-2-2zm-5 21a1.3 1.3 0 1 1 0-2.6 1.3 1.3 0 0 1 0 2.6zM17 18H7V4h10v14z"/></svg></div>
-      <div class="tx"><div class="lb">Mobile</div><div class="vl">01095033737</div></div>
-      <a class="btn" href="tel:01095033737">Call</a>
-    </div>
-    <div class="row">
-      <div class="ic"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg></div>
-      <div class="tx"><div class="lb">Landline</div><div class="vl">040 3759602</div></div>
-      <a class="btn" href="tel:0403759602">Call</a>
-    </div>
-    <div class="row">
-      <div class="ic"><svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4.2-8 5-8-5V6l8 5 8-5v2.2z"/></svg></div>
-      <div class="tx"><div class="lb">Email</div><div class="vl" style="font-size:14px">Bellezzapharma@gmail.com</div></div>
-      <button class="btn ghost" data-copy="Bellezzapharma@gmail.com">Copy</button>
-    </div>
-  </div>
-
-  <h2>Payment methods</h2>
-  <div class="card pay">
-    <div class="row">
-      <div class="ic vf"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm.4 15.5c-2.9 0-4.9-2.3-4.9-5.1 0-3.4 2.6-6.2 6.3-6.9-.3.4-.5 1.3-.5 1.9 2.2.5 3.3 2.2 3.3 4.4 0 3-1.9 5.7-4.2 5.7z"/></svg></div>
-      <div class="tx"><div class="lb">Vodafone Cash</div><div class="vl">01000069431</div></div>
-      <button class="btn" data-copy="01000069431">Copy</button>
-    </div>
-    <div class="row">
-      <div class="ic vf"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm.4 15.5c-2.9 0-4.9-2.3-4.9-5.1 0-3.4 2.6-6.2 6.3-6.9-.3.4-.5 1.3-.5 1.9 2.2.5 3.3 2.2 3.3 4.4 0 3-1.9 5.7-4.2 5.7z"/></svg></div>
-      <div class="tx"><div class="lb">Vodafone Cash</div><div class="vl">01036315989</div></div>
-      <button class="btn" data-copy="01036315989">Copy</button>
-    </div>
-    <div class="row">
-      <div class="ic vf"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm.4 15.5c-2.9 0-4.9-2.3-4.9-5.1 0-3.4 2.6-6.2 6.3-6.9-.3.4-.5 1.3-.5 1.9 2.2.5 3.3 2.2 3.3 4.4 0 3-1.9 5.7-4.2 5.7z"/></svg></div>
-      <div class="tx"><div class="lb">Vodafone Cash</div><div class="vl">01022874520</div></div>
-      <button class="btn" data-copy="01022874520">Copy</button>
-    </div>
-    <div class="row" style="background:#fff6f6">
-      <div class="tx note">⚠️ <b>Note:</b> Vodafone Cash transfers carry a <b>1%</b> transfer fee on the amount.<br><span style="color:var(--muted)">Example: to transfer EGP 1,000, send EGP 1,010.</span></div>
-    </div>
-    <div class="row">
-      <div class="ic cib">CIB</div>
-      <div class="tx"><div class="lb">Account number — Commercial International Bank (CIB)</div><div class="vl">100069957093</div></div>
-      <button class="btn" data-copy="100069957093">Copy</button>
-    </div>
-    <div class="row">
-      <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zm0 2c-3.3 0-9 1.7-9 5v2h18v-2c0-3.3-5.7-5-9-5z"/></svg></div>
-      <div class="tx"><div class="lb">Beneficiary name (as registered with the bank)</div><div class="vl ar" lang="ar">شركة بليزا فارما لمستحضرات التجميل والمكملات الغذائية</div></div>
-      <button class="btn ghost" data-copy="شركة بليزا فارما لمستحضرات التجميل والمكملات الغذائية">Copy</button>
-    </div>
-    <div class="row" style="background:#fff6f6">
-      <div class="tx note">⚠️ <b>Note:</b> To pay with InstaPay, open the app → <b>Send Money</b> → <b>Bank Account</b> → choose <b>CIB</b> and enter the account number and beneficiary name.</div>
-    </div>
-  </div>
-
-  <h2>Our offices</h2>
-  <div class="card">
-    <div class="row">
-      <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg></div>
-      <div class="tx"><div class="br">Head Office — Giza</div><div class="vl txt">Al Salam Tower, 2nd Floor, Al Taawon Area, King Faisal Main Street, Giza</div></div>
-    </div>
-    <div class="row">
-      <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg></div>
-      <div class="tx"><div class="br">Delta Branch — Tanta</div><div class="vl txt">Al Taqwa Tower, 2nd Floor, Al Wafaa Street, Stadium Area, Tanta, Gharbia</div></div>
-    </div>
-    <div class="row">
-      <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg></div>
-      <div class="tx"><div class="br">Upper Egypt Branch — Sohag</div><div class="vl txt">Al Tahrir Tower, 3rd Floor, Al Tahrir Street, Al Malek City Area, Sohag</div></div>
-    </div>
-    <a class="row" href="https://share.google/cEU23NBuKIfzssGTL" target="_blank" rel="noopener" style="justify-content:center">
-      <span class="btn" style="width:100%;text-align:center;padding:11px">📍 Open our location on the map</span>
-    </a>
-  </div>
-
-  <div class="foot">Bellezza Pharma · EST 2015<br>Inspire Confidence</div>
-</div>
 <script>
 document.querySelectorAll('[data-copy]').forEach(function(b){
   b.addEventListener('click',function(){
     var t=b.getAttribute('data-copy'),old=b.textContent;
-    function done(){b.textContent='Copied ✓';b.classList.add('ok');setTimeout(function(){b.textContent=old;b.classList.remove('ok')},1600)}
-    function fallback(){try{var ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);done()}catch(e){b.textContent=t}}
+    function done(){b.textContent='Copied';b.classList.add('ok');setTimeout(function(){b.textContent=old;b.classList.remove('ok')},1600)}
+    function fallback(){try{var ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);done()}catch(e){}}
     try{navigator.clipboard.writeText(t).then(done,fallback)}catch(e){fallback()}
   });
 });

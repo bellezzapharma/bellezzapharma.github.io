@@ -1,113 +1,166 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Products &amp; Prices | Bellezza Pharma</title>
-<meta name="description" content="Bellezza Pharma (بليزا فارما) product and price list — cosmetics and food supplements: Pedro, Suez, Baby Locca, Norgin, Sevapure, Colors Lab and Bellezza supplements. Consumer prices in EGP, December 2026.">
+<title>Products and Prices — Bellezza Pharma</title>
+<meta name="description" content="Bellezza Pharma (بليزا فارما) price list: 33 cosmetics and food-supplement products from Pedro, Suez, Baby Locca, Norgin, Sevapure, Colors Lab and Bellezza Supplements. Consumer prices in EGP, December 2026.">
 <link rel="canonical" href="https://bellezzapharma.github.io/products.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Bellezza Pharma — Products &amp; Prices">
-<meta property="og:description" content="33 cosmetics and food-supplement products with consumer prices.">
+<meta property="og:title" content="Bellezza Pharma — Products and Prices">
+<meta property="og:description" content="33 cosmetics and food-supplement products with consumer prices in EGP.">
 <meta property="og:url" content="https://bellezzapharma.github.io/products.html">
 <meta property="og:image" content="https://bellezzapharma.github.io/assets/logo.png">
-<meta property="og:locale" content="en_US">
+<meta name="theme-color" content="#E3141B">
 <link rel="icon" href="assets/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  "name": "Bellezza Pharma",
-  "alternateName": ["بليزا فارما", "شركة بليزا فارما لمستحضرات التجميل والمكملات الغذائية"],
-  "url": "https://bellezzapharma.github.io/",
-  "logo": "https://bellezzapharma.github.io/assets/logo.png",
-  "foundingDate": "2015",
-  "email": "Bellezzapharma@gmail.com",
-  "telephone": "+201095033737",
-  "sameAs": [
-    "https://www.facebook.com/share/1CLthyuSmF/",
-    "https://www.instagram.com/bellezzapharma",
-    "https://www.tiktok.com/@bellezza.pharma"
-  ]
-}
-</script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
 <script type="application/ld+json" id="ld-products"></script>
 <style>
-:root{--red:#E3141B;--ink:#1d1d1f;--muted:#6b6b70;--line:#eee;--bg:#f6f4f4}
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-tap-highlight-color:transparent}
-.wrap{max-width:720px;margin:0 auto;padding:18px 16px 40px}
-.hero{background:#fff;border-radius:22px;padding:20px;text-align:center;box-shadow:0 2px 14px rgba(0,0,0,.05)}
-.hero img{width:60%;max-width:240px;height:auto;display:block;margin:0 auto}
-.hero h1{font-size:20px;margin-top:10px}
-.hero p{color:var(--muted);font-size:14px;margin-top:6px;line-height:1.8}
-nav{display:flex;gap:8px;margin:16px 0 4px;flex-wrap:wrap}
-nav a{flex:1;min-width:140px;text-align:center;background:#fff;border-radius:12px;padding:10px;text-decoration:none;color:var(--ink);font-weight:700;font-size:14px;box-shadow:0 1px 6px rgba(0,0,0,.04)}
-nav a.on{background:var(--red);color:#fff}
-.search{width:100%;margin:14px 0 4px;padding:12px 14px;border-radius:12px;border:1px solid #e2e2e2;font-family:inherit;font-size:15px;background:#fff}
-h2{font-size:16px;color:var(--red);font-weight:800;margin:22px 6px 8px}
-.card{background:#fff;border-radius:18px;box-shadow:0 1px 6px rgba(0,0,0,.04);overflow:hidden}
-.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line)}
-.row:last-child{border-bottom:0}
-.nm{font-weight:600;font-size:15px}
-.pr{flex:0 0 auto;font-weight:800;color:var(--red);font-size:15px;white-space:nowrap}
-.note{color:var(--muted);font-size:12.5px;text-align:center;margin-top:18px;line-height:1.8}
-.foot{text-align:center;color:var(--muted);font-size:12px;margin-top:22px;line-height:1.8}
-.empty{display:none;text-align:center;color:var(--muted);padding:20px}
+.intro{padding:64px 0 24px}
+.intro h1{font-size:clamp(38px,5vw,60px);line-height:1.05;font-weight:800;letter-spacing:-.03em}
+.intro p{color:var(--grey);font-size:18px;margin-top:14px;max-width:36em}
+.tools{position:sticky;top:72px;z-index:5;background:#fff;padding:16px 0;border-bottom:1px solid var(--line)}
+.tools .wrap{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.search{flex:1 1 280px;font-family:inherit;font-size:17px;padding:12px 18px;border:1.5px solid var(--line);border-radius:999px}
+.search:focus{border-color:var(--ink);outline:none}
+.jump{display:flex;gap:8px;flex-wrap:wrap}
+.jump a{font-size:14px;font-weight:600;text-decoration:none;padding:6px 12px;border-radius:999px;background:var(--blush);color:var(--wine)}
+.jump a:hover{background:var(--red);color:#fff}
+@media (max-width:760px){.tools{top:64px}.jump{display:none}}
+.list{padding:40px 0 96px}
+.grp{display:grid;grid-template-columns:260px 1fr;gap:16px 48px;padding:36px 0;border-top:2px solid var(--ink);scroll-margin-top:150px}
+.grp h2{font-size:30px;font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.grp .sub{color:var(--grey);font-size:15px;margin-top:6px}
+.grp ul{list-style:none}
+.grp li{display:flex;justify-content:space-between;gap:24px;padding:12px 0;border-bottom:1px solid var(--line);font-size:18px}
+.grp li:last-child{border-bottom:0}
+.grp li b{font-weight:700;white-space:nowrap}
+.pn{display:block;font-weight:600}
+.pd{display:block;color:var(--grey);font-size:15px;line-height:1.5;margin-top:2px;max-width:38em}
+@media (max-width:760px){.grp{grid-template-columns:1fr;gap:12px}}
+.empty{display:none;padding:48px 0;color:var(--grey);font-size:18px}
+.order{background:var(--blush);padding:56px 0}
+.order .wrap{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between}
+.order h2{font-size:clamp(26px,3vw,36px);font-weight:700;letter-spacing:-.02em}
+.order p{color:var(--grey)}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <div class="hero">
-    <img src="assets/logo.png" alt="Bellezza Pharma — Inspire Confidence" width="240" height="150">
-    <h1>Bellezza Pharma — Products &amp; Prices</h1>
-    <p>Cosmetics &amp; food supplements — since 2015<br>Offices in Giza, Tanta and Sohag, Egypt</p>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="./" aria-label="Bellezza Pharma home"><img src="assets/logo.png" alt="Bellezza Pharma" width="74" height="46"></a>
+    <nav aria-label="Main">
+      <a href="products.html" aria-current="page">Products</a>
+      <a href="./#offices">Offices</a>
+      <a href="./#contact">Contact</a>
+    </nav>
+    <a class="call" href="tel:+201095033737">Call 01095033737</a>
+  </div>
+</header>
+
+<main>
+  <div class="intro">
+    <div class="wrap">
+      <h1>Products and prices</h1>
+      <p>All 33 Bellezza Pharma products with their consumer price in Egyptian pounds. Prices updated December 2026.</p>
+    </div>
   </div>
 
-  <nav>
-    <a href="index.html">Contact us</a>
-    <a class="on" href="products.html">Products &amp; prices</a>
-  </nav>
+  <div class="tools">
+    <div class="wrap">
+      <input class="search" id="q" type="search" placeholder="Search a product, for example Pedro" aria-label="Search products">
+      <div class="jump" id="jump"></div>
+    </div>
+  </div>
 
-  <input class="search" id="q" type="search" placeholder="Search products… e.g. Pedro" aria-label="Search products">
+  <div class="list">
+    <div class="wrap" id="list"></div>
+    <div class="wrap"><p class="empty" id="empty">No product matches your search. Try a brand name such as Sevapure.</p></div>
+  </div>
 
-  <div id="list"></div>
-  <div class="empty" id="empty">No product matches your search</div>
+  <section class="order">
+    <div class="wrap">
+      <div><h2>Ordering for a pharmacy or shop?</h2><p>Call our sales team or email us for trade terms and delivery.</p></div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="tel:+201095033737">Call 01095033737</a><a class="btn line" href="mailto:Bellezzapharma@gmail.com">Email us</a></div>
+    </div>
+  </section>
+</main>
 
-  <p class="note">Prices shown are consumer prices in Egyptian pounds (EGP) — last updated December 2026.<br>Orders &amp; enquiries: <a href="tel:01095033737" style="color:var(--red)">01095033737</a> — <a href="mailto:Bellezzapharma@gmail.com" style="color:var(--red)">Bellezzapharma@gmail.com</a></p>
-  <div class="foot">Bellezza Pharma · EST 2015<br>Inspire Confidence</div>
-</div>
+<footer>
+  <div class="wrap">
+    <div><strong>Bellezza Pharma</strong>Inspire confidence. Founded 2015.</div>
+    <div>Giza, Tanta and Sohag, Egypt<br><a href="mailto:Bellezzapharma@gmail.com">Bellezzapharma@gmail.com</a></div>
+    <div class="soc"><a href="https://www.facebook.com/share/1CLthyuSmF/">Facebook</a><a href="https://www.instagram.com/bellezzapharma">Instagram</a><a href="https://www.tiktok.com/@bellezza.pharma">TikTok</a></div>
+  </div>
+</footer>
+
 <script>
 var LINES=[
- ["Pedro",[["Pedro Mouth Spray 60 ml",79],["Pedro Serum 150 ml",260],["Pedro Serum 75 ml",280],["Pedro Shampoo 200 ml",220],["Pedro Lightening Cream 60 gm",200],["Pedro V.D 250 ml",80]]],
- ["Suez",[["Suez Cream 50 gm",78],["Suez Cream 75 gm",110]]],
- ["Baby Locca",[["Baby Locca Spray 60 ml",60],["Baby Locca Spray 100 ml",75]]],
- ["Bellezza Supplements",[["Vita Pro Sachets Bellezza",230],["Bellezza Ivy Cough Strawberry",69],["Bellezza Ivy Cough Menthol",69],["Bellezza Omega",105],["Bellezza Vit D",90],["Bellezza Alfa Amylase",58]]],
- ["Norgin",[["Norgin Sun Block 50 gm",200],["Norgin Sun Block 100 gm",400]]],
- ["Sevapure",[["Sevapure Deodorant Roll (Candy)",140],["Sevapure Deodorant Roll (Oud)",140],["Sevapure Deodorant Roll (Musk)",140],["Sevapure Deodorant Roll (Lavender)",140],["Sevapure Deodorant Roll (Vanilla)",140],["Sevapure Spray (Candy)",160],["Sevapure Spray (Vanilla)",160]]],
- ["Colors Lab",[["Colors Lab Concealer (Light)",140],["Colors Lab Concealer (Medium)",140]]],
- ["Other Products",[["Jackstrill Facial Wash",260],["Treo Serum",290],["Strands Leave In",225],["Body Mist (Western)",150],["Body Mist (Herbal)",150],["Body Mist (Fruity)",150]]]
+ ["pedro","Pedro","Hair, skin, oral and feminine care",[
+  ["Pedro Mouth Spray 60 ml",79,"Mouth spray with clove, menthol, chamomile and tea tree oil for fresh breath."],
+  ["Pedro Serum 150 ml",260,"Oil-based hair serum with caffeine, vitamin E and olive oil, made for hair that is prone to falling."],
+  ["Pedro Serum 75 ml",280,"Silicone-based hair serum for smooth, easy-to-manage hair."],
+  ["Pedro Shampoo 200 ml",220,"Caffeine shampoo with chamomile oil, panthenol, jojoba and wheat germ oils, made for hair that is prone to falling."],
+  ["Pedro Lightening Cream 60 gm",200,"Lightening cream for a more even-looking skin tone."],
+  ["Pedro V.D 250 ml",80,"Intimate wash for women's daily hygiene."]]],
+ ["suez","Suez","Skin emollient cream",[
+  ["Suez Cream 50 gm",78,"Emollient cream that moisturises and softens dry skin."],
+  ["Suez Cream 75 gm",110,"The same Suez emollient cream in a larger size."]]],
+ ["baby-locca","Baby Locca","Baby spray",[
+  ["Baby Locca Spray 60 ml",60,"Gentle spray for babies' daily care."],
+  ["Baby Locca Spray 100 ml",75,"Baby Locca spray in a larger size."]]],
+ ["norgin","Norgin","Sun block",[
+  ["Norgin Sun Block 50 gm",200,"Sun block cream that protects skin from the sun's rays."],
+  ["Norgin Sun Block 100 gm",400,"Norgin sun block in a family size."]]],
+ ["sevapure","Sevapure","Deodorants and body sprays",[
+  ["Sevapure Deodorant Roll (Candy)",140,"Roll-on deodorant with a sweet candy scent."],
+  ["Sevapure Deodorant Roll (Oud)",140,"Roll-on deodorant with a warm oud scent."],
+  ["Sevapure Deodorant Roll (Musk)",140,"Roll-on deodorant with a soft musk scent."],
+  ["Sevapure Deodorant Roll (Lavender)",140,"Roll-on deodorant with a fresh lavender scent."],
+  ["Sevapure Deodorant Roll (Vanilla)",140,"Roll-on deodorant with a vanilla scent."],
+  ["Sevapure Spray (Candy)",160,"Body spray with a sweet candy scent."],
+  ["Sevapure Spray (Vanilla)",160,"Body spray with a vanilla scent."]]],
+ ["colors-lab","Colors Lab","Concealer",[
+  ["Colors Lab Concealer (Light)",140,"Concealer for light skin tones, to cover dark circles and blemishes."],
+  ["Colors Lab Concealer (Medium)",140,"Concealer for medium skin tones, to cover dark circles and blemishes."]]],
+ ["supplements","Bellezza Supplements","Food supplements",[
+  ["Vita Pro Sachets Bellezza",230,"Vitamin food supplement in easy-to-mix sachets."],
+  ["Bellezza Ivy Cough Strawberry",69,"Ivy cough syrup with strawberry flavour."],
+  ["Bellezza Ivy Cough Menthol",69,"Ivy cough syrup with menthol flavour."],
+  ["Bellezza Omega",105,"Omega-3 food supplement."],
+  ["Bellezza Vit D",90,"Vitamin D food supplement."],
+  ["Bellezza Alfa Amylase",58,"Alpha-amylase enzyme supplement."]]],
+ ["other","More care","Face, hair and body",[
+  ["Jackstrill Facial Wash",260,"Daily facial cleanser that removes oil and impurities."],
+  ["Treo Serum",290,"Treo serum."],
+  ["Strands Leave In",225,"Leave-in hair conditioner that detangles and softens without rinsing."],
+  ["Body Mist (Western)",150,"Light body mist with a western-style fragrance."],
+  ["Body Mist (Herbal)",150,"Light body mist with an herbal fragrance."],
+  ["Body Mist (Fruity)",150,"Light body mist with a fruity fragrance."]]]
 ];
-var list=document.getElementById('list'),html='',items=[];
+var html='',jump='',items=[];
 LINES.forEach(function(l){
-  html+='<section data-line><h2>'+l[0]+'</h2><div class="card">';
-  l[1].forEach(function(p){
-    html+='<div class="row" data-n="'+p[0].toLowerCase()+'"><span class="nm">'+p[0]+'</span><span class="pr">'+p[1]+' EGP</span></div>';
-    items.push({"@type":"Product","name":p[0],"brand":{"@type":"Brand","name":"Bellezza Pharma"},
-      "offers":{"@type":"Offer","price":p[1],"priceCurrency":"EGP","availability":"https://schema.org/InStock"}});
+  jump+='<a href="#'+l[0]+'">'+l[1]+'</a>';
+  html+='<div class="grp" id="'+l[0]+'"><div><h2>'+l[1]+'</h2><div class="sub">'+l[2]+'</div></div><ul>';
+  l[3].forEach(function(p){
+    html+='<li data-n="'+(l[1]+' '+p[0]+' '+p[2]).toLowerCase()+'"><span><span class="pn">'+p[0]+'</span><span class="pd">'+p[2]+'</span></span><b>EGP '+p[1]+'</b></li>';
+    items.push({"@type":"Product","name":p[0],"brand":{"@type":"Brand","name":"Bellezza Pharma"},"description":p[2],"offers":{"@type":"Offer","price":p[1],"priceCurrency":"EGP","availability":"https://schema.org/InStock"}});
   });
-  html+='</div></section>';
+  html+='</ul></div>';
 });
-list.innerHTML=html;
-document.getElementById('ld-products').textContent=JSON.stringify({"@context":"https://schema.org","@type":"ItemList","name":"Bellezza Pharma Price List","itemListElement":items.map(function(it,i){return {"@type":"ListItem","position":i+1,"item":it}})});
+document.getElementById('list').innerHTML=html;
+document.getElementById('jump').innerHTML=jump;
+document.getElementById('ld-products').textContent=JSON.stringify({"@context":"https://schema.org","@type":"ItemList","name":"Bellezza Pharma price list","itemListElement":items.map(function(it,i){return {"@type":"ListItem","position":i+1,"item":it}})});
 document.getElementById('q').addEventListener('input',function(){
   var q=this.value.trim().toLowerCase(),any=false;
-  document.querySelectorAll('[data-line]').forEach(function(s){
-    var shown=0;
-    s.querySelectorAll('.row').forEach(function(r){var ok=!q||r.getAttribute('data-n').indexOf(q)>-1;r.style.display=ok?'':'none';if(ok)shown++});
-    s.style.display=shown?'':'none';if(shown)any=true;
+  document.querySelectorAll('.grp').forEach(function(g){
+    var n=0;
+    g.querySelectorAll('li').forEach(function(r){var ok=!q||r.getAttribute('data-n').indexOf(q)>-1;r.style.display=ok?'':'none';if(ok)n++});
+    g.style.display=n?'':'none';if(n)any=true;
   });
   document.getElementById('empty').style.display=any?'none':'block';
 });
