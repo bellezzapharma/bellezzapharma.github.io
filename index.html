@@ -10,7 +10,7 @@
 <meta property="og:title" content="Bellezza Pharma">
 <meta property="og:description" content="Cosmetics and food supplements for Egyptian pharmacies and cosmetics shops, since 2015.">
 <meta property="og:url" content="https://bellezzapharma.github.io/">
-<meta property="og:image" content="https://bellezzapharma.github.io/assets/logo.png">
+<meta property="og:image" content="https://bellezzapharma.github.io/assets/photos/cover.jpg">
 <meta property="og:locale" content="en_US">
 <meta name="theme-color" content="#E3141B">
 <link rel="icon" href="assets/logo.png">
@@ -43,7 +43,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
 <style>
 /* hero */
@@ -53,7 +53,10 @@
 .hero h1{font-size:clamp(40px,5.6vw,68px);line-height:1.02;font-weight:800;letter-spacing:-.035em}
 .hero .lede{font-size:19px;color:var(--grey);margin:22px 0 34px;max-width:30em}
 .hero .acts{display:flex;gap:12px;flex-wrap:wrap}
-.hero .brands{background:var(--wine);color:#fff;padding:56px 48px;display:flex;flex-direction:column;justify-content:center;margin-right:calc(-1 * max(24px, (100vw - var(--max)) / 2 + 24px))}
+.hero .photo{background:url('assets/photos/cover.jpg') center 40%/cover;margin-right:calc(-1 * max(24px, (100vw - var(--max)) / 2 + 24px));min-height:420px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.chips a{font-size:14px;font-weight:600;text-decoration:none;padding:6px 12px;border-radius:999px;background:var(--blush);color:var(--wine)}
+.chips a:hover{background:var(--red);color:#fff}
 .hero .brands p{color:#F0C9CC;font-size:15px;margin-bottom:18px}
 .hero .brands ul{list-style:none}
 .hero .brands li{font-size:clamp(30px,3.6vw,46px);font-weight:700;line-height:1.18;letter-spacing:-.02em}
@@ -62,22 +65,38 @@
 @media (max-width:900px){
   .hero .wrap{grid-template-columns:1fr;min-height:0}
   .hero .copy{padding:56px 0 44px}
-  .hero .brands{margin:0 -24px;padding:40px 24px}
+  .hero .photo{margin:0 -24px;min-height:300px}
 }
 
 /* about line */
 .about{padding:56px 0;background:var(--blush)}
 .about p{font-size:clamp(20px,2.4vw,26px);line-height:1.45;max-width:46em;font-weight:600;letter-spacing:-.01em}
 
-/* product lines */
-.lines{border-top:2px solid var(--ink)}
-.ln{display:grid;grid-template-columns:240px 1fr auto;gap:8px 32px;align-items:baseline;padding:24px 0;border-bottom:1px solid var(--line);text-decoration:none}
-.ln:hover h3{color:var(--red)}
-.ln h3{font-size:26px;font-weight:700;letter-spacing:-.015em}
-.ln .what{color:var(--grey)}
-.ln .price{font-weight:600;white-space:nowrap}
-@media (max-width:700px){.ln{grid-template-columns:1fr auto}.ln .what{grid-column:1/-1;order:3}}
+/* categories */
+.cats{display:grid;grid-template-columns:repeat(6,1fr);gap:20px}
+.cc{grid-column:span 2;border-radius:20px;overflow:hidden;border:1.5px solid var(--line);text-decoration:none;display:flex;flex-direction:column;background:#fff}
+.cc.wide{grid-column:span 3}
+.cc:hover{border-color:var(--ink)}
+.cc .ph{aspect-ratio:16/9;background-size:cover;background-position:center 35%}
+.cc .tx{padding:18px 20px 22px}
+.cc .tag{font-size:12px;font-weight:700;letter-spacing:2px;color:var(--red);text-transform:uppercase}
+.cc h3{font-size:24px;font-weight:700;letter-spacing:-.015em;margin-top:4px}
+.cc h3 span{font-family:Cairo,var(--f);font-weight:600;font-size:18px;color:var(--grey);float:right}
+.cc p{color:var(--grey);margin-top:6px;font-size:15.5px}
+.cc .price{font-weight:700;margin-top:10px;font-size:15px}
+@media (max-width:900px){.cats{grid-template-columns:1fr}.cc,.cc.wide{grid-column:auto}}
 .more{margin-top:32px}
+
+/* export */
+#export{background:var(--ink);color:#fff}
+#export .head p{color:#cfcaca}
+.exp{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.exp ul{list-style:none;display:grid;gap:10px;margin:0 0 28px}
+.exp li{padding-left:22px;position:relative;color:#eee}
+.exp li::before{content:"";position:absolute;left:0;top:.6em;width:10px;height:10px;border-radius:50%;background:var(--red)}
+.exp .ph{border-radius:20px;min-height:320px;background:url('assets/photos/skin.jpg') center 40%/cover}
+#export .btn.line{color:#fff;border-color:#fff}#export .btn.line:hover{background:rgba(255,255,255,.1)}
+@media (max-width:900px){.exp{grid-template-columns:1fr}}
 
 /* offices */
 #offices{background:var(--blush)}
@@ -136,6 +155,7 @@ details.pay[open] summary::after{content:"–"}
     <a class="logo" href="./" aria-label="Bellezza Pharma home"><img src="assets/logo.png" alt="Bellezza Pharma" width="74" height="46"></a>
     <nav aria-label="Main">
       <a href="products.html">Products</a>
+      <a href="#export">Export</a>
       <a href="#offices">Offices</a>
       <a href="#payment">Payment</a>
       <a href="#contact">Contact</a>
@@ -148,51 +168,54 @@ details.pay[open] summary::after{content:"–"}
   <section class="hero">
     <div class="wrap">
       <div class="copy">
-        <h1>Hair, skin and wellness care, made for Egyptian pharmacies.</h1>
+        <h1>Hair, skin and wellness care, made in Egypt.</h1>
         <p class="lede">Bellezza Pharma has supplied cosmetics and food supplements to pharmacies and beauty shops since 2015, from offices in Giza, Tanta and Sohag.</p>
         <div class="acts">
           <a class="btn" href="products.html">See products and prices</a>
           <a class="btn line" href="#contact">Contact us</a>
         </div>
+        <div class="chips"><a href="products.html#pedro">Pedro</a><a href="products.html#suez">Suez</a><a href="products.html#baby-locca">Baby Locca</a><a href="products.html#norgin">Norgin</a><a href="products.html#sevapure">Sevapure</a><a href="products.html#colors-lab">Colors Lab</a><a href="products.html#supplements">Bellezza Supplements</a></div>
       </div>
-      <div class="brands">
-        <p>Our brands</p>
-        <ul>
-          <li><a href="products.html#pedro">Pedro</a></li>
-          <li><a href="products.html#suez">Suez</a></li>
-          <li><a href="products.html#baby-locca">Baby Locca</a></li>
-          <li><a href="products.html#norgin">Norgin</a></li>
-          <li><a href="products.html#sevapure">Sevapure</a></li>
-          <li><a href="products.html#colors-lab">Colors Lab</a></li>
-          <li><a href="products.html#supplements">Bellezza Supplements</a></li>
-        </ul>
-      </div>
+      <div class="photo" role="img" aria-label="Skincare serums and cream with green leaves"></div>
     </div>
   </section>
 
   <section class="about">
     <div class="wrap">
-      <p>We develop and market 33 products across hair care, skin and sun care, oral care, deodorants, cosmetics and food supplements. Our sales teams visit pharmacies and cosmetics shops across Greater Cairo, the Delta and Upper Egypt.</p>
+      <p>We develop and market 33 products in three categories: food supplements, baby care, and cosmetics for hair, face and body. Our sales teams visit pharmacies and cosmetics shops across Greater Cairo, the Delta and Upper Egypt, and we work with distributors outside Egypt.</p>
     </div>
   </section>
 
   <section id="lines">
     <div class="wrap">
       <div class="head">
-        <h2>Product lines</h2>
-        <p>Consumer prices in Egyptian pounds, updated December 2026.</p>
+        <h2>Our products</h2>
+        <p>Three categories, 33 products. Consumer prices in Egyptian pounds, updated December 2026.</p>
       </div>
-      <div class="lines">
-        <a class="ln" href="products.html#pedro"><h3>Pedro</h3><span class="what">Hair serum and shampoo, lightening cream, mouth spray and vaginal douche</span><span class="price">6 products, EGP 79–280</span></a>
-        <a class="ln" href="products.html#suez"><h3>Suez</h3><span class="what">Skin emollient cream</span><span class="price">2 sizes, EGP 78–110</span></a>
-        <a class="ln" href="products.html#baby-locca"><h3>Baby Locca</h3><span class="what">Umbilical cord care spray for newborns</span><span class="price">2 sizes, EGP 60–75</span></a>
-        <a class="ln" href="products.html#norgin"><h3>Norgin</h3><span class="what">SPF 50+ sun block</span><span class="price">2 sizes, EGP 200–400</span></a>
-        <a class="ln" href="products.html#sevapure"><h3>Sevapure</h3><span class="what">Roll-on deodorants and body sprays in five scents</span><span class="price">7 products, EGP 140–160</span></a>
-        <a class="ln" href="products.html#colors-lab"><h3>Colors Lab</h3><span class="what">Concealer in light and medium</span><span class="price">2 shades, EGP 140</span></a>
-        <a class="ln" href="products.html#supplements"><h3>Bellezza Supplements</h3><span class="what">Omega-3, vitamin D, whey protein sachets, ivy cough syrup and anti-inflammatory alpha-amylase</span><span class="price">6 products, EGP 58–230</span></a>
-        <a class="ln" href="products.html#other"><h3>More care</h3><span class="what">Jackstrill facial wash, Treo vitamin C serum, Strands leave-in and body mists</span><span class="price">6 products, EGP 150–290</span></a>
+      <div class="cats">
+        <a class="cc" href="products.html#supplements"><div class="ph" style="background-image:url('assets/photos/sup.jpg')"></div><div class="tx"><div class="tag">01 · Food supplements</div><h3>Food Supplements<span lang="ar">مكملات غذائية</span></h3><p>Vita Pro, Ivy syrup, Omega-3, Vitamin D3 drops and Alpha Amylase.</p><div class="price">6 products, EGP 58–230</div></div></a>
+        <a class="cc" href="products.html#baby-care"><div class="ph" style="background-image:url('assets/photos/baby.jpg')"></div><div class="tx"><div class="tag">02 · Baby care</div><h3>Baby Care<span lang="ar">منتجات الأطفال</span></h3><p>Baby Locca umbilical cord spray and Pedro oral care spray.</p><div class="price">3 products, EGP 60–79</div></div></a>
+        <a class="cc" href="products.html#hair-care"><div class="ph" style="background-image:url('assets/photos/hair.jpg')"></div><div class="tx"><div class="tag">03 · Cosmetics</div><h3>Hair Care<span lang="ar">العناية بالشعر</span></h3><p>Pedro caffeine serums and anti-hair fall shampoo, Strands of Herbs leave-in.</p><div class="price">4 products, EGP 220–280</div></div></a>
+        <a class="cc wide" href="products.html#skin-care"><div class="ph" style="background-image:url('assets/photos/skin.jpg')"></div><div class="tx"><div class="tag">03 · Cosmetics</div><h3>Face and Skin Care<span lang="ar">الوجه والبشرة</span></h3><p>Jackstril facial wash, Treo vitamin C serum, whitening cream, Suez, Norgin SPF 50+ and Colors-Lab concealer.</p><div class="price">9 products, EGP 78–400</div></div></a>
+        <a class="cc wide" href="products.html#body-care"><div class="ph" style="background-image:url('assets/photos/body.jpg')"></div><div class="tx"><div class="tag">03 · Cosmetics</div><h3>Body Care<span lang="ar">العناية بالجسم</span></h3><p>Sevapure roll-ons and sprays, Dianty-Glam body mists and Pedro intimate wash.</p><div class="price">11 products, EGP 80–160</div></div></a>
       </div>
-      <a class="btn line more" href="products.html">Full price list</a>
+      <a class="btn line more" href="products.html">All products and prices</a>
+    </div>
+  </section>
+
+  <section id="export">
+    <div class="wrap exp">
+      <div>
+        <div class="head" style="margin-bottom:24px"><h2>Export and distribution</h2><p>We are looking for distributors, importers and agents in the Gulf, Iraq, Jordan, Libya, Sudan and Africa.</p></div>
+        <ul>
+          <li>33 products in food supplements, baby care and cosmetics</li>
+          <li>Bilingual catalogue in English and Arabic</li>
+          <li>Marketing material for every product</li>
+          <li>Samples, registration documents and quotations on request</li>
+        </ul>
+        <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="assets/docs/Bellezza-Pharma-Catalogue-2026.pdf" download>Download the catalogue (PDF)</a><a class="btn line" href="mailto:Bellezzapharma@gmail.com?subject=Export%20enquiry">Send an enquiry</a></div>
+      </div>
+      <div class="ph" role="img" aria-label="Woman applying face cream"></div>
     </div>
   </section>
 
