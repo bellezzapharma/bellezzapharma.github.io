@@ -120,10 +120,11 @@ details.pay[open] summary::after{content:"–"}
 
 /* payment section */
 #payment{background:var(--blush)}
+#payment .steps{padding-left:0}
 .paygrid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:start}
 .pm{background:#fff;border-radius:20px;padding:24px 24px 18px;border:1.5px solid var(--line)}
 .pm h3{font-size:22px;font-weight:700;margin-bottom:6px}
-.steps{padding-left:20px;display:grid;gap:8px;margin-top:6px}
+.steps{padding-left:20px;padding-inline-start:20px;display:grid;gap:8px;margin-top:6px}
 .after{margin-top:28px;font-size:17px}
 @media (max-width:900px){.paygrid{grid-template-columns:1fr}}
 </style>
@@ -240,37 +241,37 @@ details.pay[open] summary::after{content:"–"}
 
     </div>
   </section>
-  <section id="payment">
+  <section id="payment" lang="ar" dir="rtl">
     <div class="wrap">
       <div class="head">
-        <h2>Payment methods</h2>
-        <p>Pay your invoice by Vodafone Cash, bank transfer to our CIB account, or InstaPay.</p>
+        <h2>طرق الدفع</h2>
+        <p>تقدر تدفع الفاتورة عن طريق فودافون كاش، أو تحويل بنكي على حسابنا في بنك CIB، أو إنستاباي.</p>
       </div>
       <div class="paygrid">
         <div class="pm">
-          <h3>Vodafone Cash</h3>
-          <div class="pr"><div class="t"><div class="v">01000069431</div></div><button class="copy-btn" data-copy="01000069431">Copy</button></div>
-          <div class="pr"><div class="t"><div class="v">01036315989</div></div><button class="copy-btn" data-copy="01036315989">Copy</button></div>
-          <div class="pr"><div class="t"><div class="v">01022874520</div></div><button class="copy-btn" data-copy="01022874520">Copy</button></div>
-          <p class="note">A 1% transfer fee applies. To pay EGP 1,000, send EGP 1,010.</p>
+          <h3>فودافون كاش</h3>
+          <div class="pr"><div class="t"><div class="v" dir="ltr">01000069431</div></div><button class="copy-btn" data-copy="01000069431">نسخ</button></div>
+          <div class="pr"><div class="t"><div class="v" dir="ltr">01036315989</div></div><button class="copy-btn" data-copy="01036315989">نسخ</button></div>
+          <div class="pr"><div class="t"><div class="v" dir="ltr">01022874520</div></div><button class="copy-btn" data-copy="01022874520">نسخ</button></div>
+          <p class="note">فيه رسوم تحويل 1%. يعني علشان تدفع 1,000 جنيه، حوّل 1,010 جنيه.</p>
         </div>
         <div class="pm">
-          <h3>Bank transfer — CIB</h3>
-          <div class="pr"><div class="t"><div class="k">Account number</div><div class="v">100069957093</div></div><button class="copy-btn" data-copy="100069957093">Copy</button></div>
-          <div class="pr"><div class="t"><div class="k">Beneficiary name, exactly as registered with the bank</div><div class="v" lang="ar">شركة بليزا فارما لمستحضرات التجميل والمكملات الغذائية</div></div><button class="copy-btn" data-copy="شركة بليزا فارما لمستحضرات التجميل والمكملات الغذائية">Copy</button></div>
-          <div class="pr"><div class="t"><div class="k">Bank</div><div class="v">Commercial International Bank (CIB)</div></div></div>
+          <h3>تحويل بنكي — CIB</h3>
+          <div class="pr"><div class="t"><div class="k">رقم الحساب</div><div class="v" dir="ltr">100069957093</div></div><button class="copy-btn" data-copy="100069957093">نسخ</button></div>
+          <div class="pr"><div class="t"><div class="k">اسم المستفيد (زي ما هو متسجل في البنك بالظبط)</div><div class="v" lang="ar">شركة بليزا فارما لمستحضرات التجميل والمكملات الغذائية</div></div><button class="copy-btn" data-copy="شركة بليزا فارما لمستحضرات التجميل والمكملات الغذائية">نسخ</button></div>
+          <div class="pr"><div class="t"><div class="k">البنك</div><div class="v">البنك التجاري الدولي (CIB)</div></div></div>
         </div>
         <div class="pm">
-          <h3>InstaPay</h3>
+          <h3>إنستاباي</h3>
           <ol class="steps">
-            <li>Open the InstaPay app and choose <b>Send Money</b>.</li>
-            <li>Choose <b>Bank Account</b> and select <b>CIB</b>.</li>
-            <li>Enter account number <b>100069957093</b> and the beneficiary name shown under bank transfer.</li>
+            <li>افتح تطبيق إنستاباي واختار <b>إرسال أموال</b>.</li>
+            <li>اختار <b>حساب بنكي</b> وبعدين اختار <b>CIB</b>.</li>
+            <li>اكتب رقم الحساب <b dir="ltr">100069957093</b> واسم المستفيد الموجود تحت التحويل البنكي.</li>
           </ol>
-          <button class="copy-btn" data-copy="100069957093" style="margin-top:14px">Copy account number</button>
+          <button class="copy-btn" data-copy="100069957093" style="margin-top:14px">نسخ رقم الحساب</button>
         </div>
       </div>
-      <p class="after">After paying, send a screenshot of the transfer to <a href="https://wa.me/201095033737">01095033737 on WhatsApp</a> so we can confirm your payment.</p>
+      <p class="after">بعد الدفع، ابعت صورة التحويل على واتساب <a href="https://wa.me/201095033737" dir="ltr">01095033737</a> علشان نأكد الدفع.</p>
     </div>
   </section>
 </main>
@@ -287,7 +288,7 @@ details.pay[open] summary::after{content:"–"}
 document.querySelectorAll('[data-copy]').forEach(function(b){
   b.addEventListener('click',function(){
     var t=b.getAttribute('data-copy'),old=b.textContent;
-    function done(){b.textContent='Copied';b.classList.add('ok');setTimeout(function(){b.textContent=old;b.classList.remove('ok')},1600)}
+    function done(){b.textContent=b.closest('[lang=ar]')?'تم النسخ':'Copied';b.classList.add('ok');setTimeout(function(){b.textContent=old;b.classList.remove('ok')},1600)}
     function fallback(){try{var ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);done()}catch(e){}}
     try{navigator.clipboard.writeText(t).then(done,fallback)}catch(e){fallback()}
   });
