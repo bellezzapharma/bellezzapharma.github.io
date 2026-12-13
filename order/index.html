@@ -423,31 +423,37 @@
 
   /* ---------- رسالة الواتساب ---------- */
   function waText(r, order){
-    const t = totals();
-    const items = PRODUCTS.filter(p => isSel(p.id)).map(p => {
-      const q = qty[p.id] || 0, b = bonus[p.id] || 0, d = disc[p.id] || 0;
-      return `• ${p.name}: ${q}${b ? ' + ' + b + ' بونص' : ''}${d ? ' (خصم ' + d + '%)' : ''}`;
-    }).join('\n');
+    const t = totals(), SEP = '━━━━━━━━━━━━━━';
+    const sel = PRODUCTS.filter(p => isSel(p.id));
+    const items = sel.map((p, i) => {
+      const q = qty[p.id] || 0, b = bonus[p.id] || 0, d = disc[p.id] || 0, v = r2(q * p.price), nv = r2(v * (1 - d / 100));
+      const parts = [`الكمية: ${q}`]; if (b) parts.push(`بونص: ${b}`); if (d) parts.push(`خصم: ${d}%`);
+      return [
+        `${i + 1}. *${p.name}*`,
+        `     ${parts.join('  •  ')}`,
+        `     السعر: ${money(p.price)}  ←  ${d ? 'بعد الخصم' : 'القيمة'}: *${money(nv)} ج*`
+      ].join('\n');
+    }).join('\n\n');
     const L = [
-      '*Bellezza Pharma*',
-      `أوردر رقم ${r.id}`,
-      `التاريخ: ${orderDate.split('-').reverse().join('/')}`,
-      `العميل: ${order.customer.trim()}`,
-      `التليفون: ${order.phone.trim()}`,
+      '🧾 *أوردر Bellezza Pharma*',
+      SEP,
+      `🔖 رقم الأوردر: *${r.id}*`,
+      `📅 التاريخ: ${orderDate.split('-').reverse().join('/')}`,
+      `👔 المندوب: ${REP.name}`,
       '',
-      '*الأصناف*',
-      items,
-      '',
-      `الإجمالي: ${money(t.total)} ج`
+      '👤 *بيانات العميل*',
+      `الاسم: ${order.customer.trim()}`,
+      `التليفون: ${order.phone.trim()}`
     ];
+    if (loc) L.push(`📍 الموقع: ${loc.link}`);
+    L.push('', `📦 *الأصناف (${sel.length})*`, items, '', SEP);
+    L.push(`الإجمالي: ${money(t.total)} ج`);
     if (t.discAmt) L.push(`الخصم: ${money(t.discAmt)} ج`);
-    L.push(`*الصافي: ${money(r.net)} ج*`);
-    L.push(`التحصيل: ${payment}`);
+    L.push(`✅ *الصافي: ${money(r.net)} ج*`, SEP, '');
+    L.push(`💰 *التحصيل:* ${payment}`);
     if (r.collected) L.push(`المحصل: ${money(r.collected)} ج`);
-    if (r.remaining > 0) L.push(`المتبقي: ${money(r.remaining)} ج`);
-    if (loc) L.push(`الموقع: ${loc.link}`);
-    if (order.notes && order.notes.trim()) L.push(`ملاحظات: ${order.notes.trim()}`);
-    L.push('', `المندوب: ${REP.name}`);
+    if (r.remaining > 0) L.push(`المتبقي: *${money(r.remaining)} ج*`);
+    if (order.notes && order.notes.trim()) L.push('', `📝 *ملاحظات:* ${order.notes.trim()}`);
     return L.join('\n');
   }
   function waLink(text, phone){
