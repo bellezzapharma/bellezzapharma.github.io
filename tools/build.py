@@ -2,7 +2,7 @@
 """Build the Arabic Bellezza Pharma site from data/products.json.
 
 Run from the repository root:  python3 tools/build.py
-It writes index.html, products.html and p/<slug>.html, and refreshes sitemap.xml.
+It writes index.html, products.html and p/<slug>.html, then the English pages under en/ (tools/build_en.py), and refreshes sitemap.xml.
 To change a price or a product, edit data/products.json and run it again.
 """
 import json, os, html, urllib.parse, hashlib
@@ -89,7 +89,7 @@ def card(p, b):
 <div class="ca">{action}<a class="wa-i" href="{e(wa_link(order_text(p)))}" target="_blank" rel="noopener" aria-label="اطلب {e(p['name_ar'])} على واتساب">{ICON['wa']}</a></div></div></article>'''
 
 
-def head(title, desc, path, b, extra="", og_img="assets/photos/cover.jpg", search_meta=""):
+def head(title, desc, path, b, extra="", og_img="assets/photos/cover.jpg", search_meta="", en_path="en/"):
     return f'''<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -98,7 +98,8 @@ def head(title, desc, path, b, extra="", og_img="assets/photos/cover.jpg", searc
 <title>{e(title)}</title>
 {search_meta}<meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{SITE}{path}">
-<link rel="alternate" hreflang="en" href="{SITE}en/">
+<link rel="alternate" hreflang="ar" href="{SITE}{path}">
+<link rel="alternate" hreflang="en" href="{SITE}{en_path}">
 <meta property="og:type" content="website">
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
@@ -116,7 +117,7 @@ def head(title, desc, path, b, extra="", og_img="assets/photos/cover.jpg", searc
 '''
 
 
-def header(b, current=""):
+def header(b, current="", en_link="en/index.html"):
     opts = "".join(f'<option value="{c["id"]}">{e(c["ar"])}</option>' for c in D["categories"])
     nav = "".join(f'<li><a href="{b}products.html#{c["id"]}"{" aria-current=\"page\"" if current==c["id"] else ""}>{e(c["ar"])}</a></li>' for c in D["categories"])
     home = b + "index.html"
@@ -131,7 +132,7 @@ def header(b, current=""):
    <button type="submit">بحث</button>
   </form>
   <div class="acts">
-   <a class="ib lang" href="{b}en/index.html" hreflang="en" lang="en">English</a>
+   <a class="ib lang" href="{b}{en_link}" hreflang="en" lang="en">English</a>
    <a class="ib wa" href="{WA}" target="_blank" rel="noopener" aria-label="واتساب">{ICON['wa']}<span class="t">واتساب</span></a>
    <a class="ib call" href="tel:+201095033737" aria-label="اتصل {PHONE}">{ICON['call']}<span class="t" dir="ltr">{PHONE}</span></a>
    <button type="button" class="ib cartb" id="cartBtn" aria-label="سلة الطلب">{ICON['cart']}<span class="t">السلة</span><span class="badge" id="cartN" hidden>0</span></button>
@@ -184,8 +185,8 @@ def recent():
 
 
 def build_catalog():
-    cat = {"p": {p["slug"]: {"ar": p["name_ar"], "en": p["name_en"], "img": p["img"], "br": BRANDS[p["brand"]]["ar"],
-                             "v": [[v["size_ar"], v["price"]] for v in p["variants"]], "o": p["options"]} for p in P}}
+    cat = {"p": {p["slug"]: {"ar": p["name_ar"], "en": p["name_en"], "img": p["img"], "br": BRANDS[p["brand"]]["ar"], "be": BRANDS[p["brand"]]["en"],
+                             "v": [[v["size_ar"], v["price"], v["size_en"]] for v in p["variants"]], "o": p["options"]} for p in P}}
     open(os.path.join(ROOT, "assets", "catalog.js"), "w", encoding="utf-8").write(
         "/* built by tools/build.py from data/products.json */\nwindow.BZ_CAT=" + json.dumps(cat, ensure_ascii=False) + ";\n")
 
@@ -426,8 +427,8 @@ def build_products():
     extra = '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + "</script>\n"
     out = head("كل المنتجات والأسعار | بليزا فارما",
                "كل منتجات بليزا فارما: مكملات غذائية ومنتجات أطفال ومستحضرات للشعر والوجه والجسم، بأسعار الجمهور بالجنيه المصري، محدثة " + D["updated_ar"] + ".",
-               "products.html", b, extra)
-    out += header(b, "all")
+               "products.html", b, extra, en_path="en/products.html")
+    out += header(b, "all", "en/products.html")
     out += f'''<main><div class="wrap">
 <div class="pg-head"><div class="crumbs"><a href="index.html">الرئيسية</a> / المنتجات</div><h1 id="ttl">كل المنتجات والأسعار</h1><p>أسعار الجمهور بالجنيه المصري، محدثة {D['updated_ar']}. <a href="{CATALOGUE}" target="_blank" rel="noopener">حمّل الكتالوج (PDF)</a></p></div>
 <div class="tools">
@@ -488,8 +489,8 @@ def build_product(p):
         {"@type": "ListItem", "position": 3, "name": p["name_ar"]}]}
     extra = '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + "</script>\n" + '<script type="application/ld+json">' + json.dumps(bc, ensure_ascii=False) + "</script>\n"
     out = head(f"{p['name_ar']} | {p['name_en']} | بليزا فارما", f"{p['name_ar']} ({p['name_en']}): {p['desc_ar']} سعر الجمهور {min_price(p)} ج.م.",
-               f"p/{p['slug']}.html", b, extra, og_img=p["img"])
-    out += header(b, p["cat"])
+               f"p/{p['slug']}.html", b, extra, og_img=p["img"], en_path=f"en/p/{p['slug']}.html")
+    out += header(b, p["cat"], f"en/p/{p['slug']}.html")
     out += f'''<main><div class="wrap">
 <div class="pg-head" style="padding-bottom:0"><div class="crumbs"><a href="../index.html">الرئيسية</a> / <a href="../products.html#{c['id']}">{e(c['ar'])}</a> / {e(p['name_ar'])}</div></div>
 <div class="pd">
@@ -525,7 +526,7 @@ def build_product(p):
 
 
 def build_sitemap():
-    urls = ["", "products.html"] + [f"p/{p['slug']}.html" for p in P] + ["en/", "en/products.html"]
+    urls = ["", "products.html"] + [f"p/{p['slug']}.html" for p in P] + ["en/", "en/products.html"] + [f"en/p/{p['slug']}.html" for p in P]
     body = "".join(f"  <url><loc>{SITE}{u}</loc></url>\n" for u in urls)
     open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8").write(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + body + "</urlset>\n")
@@ -538,4 +539,8 @@ if __name__ == "__main__":
     for p in P:
         build_product(p)
     build_sitemap()
-    print("built", len(P), "product pages")
+    import sys
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import build_en
+    build_en.build_all()
+    print("built", len(P), "product pages in Arabic and English")

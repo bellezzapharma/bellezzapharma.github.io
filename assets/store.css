@@ -358,3 +358,13 @@ a.add:hover{background:#000}
 .ft .pays{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:28px;font-size:14px}
 .ft .pays b{background:#3a3536;color:#fff;border-radius:8px;padding:4px 10px;font-weight:600}
 .drawer[hidden]{display:none}
+
+/* English pages (left to right) */
+html[dir=ltr] .slide::before{background:linear-gradient(to right,rgba(74,9,16,.94) 0%,rgba(74,9,16,.78) 38%,rgba(74,9,16,.08) 72%)}
+html[dir=ltr] .cnav.prev{right:auto;left:14px}
+html[dir=ltr] .cnav.next{left:auto;right:14px}
+html[dir=ltr] .drawer{transform:translateX(-100%)}
+html[dir=ltr] .drawer.on{transform:none}
+html[dir=ltr] .fab{inset-inline-start:auto;inset-inline-end:16px}
+@media (max-width:700px){html[dir=ltr] .slide::before{background:linear-gradient(to top,rgba(74,9,16,.96) 0%,rgba(74,9,16,.8) 45%,rgba(74,9,16,.05) 80%)}}
+.pay-ar{direction:rtl;text-align:right}
