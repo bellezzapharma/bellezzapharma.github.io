@@ -1,19 +1,25 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Bellezza Pharma — Cosmetics &amp; Food Supplements, Egypt</title>
-<meta name="description" content="Bellezza Pharma (بليزا فارما) is an Egyptian cosmetics and food-supplements company founded in 2015, supplying pharmacies and cosmetics shops from offices in Giza, Tanta and Sohag. Brands include Pedro, Suez, Baby Locca, Norgin, Sevapure and Colors Lab.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بليزا فارما | مستحضرات تجميل ومكملات غذائية مصرية</title>
+<meta name="claude:search" content="Arabic right-to-left website for an Egyptian cosmetics and food supplements company, laid out like an online beauty store. Visitors search products, browse categories and brands, see product cards with consumer prices in Egyptian pounds and order on WhatsApp. Red and white brand look with offices, contact and payment details.">
+<meta name="description" content="بليزا فارما (Bellezza Pharma) شركة مصرية لمستحضرات التجميل والمكملات الغذائية من 2015. منتجات بيدرو وسويس وبيبي لوكا ونورجين وسيفابيور وكولورز لاب بأسعار الجمهور، وفروع في الجيزة وطنطا وسوهاج.">
 <link rel="canonical" href="https://bellezzapharma.github.io/">
+<link rel="alternate" hreflang="en" href="https://bellezzapharma.github.io/en/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Bellezza Pharma">
-<meta property="og:description" content="Cosmetics and food supplements for Egyptian pharmacies and cosmetics shops, since 2015.">
+<meta property="og:title" content="بليزا فارما | مستحضرات تجميل ومكملات غذائية مصرية">
+<meta property="og:description" content="بليزا فارما (Bellezza Pharma) شركة مصرية لمستحضرات التجميل والمكملات الغذائية من 2015. منتجات بيدرو وسويس وبيبي لوكا ونورجين وسيفابيور وكولورز لاب بأسعار الجمهور، وفروع في الجيزة وطنطا وسوهاج.">
 <meta property="og:url" content="https://bellezzapharma.github.io/">
 <meta property="og:image" content="https://bellezzapharma.github.io/assets/photos/cover.jpg">
-<meta property="og:locale" content="en_US">
+<meta property="og:locale" content="ar_EG">
 <meta name="theme-color" content="#E3141B">
 <link rel="icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/store.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -41,281 +47,263 @@
   ]
 }
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css">
-<style>
-/* hero */
-.hero{padding:0;border-bottom:1px solid var(--line)}
-.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;min-height:560px}
-.hero .copy{padding:80px 56px 80px 0;display:flex;flex-direction:column;justify-content:center}
-.hero h1{font-size:clamp(40px,5.6vw,68px);line-height:1.02;font-weight:800;letter-spacing:-.035em}
-.hero .lede{font-size:19px;color:var(--grey);margin:22px 0 34px;max-width:30em}
-.hero .acts{display:flex;gap:12px;flex-wrap:wrap}
-.hero .photo{background:url('assets/photos/cover.jpg') center 40%/cover;margin-right:calc(-1 * max(24px, (100vw - var(--max)) / 2 + 24px));min-height:420px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
-.chips a{font-size:14px;font-weight:600;text-decoration:none;padding:6px 12px;border-radius:999px;background:var(--blush);color:var(--wine)}
-.chips a:hover{background:var(--red);color:#fff}
-.hero .brands p{color:#F0C9CC;font-size:15px;margin-bottom:18px}
-.hero .brands ul{list-style:none}
-.hero .brands li{font-size:clamp(30px,3.6vw,46px);font-weight:700;line-height:1.18;letter-spacing:-.02em}
-.hero .brands li a{text-decoration:none}
-.hero .brands li a:hover{color:#FF8A8F}
-@media (max-width:900px){
-  .hero .wrap{grid-template-columns:1fr;min-height:0}
-  .hero .copy{padding:56px 0 44px}
-  .hero .photo{margin:0 -24px;min-height:300px}
-}
-
-/* about line */
-.about{padding:56px 0;background:var(--blush)}
-.about p{font-size:clamp(20px,2.4vw,26px);line-height:1.45;max-width:46em;font-weight:600;letter-spacing:-.01em}
-
-/* categories */
-.cats{display:grid;grid-template-columns:repeat(6,1fr);gap:20px}
-.cc{grid-column:span 2;border-radius:20px;overflow:hidden;border:1.5px solid var(--line);text-decoration:none;display:flex;flex-direction:column;background:#fff}
-.cc.wide{grid-column:span 3}
-.cc:hover{border-color:var(--ink)}
-.cc .ph{aspect-ratio:16/9;background-size:cover;background-position:center 35%}
-.cc .tx{padding:18px 20px 22px}
-.cc .tag{font-size:12px;font-weight:700;letter-spacing:2px;color:var(--red);text-transform:uppercase}
-.cc h3{font-size:24px;font-weight:700;letter-spacing:-.015em;margin-top:4px}
-.cc h3 span{font-family:Cairo,var(--f);font-weight:600;font-size:18px;color:var(--grey);float:right}
-.cc p{color:var(--grey);margin-top:6px;font-size:15.5px}
-.cc .price{font-weight:700;margin-top:10px;font-size:15px}
-@media (max-width:900px){.cats{grid-template-columns:1fr}.cc,.cc.wide{grid-column:auto}}
-.more{margin-top:32px}
-
-/* export */
-#export{background:var(--ink);color:#fff}
-#export .head p{color:#cfcaca}
-.exp{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
-.exp ul{list-style:none;display:grid;gap:10px;margin:0 0 28px}
-.exp li{padding-left:22px;position:relative;color:#eee}
-.exp li::before{content:"";position:absolute;left:0;top:.6em;width:10px;height:10px;border-radius:50%;background:var(--red)}
-.exp .ph{border-radius:20px;min-height:320px;background:url('assets/photos/skin.jpg') center 40%/cover}
-#export .btn.line{color:#fff;border-color:#fff}#export .btn.line:hover{background:rgba(255,255,255,.1)}
-@media (max-width:900px){.exp{grid-template-columns:1fr}}
-
-/* offices */
-#offices{background:var(--blush)}
-.offices{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
-.office h3{font-size:22px;font-weight:700;margin-bottom:2px}
-.office .region{color:var(--red);font-weight:600;font-size:15px;margin-bottom:12px}
-.office address{font-style:normal;color:var(--ink)}
-@media (max-width:800px){.offices{grid-template-columns:1fr;gap:28px}}
-.map{margin-top:40px}
-
-/* contact */
-.contact{display:block}
-.big{font-size:clamp(34px,4.4vw,52px);font-weight:800;letter-spacing:-.03em;line-height:1.05;text-decoration:none;display:inline-block}
-.big:hover{color:var(--red)}
-.cl{margin-top:26px;display:grid;gap:14px}
-.cl .k{color:var(--grey);font-size:14px}
-.cl .v{font-weight:600;font-size:18px}
-.socials{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
-.socials a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;border:1.5px solid var(--line);padding:10px 16px;border-radius:999px}
-.socials a:hover{border-color:var(--red);color:var(--red)}
-.socials svg{width:18px;height:18px;fill:currentColor}
-@media (max-width:800px){.contact{grid-template-columns:1fr;gap:40px}}
-
-/* payment */
-details.pay{border:1.5px solid var(--line);border-radius:18px;padding:0 24px;background:#fff}
-details.pay[open]{border-color:var(--ink)}
-details.pay summary{cursor:pointer;list-style:none;padding:22px 0;font-weight:700;font-size:20px;display:flex;justify-content:space-between;align-items:center;gap:16px}
-details.pay summary::-webkit-details-marker{display:none}
-details.pay summary span{color:var(--grey);font-weight:500;font-size:15px}
-details.pay summary::after{content:"+";font-size:28px;font-weight:400;color:var(--red);line-height:1}
-details.pay[open] summary::after{content:"–"}
-.pr{display:flex;align-items:center;gap:16px;padding:14px 0;border-top:1px solid var(--line)}
-.pr .t{flex:1;min-width:0}
-.pr .k{font-size:14px;color:var(--grey)}
-.pr .v{font-weight:700;font-size:19px;word-break:break-word}
-.pr .v[lang=ar]{font-size:17px;direction:rtl;unicode-bidi:plaintext}
-.copy-btn{border:1.5px solid var(--red);background:#fff;color:var(--red);font-family:inherit;font-weight:700;font-size:14px;padding:7px 14px;border-radius:999px;cursor:pointer;flex:0 0 auto}
-.copy-btn.ok{background:#1a9e57;border-color:#1a9e57;color:#fff}
-.note{font-size:15px;color:#8A1016;background:var(--blush);border-radius:12px;padding:12px 14px;margin:6px 0 14px}
-
-/* payment section */
-#payment{background:var(--blush)}
-#payment .steps{padding-left:0}
-.paygrid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:start}
-.pm{background:#fff;border-radius:20px;padding:24px 24px 18px;border:1.5px solid var(--line)}
-.pm h3{font-size:22px;font-weight:700;margin-bottom:6px}
-.steps{padding-left:20px;padding-inline-start:20px;display:grid;gap:8px;margin-top:6px}
-.after{margin-top:28px;font-size:17px}
-@media (max-width:900px){.paygrid{grid-template-columns:1fr}}
-</style>
 </head>
 <body>
-
-<header class="top">
-  <div class="wrap">
-    <a class="logo" href="./" aria-label="Bellezza Pharma home"><img src="assets/logo.png" alt="Bellezza Pharma" width="74" height="46"></a>
-    <nav aria-label="Main">
-      <a href="products.html">Products</a>
-      <a href="#export">Export</a>
-      <a href="#offices">Offices</a>
-      <a href="#payment">Payment</a>
-      <a href="#contact">Contact</a>
-    </nav>
-    <a class="call" href="tel:+201095033737">Call 01095033737</a>
+<div class="ann">أسعار الجمهور بالجنيه المصري، محدثة ديسمبر 2026 · للطلب والاستفسار <a href="tel:+201095033737" dir="ltr">01095033737</a></div>
+<header class="hd">
+ <div class="wrap row">
+  <a class="logo" href="index.html" aria-label="بليزا فارما، الصفحة الرئيسية"><img src="assets/logo.png" alt="Bellezza Pharma" width="74" height="49"></a>
+  <form class="sf" role="search" action="products.html" method="get">
+   <label class="sr" for="hq">ابحث عن منتج</label>
+   <input id="hq" name="q" type="search" placeholder="ابحث عن منتج، مثلا بيدرو أو واقي شمس" autocomplete="off">
+   <select name="cat" aria-label="القسم"><option value="">كل الأقسام</option><option value="supplements">مكملات غذائية</option><option value="baby-care">منتجات الأطفال</option><option value="hair-care">العناية بالشعر</option><option value="skin-care">الوجه والبشرة</option><option value="body-care">العناية بالجسم</option></select>
+   <button type="submit">بحث</button>
+  </form>
+  <div class="acts">
+   <a class="ib lang" href="en/index.html" hreflang="en" lang="en">English</a>
+   <a class="ib wa" href="https://wa.me/201095033737" target="_blank" rel="noopener" aria-label="واتساب"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2 .7 2.8.6.4-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.3z"/></svg><span class="t">واتساب</span></a>
+   <a class="ib call" href="tel:+201095033737" aria-label="اتصل 01095033737"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg><span class="t" dir="ltr">01095033737</span></a>
   </div>
+ </div>
+ <nav class="nv" aria-label="الأقسام"><div class="wrap"><ul>
+  <li><a href="products.html">كل المنتجات</a></li><li><a href="products.html#supplements">مكملات غذائية</a></li><li><a href="products.html#baby-care">منتجات الأطفال</a></li><li><a href="products.html#hair-care">العناية بالشعر</a></li><li><a href="products.html#skin-care">الوجه والبشرة</a></li><li><a href="products.html#body-care">العناية بالجسم</a></li>
+  <li class="sep" aria-hidden="true"></li>
+  <li><a href="index.html#brands">البراندات</a></li><li><a href="index.html#export">التصدير</a></li><li><a href="index.html#offices">فروعنا</a></li><li><a href="index.html#payment">طرق الدفع</a></li><li><a href="index.html#contact">تواصل معنا</a></li>
+ </ul></div></nav>
 </header>
-
 <main>
-  <section class="hero">
-    <div class="wrap">
-      <div class="copy">
-        <h1>Hair, skin and wellness care, made in Egypt.</h1>
-        <p class="lede">Bellezza Pharma has supplied cosmetics and food supplements to pharmacies and beauty shops since 2015, from offices in Giza, Tanta and Sohag.</p>
-        <div class="acts">
-          <a class="btn" href="products.html">See products and prices</a>
-          <a class="btn line" href="#contact">Contact us</a>
-        </div>
-        <div class="chips"><a href="products.html#pedro">Pedro</a><a href="products.html#suez">Suez</a><a href="products.html#baby-locca">Baby Locca</a><a href="products.html#norgin">Norgin</a><a href="products.html#sevapure">Sevapure</a><a href="products.html#colors-lab">Colors Lab</a><a href="products.html#supplements">Bellezza Supplements</a></div>
-      </div>
-      <div class="photo" role="img" aria-label="Skincare serums and cream with green leaves"></div>
-    </div>
-  </section>
-
-  <section class="about">
-    <div class="wrap">
-      <p>We develop and market 33 products in three categories: food supplements, baby care, and cosmetics for hair, face and body. Our sales teams visit pharmacies and cosmetics shops across Greater Cairo, the Delta and Upper Egypt, and we work with distributors outside Egypt.</p>
-    </div>
-  </section>
-
-  <section id="lines">
-    <div class="wrap">
-      <div class="head">
-        <h2>Our products</h2>
-        <p>Three categories, 33 products. Consumer prices in Egyptian pounds, updated December 2026.</p>
-      </div>
-      <div class="cats">
-        <a class="cc" href="products.html#supplements"><div class="ph" style="background-image:url('assets/photos/sup.jpg')"></div><div class="tx"><div class="tag">01 · Food supplements</div><h3>Food Supplements<span lang="ar">مكملات غذائية</span></h3><p>Vita Pro, Ivy syrup, Omega-3, Vitamin D3 drops and Alpha Amylase.</p><div class="price">6 products, EGP 58–230</div></div></a>
-        <a class="cc" href="products.html#baby-care"><div class="ph" style="background-image:url('assets/photos/baby.jpg')"></div><div class="tx"><div class="tag">02 · Baby care</div><h3>Baby Care<span lang="ar">منتجات الأطفال</span></h3><p>Baby Locca umbilical cord spray and Pedro oral care spray.</p><div class="price">3 products, EGP 60–79</div></div></a>
-        <a class="cc" href="products.html#hair-care"><div class="ph" style="background-image:url('assets/photos/hair.jpg')"></div><div class="tx"><div class="tag">03 · Cosmetics</div><h3>Hair Care<span lang="ar">العناية بالشعر</span></h3><p>Pedro caffeine serums and anti-hair fall shampoo, Strands of Herbs leave-in.</p><div class="price">4 products, EGP 220–280</div></div></a>
-        <a class="cc wide" href="products.html#skin-care"><div class="ph" style="background-image:url('assets/photos/skin.jpg')"></div><div class="tx"><div class="tag">03 · Cosmetics</div><h3>Face and Skin Care<span lang="ar">الوجه والبشرة</span></h3><p>Jackstril facial wash, Treo vitamin C serum, whitening cream, Suez, Norgin SPF 50+ and Colors-Lab concealer.</p><div class="price">9 products, EGP 78–400</div></div></a>
-        <a class="cc wide" href="products.html#body-care"><div class="ph" style="background-image:url('assets/photos/body.jpg')"></div><div class="tx"><div class="tag">03 · Cosmetics</div><h3>Body Care<span lang="ar">العناية بالجسم</span></h3><p>Sevapure roll-ons and sprays, Dianty-Glam body mists and Pedro intimate wash.</p><div class="price">11 products, EGP 80–160</div></div></a>
-      </div>
-      <a class="btn line more" href="products.html">All products and prices</a>
-    </div>
-  </section>
-
-  <section id="export">
-    <div class="wrap exp">
-      <div>
-        <div class="head" style="margin-bottom:24px"><h2>Export and distribution</h2><p>We are looking for distributors, importers and agents in the Gulf, Iraq, Jordan, Libya, Sudan and Africa.</p></div>
-        <ul>
-          <li>33 products in food supplements, baby care and cosmetics</li>
-          <li>Bilingual catalogue in English and Arabic</li>
-          <li>Marketing material for every product</li>
-          <li>Samples, registration documents and quotations on request</li>
-        </ul>
-        <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="assets/docs/Bellezza-Pharma-Catalogue-2026.pdf" download>Download the catalogue (PDF)</a><a class="btn line" href="mailto:Bellezzapharma@gmail.com?subject=Export%20enquiry">Send an enquiry</a></div>
-      </div>
-      <div class="ph" role="img" aria-label="Woman applying face cream"></div>
-    </div>
-  </section>
-
-  <section id="offices">
-    <div class="wrap">
-      <div class="head">
-        <h2>Our offices</h2>
-        <p>Three offices so our teams can reach pharmacies across the country.</p>
-      </div>
-      <div class="offices">
-        <div class="office">
-          <h3>Giza</h3>
-          <div class="region">Head office</div>
-          <address>Al Salam Tower, 2nd Floor<br>Al Taawon Area, King Faisal Main Street<br>Giza</address>
-        </div>
-        <div class="office">
-          <h3>Tanta</h3>
-          <div class="region">Delta branch</div>
-          <address>Al Taqwa Tower, 2nd Floor<br>Al Wafaa Street, Stadium Area<br>Tanta, Gharbia</address>
-        </div>
-        <div class="office">
-          <h3>Sohag</h3>
-          <div class="region">Upper Egypt branch</div>
-          <address>Al Tahrir Tower, 3rd Floor<br>Al Tahrir Street, Al Malek City Area<br>Sohag</address>
-        </div>
-      </div>
-      <a class="btn line map" href="https://share.google/cEU23NBuKIfzssGTL" target="_blank" rel="noopener">Open in Google Maps</a>
-    </div>
-  </section>
-
-  <section id="contact">
-    <div class="wrap contact">
-      <div>
-        <div class="head" style="margin-bottom:28px"><h2>Talk to us</h2><p>For orders, distribution and export enquiries.</p></div>
-        <a class="big" href="tel:+201095033737">01095033737</a>
-        <div class="cl">
-          <div><div class="k">Landline</div><a class="v" href="tel:+20403759602" style="text-decoration:none">040 375 9602</a></div>
-          <div><div class="k">Email</div><a class="v" href="mailto:Bellezzapharma@gmail.com">Bellezzapharma@gmail.com</a></div>
-        </div>
-        <div class="socials">
-          <a href="https://www.facebook.com/share/1CLthyuSmF/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.5 1.6-1.5h1.7V4.4c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.1v2.4H7.7V14h2.7v8h3.1z"/></svg>Facebook</a>
-          <a href="https://www.instagram.com/bellezzapharma" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7.3a4.7 4.7 0 1 0 0 9.4 4.7 4.7 0 0 0 0-9.4zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm6-7.9a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0zM12 4.6c2.4 0 2.7 0 3.6.1 2.4.1 3.6 1.3 3.7 3.7.1.9.1 1.2.1 3.6s0 2.7-.1 3.6c-.1 2.4-1.3 3.6-3.7 3.7-.9.1-1.2.1-3.6.1s-2.7 0-3.6-.1c-2.4-.1-3.6-1.3-3.7-3.7-.1-.9-.1-1.2-.1-3.6s0-2.7.1-3.6c.1-2.4 1.3-3.6 3.7-3.7.9-.1 1.2-.1 3.6-.1zM12 3c-2.4 0-2.8 0-3.7.1C5 3.2 3.2 5 3.1 8.3 3 9.2 3 9.6 3 12s0 2.8.1 3.7c.1 3.3 1.9 5.1 5.2 5.2.9.1 1.3.1 3.7.1s2.8 0 3.7-.1c3.3-.1 5.1-1.9 5.2-5.2.1-.9.1-1.3.1-3.7s0-2.8-.1-3.7C20.8 5 19 3.2 15.7 3.1 14.8 3 14.4 3 12 3z"/></svg>Instagram</a>
-          <a href="https://www.tiktok.com/@bellezza.pharma" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-1.8-2.5V9.7a5.7 5.7 0 1 0 4.9 5.7V9.1a7.3 7.3 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.2-1.6z"/></svg>TikTok</a>
-        </div>
-      </div>
-
-    </div>
-  </section>
-  <section id="payment" lang="ar" dir="rtl">
-    <div class="wrap">
-      <div class="head">
-        <h2>طرق الدفع</h2>
-        <p>تقدر تدفع الفاتورة عن طريق فودافون كاش، أو تحويل بنكي على حسابنا في بنك CIB، أو إنستاباي.</p>
-      </div>
-      <div class="paygrid">
-        <div class="pm">
-          <h3>فودافون كاش</h3>
-          <div class="pr"><div class="t"><div class="v" dir="ltr">01000069431</div></div><button class="copy-btn" data-copy="01000069431">نسخ</button></div>
-          <div class="pr"><div class="t"><div class="v" dir="ltr">01036315989</div></div><button class="copy-btn" data-copy="01036315989">نسخ</button></div>
-          <div class="pr"><div class="t"><div class="v" dir="ltr">01022874520</div></div><button class="copy-btn" data-copy="01022874520">نسخ</button></div>
-          <p class="note">فيه رسوم تحويل 1%. يعني علشان تدفع 1,000 جنيه، حوّل 1,010 جنيه.</p>
-        </div>
-        <div class="pm">
-          <h3>تحويل بنكي — CIB</h3>
-          <div class="pr"><div class="t"><div class="k">رقم الحساب</div><div class="v" dir="ltr">100069957093</div></div><button class="copy-btn" data-copy="100069957093">نسخ</button></div>
-          <div class="pr"><div class="t"><div class="k">اسم المستفيد (زي ما هو متسجل في البنك بالظبط)</div><div class="v" lang="ar">شركة بليزا فارما لمستحضرات التجميل والمكملات الغذائية</div></div><button class="copy-btn" data-copy="شركة بليزا فارما لمستحضرات التجميل والمكملات الغذائية">نسخ</button></div>
-          <div class="pr"><div class="t"><div class="k">البنك</div><div class="v">البنك التجاري الدولي (CIB)</div></div></div>
-        </div>
-        <div class="pm">
-          <h3>إنستاباي</h3>
-          <ol class="steps">
-            <li>افتح تطبيق إنستاباي واختار <b>إرسال أموال</b>.</li>
-            <li>اختار <b>حساب بنكي</b> وبعدين اختار <b>CIB</b>.</li>
-            <li>اكتب رقم الحساب <b dir="ltr">100069957093</b> واسم المستفيد الموجود تحت التحويل البنكي.</li>
-          </ol>
-          <button class="copy-btn" data-copy="100069957093" style="margin-top:14px">نسخ رقم الحساب</button>
-        </div>
-      </div>
-      <p class="after">بعد الدفع، ابعت صورة التحويل على واتساب <a href="https://wa.me/201095033737" dir="ltr">01095033737</a> علشان نأكد الدفع.</p>
-    </div>
-  </section>
-</main>
-
-<footer>
-  <div class="wrap">
-    <div><strong>Bellezza Pharma</strong>Inspire confidence. Founded 2015.</div>
-    <div>Giza, Tanta and Sohag, Egypt<br><a href="mailto:Bellezzapharma@gmail.com">Bellezzapharma@gmail.com</a></div>
-    <div class="soc"><a href="https://www.facebook.com/share/1CLthyuSmF/">Facebook</a><a href="https://www.instagram.com/bellezzapharma">Instagram</a><a href="https://www.tiktok.com/@bellezza.pharma">TikTok</a></div>
+<section class="hero"><div class="wrap hg">
+ <div class="hb">
+  <div class="tx">
+   <h1>عناية بالشعر والبشرة والصحة، صناعة مصرية</h1>
+   <p>من 2015 بنوفر مستحضرات التجميل والمكملات الغذائية للصيدليات ومحلات التجميل، من فروعنا في الجيزة وطنطا وسوهاج.</p>
+   <div class="b"><a class="btn wh" href="products.html">تسوق كل المنتجات</a><a class="btn ghost" href="https://wa.me/201095033737" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2 .7 2.8.6.4-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.3z"/></svg>اطلب على واتساب</a></div>
   </div>
-</footer>
+  <div class="ph" role="img" aria-label="سيرم وكريمات للعناية بالبشرة"></div>
+ </div>
+ <div class="side">
+  <a class="pt" href="products.html#hair-care" style="background-image:url('assets/photos/hair.jpg')"><div><b>العناية بالشعر</b><span>سيرم وشامبو بيدرو بالكافيين</span></div></a>
+  <a class="pt" href="p/norgin-sunscreen.html" style="background-image:url('assets/photos/skin.jpg')"><div><b>واقي شمس نورجين SPF 50+</b><span>50 جم و100 جم</span></div></a>
+ </div>
+</div></section>
 
+<div class="trust"><div class="wrap"><ul>
+ <li><b>2015</b><span>سنة التأسيس</span></li>
+ <li><b>33</b><span>صنف في المكملات والأطفال والتجميل</span></li>
+ <li><b>3</b><span>فروع: الجيزة وطنطا وسوهاج</span></li>
+ <li><b>3</b><span>طرق دفع: فودافون كاش وCIB وإنستاباي</span></li>
+</ul></div></div>
+
+<section id="brands"><div class="wrap">
+ <div class="sh"><div><h2>براندات بليزا فارما</h2><p>اختار البراند وشوف كل منتجاته وأسعاره.</p></div><a class="all" href="products.html">كل المنتجات ←</a></div>
+ <div class="brands"><a href="products.html#brand-pedro"><b dir="ltr">Pedro</b><span>بيدرو</span><small>6 منتجات</small></a><a href="products.html#brand-suez"><b dir="ltr">Suez</b><span>سويس</span><small>منتج واحد</small></a><a href="products.html#brand-baby-locca"><b dir="ltr">Baby Locca</b><span>بيبي لوكا</span><small>منتجين</small></a><a href="products.html#brand-norgin"><b dir="ltr">Norgin</b><span>نورجين</span><small>منتج واحد</small></a><a href="products.html#brand-sevapure"><b dir="ltr">Sevapure</b><span>سيفابيور</span><small>منتجين</small></a><a href="products.html#brand-colors-lab"><b dir="ltr">Colors Lab</b><span>كولورز لاب</span><small>منتج واحد</small></a><a href="products.html#brand-bellezza"><b dir="ltr">Bellezza Supplements</b><span>بليزا للمكملات</span><small>6 منتجات</small></a><a href="products.html#brand-treo"><b dir="ltr">Treo</b><span>تريو</span><small>منتج واحد</small></a><a href="products.html#brand-jackstril"><b dir="ltr">Jackstril</b><span>جاكستريل</span><small>منتج واحد</small></a><a href="products.html#brand-strands"><b dir="ltr">Strands of Herbs</b><span>ستراندز أوف هيربز</span><small>منتج واحد</small></a><a href="products.html#brand-dianty-glam"><b dir="ltr">Dianty-Glam</b><span>دياني جلام</span><small>منتج واحد</small></a></div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+ <div class="sh"><div><h2>تسوق حسب القسم</h2></div></div>
+ <div class="cg"><a href="products.html#supplements"><div class="c" style="background-image:url('assets/photos/sup.jpg')" role="img" aria-label="مكملات غذائية"></div><b>مكملات غذائية</b><span>6 منتجات</span></a><a href="products.html#baby-care"><div class="c" style="background-image:url('assets/photos/baby.jpg')" role="img" aria-label="منتجات الأطفال"></div><b>منتجات الأطفال</b><span>3 منتجات</span></a><a href="products.html#hair-care"><div class="c" style="background-image:url('assets/photos/hair.jpg')" role="img" aria-label="العناية بالشعر"></div><b>العناية بالشعر</b><span>4 منتجات</span></a><a href="products.html#skin-care"><div class="c" style="background-image:url('assets/photos/skin.jpg')" role="img" aria-label="الوجه والبشرة"></div><b>الوجه والبشرة</b><span>6 منتجات</span></a><a href="products.html#body-care"><div class="c" style="background-image:url('assets/photos/body.jpg')" role="img" aria-label="العناية بالجسم"></div><b>العناية بالجسم</b><span>4 منتجات</span></a></div>
+</div></section>
+
+<section style="padding-top:8px"><div class="wrap">
+ <div class="sh"><div><h2>منتجاتنا</h2><p>أسعار الجمهور بالجنيه المصري، محدثة ديسمبر 2026.</p></div><a class="all" href="products.html">شوف الـ 23 منتج ←</a></div>
+ <div class="tabs" role="group" aria-label="اختار القسم"><button data-tab="all" aria-pressed="true">الكل</button><button data-tab="supplements" aria-pressed="false">مكملات غذائية</button><button data-tab="baby-care" aria-pressed="false">منتجات الأطفال</button><button data-tab="hair-care" aria-pressed="false">العناية بالشعر</button><button data-tab="skin-care" aria-pressed="false">الوجه والبشرة</button><button data-tab="body-care" aria-pressed="false">العناية بالجسم</button></div>
+ <div class="grid" id="home-grid"><article class="card" data-cat="supplements" data-brand="bellezza" data-price="230" data-s="فيتا برو vita pro بليزا للمكملات bellezza supplements مكملات غذائية تركيبة غنية بالبروتين (واي بروتين) والكربوهيدرات والفيتامينات والمعادن، بطعم الشوكولاتة. protein formula with whey protein, carbohydrates, vitamins and minerals. chocolate flavour.">
+<a class="ph" href="p/vita-pro.html" tabindex="-1" aria-hidden="true"><img src="assets/products/vitapro.jpg" alt="فيتا برو" width="720" height="720" loading="lazy"></a>
+<div class="cb"><span class="br">بليزا للمكملات</span><h3><a href="p/vita-pro.html">فيتا برو</a></h3><p class="en" dir="ltr">Vita Pro</p>
+<div class="meta">150 جم</div><div class="pr"><b>230</b> ج.م</div>
+<a class="wa" href="https://wa.me/201095033737?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%81%D9%8A%D8%AA%D8%A7%20%D8%A8%D8%B1%D9%88%20%28Vita%20Pro%29" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2 .7 2.8.6.4-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.3z"/></svg>اطلب على واتساب</a></div></article><article class="card" data-cat="supplements" data-brand="bellezza" data-price="69" data-s="بليزا آيفي شراب، فراولة bellezza ivy syrup, strawberry بليزا للمكملات bellezza supplements مكملات غذائية شراب مكمل غذائي يدعم صحة الجهاز التنفسي، بطعم الفراولة. food supplement syrup that supports respiratory health. strawberry flavour.">
+<a class="ph" href="p/ivy-strawberry.html" tabindex="-1" aria-hidden="true"><img src="assets/products/ivy-straw.jpg" alt="بليزا آيفي شراب، فراولة" width="720" height="720" loading="lazy"></a>
+<div class="cb"><span class="br">بليزا للمكملات</span><h3><a href="p/ivy-strawberry.html">بليزا آيفي شراب، فراولة</a></h3><p class="en" dir="ltr">Bellezza Ivy Syrup, Strawberry</p>
+<div class="meta">120 مل</div><div class="pr"><b>69</b> ج.م</div>
+<a class="wa" href="https://wa.me/201095033737?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%A8%D9%84%D9%8A%D8%B2%D8%A7%20%D8%A2%D9%8A%D9%81%D9%8A%20%D8%B4%D8%B1%D8%A7%D8%A8%D8%8C%20%D9%81%D8%B1%D8%A7%D9%88%D9%84%D8%A9%20%28Bellezza%20Ivy%20Syrup%2C%20Strawberry%29" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2 .7 2.8.6.4-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.3z"/></svg>اطلب على واتساب</a></div></article><article class="card" data-cat="supplements" data-brand="bellezza" data-price="69" data-s="بليزا آيفي شراب، نعناع bellezza ivy syrup, mint بليزا للمكملات bellezza supplements مكملات غذائية شراب مكمل غذائي يدعم صحة الجهاز التنفسي، بطعم النعناع. food supplement syrup that supports respiratory health. mint flavour.">
+<a class="ph" href="p/ivy-mint.html" tabindex="-1" aria-hidden="true"><img src="assets/products/ivy-menthol.jpg" alt="بليزا آيفي شراب، نعناع" width="720" height="720" loading="lazy"></a>
+<div class="cb"><span class="br">بليزا للمكملات</span><h3><a href="p/ivy-mint.html">بليزا آيفي شراب، نعناع</a></h3><p class="en" dir="ltr">Bellezza Ivy Syrup, Mint</p>
+<div class="meta">120 مل</div><div class="pr"><b>69</b> ج.م</div>
+<a class="wa" href="https://wa.me/201095033737?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%A8%D9%84%D9%8A%D8%B2%D8%A7%20%D8%A2%D9%8A%D9%81%D9%8A%20%D8%B4%D8%B1%D8%A7%D8%A8%D8%8C%20%D9%86%D8%B9%D9%86%D8%A7%D8%B9%20%28Bellezza%20Ivy%20Syrup%2C%20Mint%29" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2 .7 2.8.6.4-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.3z"/></svg>اطلب على واتساب</a></div></article><article class="card" data-cat="supplements" data-brand="bellezza" data-price="105" data-s="بليزا أوميجا bellezza omega بليزا للمكملات bellezza supplements مكملات غذائية مكمل أوميجا 3 (dha وepa) بطعم الليمون، يدعم صحة المخ والقلب والإبصار. omega-3 (dha, epa) supplement with lemon flavour. supports brain, heart and vision health.">
+<a class="ph" href="p/omega.html" tabindex="-1" aria-hidden="true"><img src="assets/products/omega.jpg" alt="بليزا أوميجا" width="720" height="720" loading="lazy"></a>
+<div class="cb"><span class="br">بليزا للمكملات</span><h3><a href="p/omega.html">بليزا أوميجا</a></h3><p class="en" dir="ltr">Bellezza Omega</p>
+<div class="meta">120 مل</div><div class="pr"><b>105</b> ج.م</div>
+<a class="wa" href="https://wa.me/201095033737?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%A8%D9%84%D9%8A%D8%B2%D8%A7%20%D8%A3%D9%88%D9%85%D9%8A%D8%AC%D8%A7%20%28Bellezza%20Omega%29" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2 .7 2.8.6.4-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.3z"/></svg>اطلب على واتساب</a></div></article><article class="card" data-cat="supplements" data-brand="bellezza" data-price="90" data-s="بليزا فيتامين د3 نقط bellezza vitamin d3 drops بليزا للمكملات bellezza supplements مكملات غذائية نقط فيتامين د3، 200 وحدة دولية في النقطة، تدعم صحة العظام. vitamin d3 drops, 200 iu per drop. supports bone health.">
+<a class="ph" href="p/vitamin-d3.html" tabindex="-1" aria-hidden="true"><img src="assets/products/vitd.jpg" alt="بليزا فيتامين د3 نقط" width="720" height="720" loading="lazy"></a>
+<div class="cb"><span class="br">بليزا للمكملات</span><h3><a href="p/vitamin-d3.html">بليزا فيتامين د3 نقط</a></h3><p class="en" dir="ltr">Bellezza Vitamin D3 Drops</p>
+<div class="meta">30 مل</div><div class="pr"><b>90</b> ج.م</div>
+<a class="wa" href="https://wa.me/201095033737?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%A8%D9%84%D9%8A%D8%B2%D8%A7%20%D9%81%D9%8A%D8%AA%D8%A7%D9%85%D9%8A%D9%86%20%D8%AF3%20%D9%86%D9%82%D8%B7%20%28Bellezza%20Vitamin%20D3%20Drops%29" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2 .7 2.8.6.4-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.3z"/></svg>اطلب على واتساب</a></div></article><article class="card" data-cat="supplements" data-brand="bellezza" data-price="58" data-s="بليزا ألفا أميليز bellezza alpha amylase بليزا للمكملات bellezza supplements مكملات غذائية شراب مكمل غذائي يدعم صحة الجهاز الهضمي، بطعم البرتقال. supplement syrup that supports digestive health. orange flavour.">
+<a class="ph" href="p/alpha-amylase.html" tabindex="-1" aria-hidden="true"><img src="assets/products/amylase.jpg" alt="بليزا ألفا أميليز" width="720" height="720" loading="lazy"></a>
+<div class="cb"><span class="br">بليزا للمكملات</span><h3><a href="p/alpha-amylase.html">بليزا ألفا أميليز</a></h3><p class="en" dir="ltr">Bellezza Alpha Amylase</p>
+<div class="meta">120 مل</div><div class="pr"><b>58</b> ج.م</div>
+<a class="wa" href="https://wa.me/201095033737?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%A8%D9%84%D9%8A%D8%B2%D8%A7%20%D8%A3%D9%84%D9%81%D8%A7%20%D8%A3%D9%85%D9%8A%D9%84%D9%8A%D8%B2%20%28Bellezza%20Alpha%20Amylase%29" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2 .7 2.8.6.4-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.3z"/></svg>اطلب على واتساب</a></div></article><article class="card" data-cat="baby-care" data-brand="baby-locca" data-price="60" data-s="بيبي لوكا سبراي موضعي baby locca topical spray بيبي لوكا baby locca منتجات الأطفال سبراي موضعي كحول إيثيلي 70% بمكونات مطهرة ومهدئة وواقية، للعناية بسرة حديثي الولادة. ethyl alcohol 70% topical spray with antiseptic, soothing and protective ingredients, for newborn umbilical cord care.">
+<a class="ph" href="p/baby-locca-60.html" tabindex="-1" aria-hidden="true"><img src="assets/products/locca-60.jpg" alt="بيبي لوكا سبراي موضعي" width="720" height="720" loading="lazy"></a>
+<div class="cb"><span class="br">بيبي لوكا</span><h3><a href="p/baby-locca-60.html">بيبي لوكا سبراي موضعي</a></h3><p class="en" dir="ltr">Baby Locca Topical Spray</p>
+<div class="meta">60 مل</div><div class="pr"><b>60</b> ج.م</div>
+<a class="wa" href="https://wa.me/201095033737?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%A8%D9%8A%D8%A8%D9%8A%20%D9%84%D9%88%D9%83%D8%A7%20%D8%B3%D8%A8%D8%B1%D8%A7%D9%8A%20%D9%85%D9%88%D8%B6%D8%B9%D9%8A%20%28Baby%20Locca%20Topical%20Spray%29" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2 .7 2.8.6.4-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.3z"/></svg>اطلب على واتساب</a></div></article><article class="card" data-cat="baby-care" data-brand="baby-locca" data-price="75" data-s="بيبي لوكا سبراي موضعي baby locca topical spray بيبي لوكا baby locca منتجات الأطفال نفس سبراي بيبي لوكا بحجم أكبر. the same baby locca topical spray in a larger size.">
+<a class="ph" href="p/baby-locca-100.html" tabindex="-1" aria-hidden="true"><img src="assets/products/locca-100.jpg" alt="بيبي لوكا سبراي موضعي" width="720" height="720" loading="lazy"></a>
+<div class="cb"><span class="br">بيبي لوكا</span><h3><a href="p/baby-locca-100.html">بيبي لوكا سبراي موضعي</a></h3><p class="en" dir="ltr">Baby Locca Topical Spray</p>
+<div class="meta">100 مل</div><div class="pr"><b>75</b> ج.م</div>
+<a class="wa" href="https://wa.me/201095033737?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%A8%D9%8A%D8%A8%D9%8A%20%D9%84%D9%88%D9%83%D8%A7%20%D8%B3%D8%A8%D8%B1%D8%A7%D9%8A%20%D9%85%D9%88%D8%B6%D8%B9%D9%8A%20%28Baby%20Locca%20Topical%20Spray%29" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2 .7 2.8.6.4-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.3z"/></svg>اطلب على واتساب</a></div></article><article class="card" data-cat="baby-care" data-brand="pedro" data-price="79" data-s="بيدرو سبراي للعناية بالفم pedro oral care spray بيدرو pedro منتجات الأطفال سبراي بالنعناع للعناية بالفم ونَفَس منعش. mint oral care spray for fresh breath.">
+<a class="ph" href="p/pedro-oral-spray.html" tabindex="-1" aria-hidden="true"><img src="assets/products/pedro-mouth.jpg" alt="بيدرو سبراي للعناية بالفم" width="720" height="720" loading="lazy"></a>
+<div class="cb"><span class="br">بيدرو</span><h3><a href="p/pedro-oral-spray.html">بيدرو سبراي للعناية بالفم</a></h3><p class="en" dir="ltr">Pedro Oral Care Spray</p>
+<div class="meta">60 مل</div><div class="pr"><b>79</b> ج.م</div>
+<a class="wa" href="https://wa.me/201095033737?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%A8%D9%8A%D8%AF%D8%B1%D9%88%20%D8%B3%D8%A8%D8%B1%D8%A7%D9%8A%20%D9%84%D9%84%D8%B9%D9%86%D8%A7%D9%8A%D8%A9%20%D8%A8%D8%A7%D9%84%D9%81%D9%85%20%28Pedro%20Oral%20Care%20Spray%29" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2 .7 2.8.6.4-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.3z"/></svg>اطلب على واتساب</a></div></article><article class="card" data-cat="hair-care" data-brand="pedro" data-price="260" data-s="بيدرو سيرم زيت للشعر pedro hair serum oil بيدرو pedro العناية بالشعر سيرم زيتي للشعر بالكافيين، يساعد على الحد من تساقط الشعر. hair serum oil with caffeine that helps control hair loss.">
+<a class="ph" href="p/pedro-hair-serum-oil.html" tabindex="-1" aria-hidden="true"><img src="assets/products/pedro-serum-150.jpg" alt="بيدرو سيرم زيت للشعر" width="720" height="720" loading="lazy"></a>
+<div class="cb"><span class="br">بيدرو</span><h3><a href="p/pedro-hair-serum-oil.html">بيدرو سيرم زيت للشعر</a></h3><p class="en" dir="ltr">Pedro Hair Serum Oil</p>
+<div class="meta">150 مل</div><div class="pr"><b>260</b> ج.م</div>
+<a class="wa" href="https://wa.me/201095033737?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%A8%D9%8A%D8%AF%D8%B1%D9%88%20%D8%B3%D9%8A%D8%B1%D9%85%20%D8%B2%D9%8A%D8%AA%20%D9%84%D9%84%D8%B4%D8%B9%D8%B1%20%28Pedro%20Hair%20Serum%20Oil%29" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2 .7 2.8.6.4-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.3z"/></svg>اطلب على واتساب</a></div></article><article class="card" data-cat="hair-care" data-brand="pedro" data-price="280" data-s="بيدرو سيرم للشعر pedro hair serum بيدرو pedro العناية بالشعر سيرم للشعر بتركيبة السيليكون والكافيين، يساعد على الحد من تساقط الشعر. silicone-based hair serum with caffeine that helps control hair loss.">
+<a class="ph" href="p/pedro-hair-serum.html" tabindex="-1" aria-hidden="true"><img src="assets/products/pedro-serum-75.jpg" alt="بيدرو سيرم للشعر" width="720" height="720" loading="lazy"></a>
+<div class="cb"><span class="br">بيدرو</span><h3><a href="p/pedro-hair-serum.html">بيدرو سيرم للشعر</a></h3><p class="en" dir="ltr">Pedro Hair Serum</p>
+<div class="meta">75 مل</div><div class="pr"><b>280</b> ج.م</div>
+<a class="wa" href="https://wa.me/201095033737?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%A8%D9%8A%D8%AF%D8%B1%D9%88%20%D8%B3%D9%8A%D8%B1%D9%85%20%D9%84%D9%84%D8%B4%D8%B9%D8%B1%20%28Pedro%20Hair%20Serum%29" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2 .7 2.8.6.4-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.3z"/></svg>اطلب على واتساب</a></div></article><article class="card" data-cat="hair-care" data-brand="pedro" data-price="220" data-s="بيدرو شامبو ضد تساقط الشعر pedro anti-hair fall shampoo بيدرو pedro العناية بالشعر شامبو ضد التساقط ومرطب بالبروكابيل والكافيين، لكل أنواع الشعر. anti-hair fall and hydrating shampoo with procapil and caffeine. for all hair types.">
+<a class="ph" href="p/pedro-shampoo.html" tabindex="-1" aria-hidden="true"><img src="assets/products/pedro-shampoo.jpg" alt="بيدرو شامبو ضد تساقط الشعر" width="720" height="720" loading="lazy"></a>
+<div class="cb"><span class="br">بيدرو</span><h3><a href="p/pedro-shampoo.html">بيدرو شامبو ضد تساقط الشعر</a></h3><p class="en" dir="ltr">Pedro Anti-Hair Fall Shampoo</p>
+<div class="meta">200 مل</div><div class="pr"><b>220</b> ج.م</div>
+<a class="wa" href="https://wa.me/201095033737?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%A8%D9%8A%D8%AF%D8%B1%D9%88%20%D8%B4%D8%A7%D9%85%D8%A8%D9%88%20%D8%B6%D8%AF%20%D8%AA%D8%B3%D8%A7%D9%82%D8%B7%20%D8%A7%D9%84%D8%B4%D8%B9%D8%B1%20%28Pedro%20Anti-Hair%20Fall%20Shampoo%29" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2 .7 2.8.6.4-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.3z"/></svg>اطلب على واتساب</a></div></article><article class="card" data-cat="hair-care" data-brand="strands" data-price="225" data-s="ستراندز أوف هيربز ليف إن strands of herbs leave-in conditioner ستراندز أوف هيربز strands of herbs العناية بالشعر بلسم بدون شطف لفك تشابك الشعر المموج والكيرلي، ينعّم ويلمّع ويقلل الهيشان. detangling leave-in conditioner for wavy and curly hair. softens, adds shine and controls frizz.">
+<a class="ph" href="p/strands-leave-in.html" tabindex="-1" aria-hidden="true"><img src="assets/products/strands.jpg" alt="ستراندز أوف هيربز ليف إن" width="720" height="720" loading="lazy"></a>
+<div class="cb"><span class="br">ستراندز أوف هيربز</span><h3><a href="p/strands-leave-in.html">ستراندز أوف هيربز ليف إن</a></h3><p class="en" dir="ltr">Strands of Herbs Leave-In Conditioner</p>
+<div class="meta">أنبوبة</div><div class="pr"><b>225</b> ج.م</div>
+<a class="wa" href="https://wa.me/201095033737?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%B3%D8%AA%D8%B1%D8%A7%D9%86%D8%AF%D8%B2%20%D8%A3%D9%88%D9%81%20%D9%87%D9%8A%D8%B1%D8%A8%D8%B2%20%D9%84%D9%8A%D9%81%20%D8%A5%D9%86%20%28Strands%20of%20Herbs%20Leave-In%20Conditioner%29" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2 .7 2.8.6.4-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.3z"/></svg>اطلب على واتساب</a></div></article><article class="card" data-cat="skin-care" data-brand="jackstril" data-price="260" data-s="جاكستريل غسول للوجه jackstril facial wash جاكستريل jackstril الوجه والبشرة غسول رغوي للوجه مع فرشاة، بتركيبة خاصة للبشرة المعرضة لحب الشباب. foaming facial wash with brush applicator. special formula for acne-prone skin.">
+<a class="ph" href="p/jackstril-facial-wash.html" tabindex="-1" aria-hidden="true"><img src="assets/products/jackstrill.jpg" alt="جاكستريل غسول للوجه" width="720" height="720" loading="lazy"></a>
+<div class="cb"><span class="br">جاكستريل</span><h3><a href="p/jackstril-facial-wash.html">جاكستريل غسول للوجه</a></h3><p class="en" dir="ltr">Jackstril Facial Wash</p>
+<div class="meta">150 مل</div><div class="pr"><b>260</b> ج.م</div>
+<a class="wa" href="https://wa.me/201095033737?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%AC%D8%A7%D9%83%D8%B3%D8%AA%D8%B1%D9%8A%D9%84%20%D8%BA%D8%B3%D9%88%D9%84%20%D9%84%D9%84%D9%88%D8%AC%D9%87%20%28Jackstril%20Facial%20Wash%29" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2 .7 2.8.6.4-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.3z"/></svg>اطلب على واتساب</a></div></article><article class="card" data-cat="skin-care" data-brand="treo" data-price="290" data-s="تريو سيرم فيتامين سي treo vitamin c serum تريو treo الوجه والبشرة سيرم فيتامين سي 10% وهيالورونيك أسيد للوجه والرقبة، للنضارة والترطيب. vitamin c 10% and hyaluronic acid serum for face and neck: glow, moisture and anti-ageing care.">
+<a class="ph" href="p/treo-vitamin-c-serum.html" tabindex="-1" aria-hidden="true"><img src="assets/products/treo.jpg" alt="تريو سيرم فيتامين سي" width="720" height="720" loading="lazy"></a>
+<div class="cb"><span class="br">تريو</span><h3><a href="p/treo-vitamin-c-serum.html">تريو سيرم فيتامين سي</a></h3><p class="en" dir="ltr">Treo Vitamin C Serum</p>
+<div class="meta">30 مل</div><div class="pr"><b>290</b> ج.م</div>
+<a class="wa" href="https://wa.me/201095033737?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%AA%D8%B1%D9%8A%D9%88%20%D8%B3%D9%8A%D8%B1%D9%85%20%D9%81%D9%8A%D8%AA%D8%A7%D9%85%D9%8A%D9%86%20%D8%B3%D9%8A%20%28Treo%20Vitamin%20C%20Serum%29" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2 .7 2.8.6.4-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.3z"/></svg>اطلب على واتساب</a></div></article><article class="card" data-cat="skin-care" data-brand="pedro" data-price="200" data-s="بيدرو كريم تفتيح pedro whitening cream بيدرو pedro الوجه والبشرة بألفا أربوتين وحمض الكوجيك وخلاصة العرقسوس، لبشرة موحدة اللون مع حماية من الأشعة. with alpha arbutin, kojic acid and liquorice extract for an even, spot-free tone with uv protection.">
+<a class="ph" href="p/pedro-whitening-cream.html" tabindex="-1" aria-hidden="true"><img src="assets/products/pedro-lightening.jpg" alt="بيدرو كريم تفتيح" width="720" height="720" loading="lazy"></a>
+<div class="cb"><span class="br">بيدرو</span><h3><a href="p/pedro-whitening-cream.html">بيدرو كريم تفتيح</a></h3><p class="en" dir="ltr">Pedro Whitening Cream</p>
+<div class="meta">60 جم</div><div class="pr"><b>200</b> ج.م</div>
+<a class="wa" href="https://wa.me/201095033737?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%A8%D9%8A%D8%AF%D8%B1%D9%88%20%D9%83%D8%B1%D9%8A%D9%85%20%D8%AA%D9%81%D8%AA%D9%8A%D8%AD%20%28Pedro%20Whitening%20Cream%29" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2 .7 2.8.6.4-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.3z"/></svg>اطلب على واتساب</a></div></article><article class="card" data-cat="skin-care" data-brand="suez" data-price="78" data-s="سويس كريم suez cream سويس suez الوجه والبشرة كريم مُطرّي للبشرة، ينعّم ويرطب البشرة الجافة. skin emollient cream that softens and moisturizes dry skin.">
+<a class="ph" href="p/suez-cream.html" tabindex="-1" aria-hidden="true"><img src="assets/products/suez.jpg" alt="سويس كريم" width="720" height="720" loading="lazy"></a>
+<div class="cb"><span class="br">سويس</span><h3><a href="p/suez-cream.html">سويس كريم</a></h3><p class="en" dir="ltr">Suez Cream</p>
+<div class="meta">50 جم · 75 جم</div><div class="pr"><span class="from">من </span><b>78</b> ج.م</div>
+<a class="wa" href="https://wa.me/201095033737?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%B3%D9%88%D9%8A%D8%B3%20%D9%83%D8%B1%D9%8A%D9%85%20%28Suez%20Cream%29" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2 .7 2.8.6.4-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.3z"/></svg>اطلب على واتساب</a></div></article><article class="card" data-cat="skin-care" data-brand="norgin" data-price="200" data-s="نورجين واقي شمس spf 50+ norgin sunscreen spf 50+ نورجين norgin الوجه والبشرة واقي شمس مرطب spf 50+ pa+++، حماية واسعة، مقاوم للماء ولا يسد المسام. moisturizing sunscreen, spf 50+ pa+++, broad spectrum uva/uvb, water resistant, non-comedogenic.">
+<a class="ph" href="p/norgin-sunscreen.html" tabindex="-1" aria-hidden="true"><img src="assets/products/norgin-50.jpg" alt="نورجين واقي شمس SPF 50+" width="720" height="720" loading="lazy"></a>
+<div class="cb"><span class="br">نورجين</span><h3><a href="p/norgin-sunscreen.html">نورجين واقي شمس SPF 50+</a></h3><p class="en" dir="ltr">Norgin Sunscreen SPF 50+</p>
+<div class="meta">50 جم · 100 جم</div><div class="pr"><span class="from">من </span><b>200</b> ج.م</div>
+<a class="wa" href="https://wa.me/201095033737?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%86%D9%88%D8%B1%D8%AC%D9%8A%D9%86%20%D9%88%D8%A7%D9%82%D9%8A%20%D8%B4%D9%85%D8%B3%20SPF%2050%2B%20%28Norgin%20Sunscreen%20SPF%2050%2B%29" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2 .7 2.8.6.4-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.3z"/></svg>اطلب على واتساب</a></div></article><article class="card" data-cat="skin-care" data-brand="colors-lab" data-price="140" data-s="كولورز لاب كونسيلر colors-lab concealer كولورز لاب colors lab الوجه والبشرة كونسيلر حول العين بتغطية كاملة، يخفي الهالات السوداء ويثبت 24 ساعة. full-coverage eye contour concealer. reduces the look of dark circles, 24h wear.">
+<a class="ph" href="p/colors-lab-concealer.html" tabindex="-1" aria-hidden="true"><img src="assets/products/concealer.jpg" alt="كولورز لاب كونسيلر" width="720" height="720" loading="lazy"></a>
+<div class="cb"><span class="br">كولورز لاب</span><h3><a href="p/colors-lab-concealer.html">كولورز لاب كونسيلر</a></h3><p class="en" dir="ltr">Colors-Lab Concealer</p>
+<div class="meta">7 مل · درجتين</div><div class="pr"><b>140</b> ج.م</div>
+<a class="wa" href="https://wa.me/201095033737?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%83%D9%88%D9%84%D9%88%D8%B1%D8%B2%20%D9%84%D8%A7%D8%A8%20%D9%83%D9%88%D9%86%D8%B3%D9%8A%D9%84%D8%B1%20%28Colors-Lab%20Concealer%29" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2 .7 2.8.6.4-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.3z"/></svg>اطلب على واتساب</a></div></article><article class="card" data-cat="body-care" data-brand="sevapure" data-price="140" data-s="سيفابيور رول أون مفتّح sevapure whitening roll-on سيفابيور sevapure العناية بالجسم مضاد للتعرق، حماية 48 ساعة، غني بفيتامين سي وخالٍ من الكحول. عود، كوتون كاندي، فانيليا، لافندر، مسك أبيض. anti-perspirant, 48h protection, rich in vitamin c, alcohol free. oud, cotton candy, vanilla, lavender, white musk.">
+<a class="ph" href="p/sevapure-roll-on.html" tabindex="-1" aria-hidden="true"><img src="assets/products/seva-roll.jpg" alt="سيفابيور رول أون مفتّح" width="720" height="720" loading="lazy"></a>
+<div class="cb"><span class="br">سيفابيور</span><h3><a href="p/sevapure-roll-on.html">سيفابيور رول أون مفتّح</a></h3><p class="en" dir="ltr">Sevapure Whitening Roll-On</p>
+<div class="meta">60 مل · 5 روائح</div><div class="pr"><b>140</b> ج.م</div>
+<a class="wa" href="https://wa.me/201095033737?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%B3%D9%8A%D9%81%D8%A7%D8%A8%D9%8A%D9%88%D8%B1%20%D8%B1%D9%88%D9%84%20%D8%A3%D9%88%D9%86%20%D9%85%D9%81%D8%AA%D9%91%D8%AD%20%28Sevapure%20Whitening%20Roll-On%29" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2 .7 2.8.6.4-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.3z"/></svg>اطلب على واتساب</a></div></article><article class="card" data-cat="body-care" data-brand="sevapure" data-price="160" data-s="سيفابيور سبراي مفتّح sevapure whitening spray سيفابيور sevapure العناية بالجسم سبراي مضاد للتعرق، حماية 48 ساعة، سريع الجفاف، بفيتامين سي. كوتون روز كاندي، كانديد فانيليا. anti-perspirant spray, 48h protection, quick dry, with vitamin c. cotton rose candy, candied vanilla.">
+<a class="ph" href="p/sevapure-spray.html" tabindex="-1" aria-hidden="true"><img src="assets/products/seva-spray.jpg" alt="سيفابيور سبراي مفتّح" width="720" height="720" loading="lazy"></a>
+<div class="cb"><span class="br">سيفابيور</span><h3><a href="p/sevapure-spray.html">سيفابيور سبراي مفتّح</a></h3><p class="en" dir="ltr">Sevapure Whitening Spray</p>
+<div class="meta">200 مل · رائحتين</div><div class="pr"><b>160</b> ج.م</div>
+<a class="wa" href="https://wa.me/201095033737?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%B3%D9%8A%D9%81%D8%A7%D8%A8%D9%8A%D9%88%D8%B1%20%D8%B3%D8%A8%D8%B1%D8%A7%D9%8A%20%D9%85%D9%81%D8%AA%D9%91%D8%AD%20%28Sevapure%20Whitening%20Spray%29" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2 .7 2.8.6.4-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.3z"/></svg>اطلب على واتساب</a></div></article><article class="card" data-cat="body-care" data-brand="dianty-glam" data-price="150" data-s="دياني جلام بودي ميست dianty-glam body mist دياني جلام dianty-glam العناية بالجسم معطر للجسم بثبات طويل بروائح ويسترن، هيربال، فروتي. long-lasting fragrance mist in western, herbal and fruity scents.">
+<a class="ph" href="p/dianty-glam-body-mist.html" tabindex="-1" aria-hidden="true"><img src="assets/products/bodymist.jpg" alt="دياني جلام بودي ميست" width="720" height="720" loading="lazy"></a>
+<div class="cb"><span class="br">دياني جلام</span><h3><a href="p/dianty-glam-body-mist.html">دياني جلام بودي ميست</a></h3><p class="en" dir="ltr">Dianty-Glam Body Mist</p>
+<div class="meta">250 مل · 3 روائح</div><div class="pr"><b>150</b> ج.م</div>
+<a class="wa" href="https://wa.me/201095033737?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%AF%D9%8A%D8%A7%D9%86%D9%8A%20%D8%AC%D9%84%D8%A7%D9%85%20%D8%A8%D9%88%D8%AF%D9%8A%20%D9%85%D9%8A%D8%B3%D8%AA%20%28Dianty-Glam%20Body%20Mist%29" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2 .7 2.8.6.4-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.3z"/></svg>اطلب على واتساب</a></div></article><article class="card" data-cat="body-care" data-brand="pedro" data-price="80" data-s="بيدرو غسول نسائي pedro intimate feminine wash بيدرو pedro العناية بالجسم غسول نسائي لطيف للمنطقة الحساسة، للاستخدام الخارجي. gentle intimate feminine wash for external use.">
+<a class="ph" href="p/pedro-feminine-wash.html" tabindex="-1" aria-hidden="true"><img src="assets/products/pedro-vd.jpg" alt="بيدرو غسول نسائي" width="720" height="720" loading="lazy"></a>
+<div class="cb"><span class="br">بيدرو</span><h3><a href="p/pedro-feminine-wash.html">بيدرو غسول نسائي</a></h3><p class="en" dir="ltr">Pedro Intimate Feminine Wash</p>
+<div class="meta">250 مل</div><div class="pr"><b>80</b> ج.م</div>
+<a class="wa" href="https://wa.me/201095033737?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%A8%D9%8A%D8%AF%D8%B1%D9%88%20%D8%BA%D8%B3%D9%88%D9%84%20%D9%86%D8%B3%D8%A7%D8%A6%D9%8A%20%28Pedro%20Intimate%20Feminine%20Wash%29" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2 .7 2.8.6.4-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.3z"/></svg>اطلب على واتساب</a></div></article></div>
+</div></section>
+
+<section class="trade"><div class="wrap">
+ <div><h2>بتطلب لصيدلية أو محل تجميل؟</h2><p>كلم فريق المبيعات أو ابعتلنا على واتساب علشان شروط التعامل والتوصيل.</p></div>
+ <div class="b"><a class="btn" href="tel:+201095033737"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg><span dir="ltr">01095033737</span></a><a class="btn line" href="https://wa.me/201095033737" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2 .7 2.8.6.4-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.3z"/></svg>واتساب</a></div>
+</div></section>
+
+<section id="export"><div class="wrap exp">
+ <div>
+  <div class="sh" style="margin-bottom:18px"><div><h2>التصدير والتوزيع</h2><p>بندور على موزعين ومستوردين ووكلاء في الخليج والعراق والأردن وليبيا والسودان وأفريقيا.</p><p class="en" lang="en" dir="ltr">Export and distribution: we are looking for distributors, importers and agents in the Gulf, Iraq, Jordan, Libya, Sudan and Africa.</p></div></div>
+  <ul>
+   <li>33 صنف في المكملات الغذائية ومنتجات الأطفال ومستحضرات التجميل</li>
+   <li>كتالوج بالعربي والإنجليزي</li>
+   <li>مواد تسويقية لكل منتج</li>
+   <li>عينات وأوراق التسجيل وعروض أسعار عند الطلب</li>
+  </ul>
+  <div class="b"><a class="btn wh" href="https://bellezzapharma.github.io/assets/docs/Bellezza-Pharma-Catalogue-2026.pdf" target="_blank" rel="noopener">حمّل الكتالوج (PDF)</a><a class="btn ghost" href="mailto:Bellezzapharma@gmail.com?subject=Export%20enquiry">ابعت استفسار</a></div>
+ </div>
+ <div class="ph" role="img" aria-label="سيدة بتحط كريم على وشها"></div>
+</div></section>
+
+<section id="offices"><div class="wrap">
+ <div class="sh"><div><h2>فروعنا</h2><p>تلات فروع علشان فرقنا توصل للصيدليات في كل مكان.</p></div></div>
+ <div class="offs">
+  <div class="off"><h3>الجيزة</h3><div class="rg">المقر الرئيسي</div><address>برج السلام، الدور التاني، منطقة التعاون، شارع الملك فيصل الرئيسي، الجيزة</address><p class="en" lang="en" dir="ltr">Al Salam Tower, 2nd Floor, Al Taawon Area, King Faisal Main Street, Giza</p></div>
+  <div class="off"><h3>طنطا</h3><div class="rg">فرع الدلتا</div><address>برج التقوى، الدور التاني، شارع الوفاء، منطقة الاستاد، طنطا، الغربية</address><p class="en" lang="en" dir="ltr">Al Taqwa Tower, 2nd Floor, Al Wafaa Street, Stadium Area, Tanta, Gharbia</p></div>
+  <div class="off"><h3>سوهاج</h3><div class="rg">فرع الصعيد</div><address>برج التحرير، الدور التالت، شارع التحرير، منطقة مدينة الملك، سوهاج</address><p class="en" lang="en" dir="ltr">Al Tahrir Tower, 3rd Floor, Al Tahrir Street, Al Malek City Area, Sohag</p></div>
+ </div>
+ <a class="btn line" href="https://share.google/cEU23NBuKIfzssGTL" target="_blank" rel="noopener">افتح على خرائط جوجل</a>
+</div></section>
+
+<section id="contact"><div class="wrap">
+ <div class="sh"><div><h2>تواصل معنا</h2><p>للطلبات والتوزيع واستفسارات التصدير.</p></div></div>
+ <div class="ct">
+  <div class="ci"><div class="k">موبايل وواتساب</div><a class="v" href="tel:+201095033737" dir="ltr">01095033737</a></div>
+  <div class="ci"><div class="k">تليفون أرضي</div><a class="v" href="tel:+20403759602" dir="ltr">040 375 9602</a></div>
+  <div class="ci"><div class="k">الإيميل</div><a class="v" href="mailto:Bellezzapharma@gmail.com" dir="ltr" style="font-size:18px">Bellezzapharma@gmail.com</a></div>
+ </div>
+ <div class="socials"><a href="https://www.facebook.com/share/1CLthyuSmF/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.5 1.6-1.5h1.7V4.4c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.1v2.4H7.7V14h2.7v8h3.1z"/></svg>فيسبوك</a><a href="https://www.instagram.com/bellezzapharma" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7.3a4.7 4.7 0 1 0 0 9.4 4.7 4.7 0 0 0 0-9.4zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm6-7.9a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0zM12 4.6c2.4 0 2.7 0 3.6.1 2.4.1 3.6 1.3 3.7 3.7.1.9.1 1.2.1 3.6s0 2.7-.1 3.6c-.1 2.4-1.3 3.6-3.7 3.7-.9.1-1.2.1-3.6.1s-2.7 0-3.6-.1c-2.4-.1-3.6-1.3-3.7-3.7-.1-.9-.1-1.2-.1-3.6s0-2.7.1-3.6c.1-2.4 1.3-3.6 3.7-3.7.9-.1 1.2-.1 3.6-.1zM12 3c-2.4 0-2.8 0-3.7.1C5 3.2 3.2 5 3.1 8.3 3 9.2 3 9.6 3 12s0 2.8.1 3.7c.1 3.3 1.9 5.1 5.2 5.2.9.1 1.3.1 3.7.1s2.8 0 3.7-.1c3.3-.1 5.1-1.9 5.2-5.2.1-.9.1-1.3.1-3.7s0-2.8-.1-3.7C20.8 5 19 3.2 15.7 3.1 14.8 3 14.4 3 12 3z"/></svg>إنستجرام</a><a href="https://www.tiktok.com/@bellezza.pharma" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-1.8-2.5V9.7a5.7 5.7 0 1 0 4.9 5.7V9.1a7.3 7.3 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.2-1.6z"/></svg>تيك توك</a></div>
+</div></section>
+
+<section id="payment">
+  <div class="wrap">
+    <div class="sh"><div>
+      <h2>طرق الدفع</h2>
+      <p>تقدر تدفع الفاتورة عن طريق فودافون كاش، أو تحويل بنكي على حسابنا في بنك CIB، أو إنستاباي.</p>
+    </div></div>
+    <div class="paygrid">
+      <div class="pm">
+        <h3>فودافون كاش</h3>
+        <div class="prw"><div class="t"><div class="v" dir="ltr">01000069431</div></div><button class="copy-btn" data-copy="01000069431">نسخ</button></div>
+        <div class="prw"><div class="t"><div class="v" dir="ltr">01036315989</div></div><button class="copy-btn" data-copy="01036315989">نسخ</button></div>
+        <div class="prw"><div class="t"><div class="v" dir="ltr">01022874520</div></div><button class="copy-btn" data-copy="01022874520">نسخ</button></div>
+        <p class="pnote">فيه رسوم تحويل 1%. يعني علشان تدفع 1,000 جنيه، حوّل 1,010 جنيه.</p>
+      </div>
+      <div class="pm">
+        <h3>تحويل بنكي — CIB</h3>
+        <div class="prw"><div class="t"><div class="k">رقم الحساب</div><div class="v" dir="ltr">100069957093</div></div><button class="copy-btn" data-copy="100069957093">نسخ</button></div>
+        <div class="prw"><div class="t"><div class="k">اسم المستفيد (زي ما هو متسجل في البنك بالظبط)</div><div class="v" lang="ar">شركة بليزا فارما لمستحضرات التجميل والمكملات الغذائية</div></div><button class="copy-btn" data-copy="شركة بليزا فارما لمستحضرات التجميل والمكملات الغذائية">نسخ</button></div>
+        <div class="prw"><div class="t"><div class="k">البنك</div><div class="v">البنك التجاري الدولي (CIB)</div></div></div>
+      </div>
+      <div class="pm">
+        <h3>إنستاباي</h3>
+        <ol class="steps">
+          <li>افتح تطبيق إنستاباي واختار <b>إرسال أموال</b>.</li>
+          <li>اختار <b>حساب بنكي</b> وبعدين اختار <b>CIB</b>.</li>
+          <li>اكتب رقم الحساب <b dir="ltr">100069957093</b> واسم المستفيد الموجود تحت التحويل البنكي.</li>
+        </ol>
+        <button class="copy-btn" data-copy="100069957093" style="margin-top:14px">نسخ رقم الحساب</button>
+      </div>
+    </div>
+    <p class="after">بعد الدفع، ابعت صورة التحويل على واتساب <a href="https://wa.me/201095033737" dir="ltr">01095033737</a> علشان نأكد الدفع.</p>
+  </div>
+</section>
+</main>
+<footer class="ft">
+ <div class="wrap cols">
+  <div><a class="lg" href="index.html"><img src="assets/logo.png" alt="Bellezza Pharma" width="74" height="49"></a>
+   <p>بليزا فارما لمستحضرات التجميل والمكملات الغذائية، من 2015. بنوصل منتجاتنا للصيدليات ومحلات التجميل من فروعنا في الجيزة وطنطا وسوهاج.</p></div>
+  <div><h4>الأقسام</h4><ul><li><a href="products.html">كل المنتجات</a></li><li><a href="products.html#supplements">مكملات غذائية</a></li><li><a href="products.html#baby-care">منتجات الأطفال</a></li><li><a href="products.html#hair-care">العناية بالشعر</a></li><li><a href="products.html#skin-care">الوجه والبشرة</a></li><li><a href="products.html#body-care">العناية بالجسم</a></li></ul></div>
+  <div><h4>الشركة</h4><ul><li><a href="index.html#brands">البراندات</a></li><li><a href="index.html#export">التصدير والتوزيع</a></li><li><a href="index.html#offices">فروعنا</a></li><li><a href="index.html#payment">طرق الدفع</a></li><li><a href="https://bellezzapharma.github.io/assets/docs/Bellezza-Pharma-Catalogue-2026.pdf" target="_blank" rel="noopener">الكتالوج (PDF)</a></li><li><a href="en/index.html" lang="en">English</a></li></ul></div>
+  <div><h4>تواصل معنا</h4><ul><li><a href="tel:+201095033737" dir="ltr">01095033737</a></li><li><a href="tel:+20403759602" dir="ltr">040 375 9602</a></li><li><a href="mailto:Bellezzapharma@gmail.com" dir="ltr">Bellezzapharma@gmail.com</a></li><li><a href="https://www.facebook.com/share/1CLthyuSmF/" target="_blank" rel="noopener">فيسبوك</a></li><li><a href="https://www.instagram.com/bellezzapharma" target="_blank" rel="noopener">إنستجرام</a></li><li><a href="https://www.tiktok.com/@bellezza.pharma" target="_blank" rel="noopener">تيك توك</a></li></ul></div>
+ </div>
+ <div class="wrap bot"><span>© بليزا فارما · Inspire confidence · تأسست 2015</span><span lang="en" dir="ltr">Lifestyle photos: Unsplash.</span></div>
+</footer>
+<a class="fab" href="https://wa.me/201095033737" target="_blank" rel="noopener" aria-label="كلمنا على واتساب"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2 .7 2.8.6.4-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.3z"/></svg></a>
 <script>
 document.querySelectorAll('[data-copy]').forEach(function(b){
   b.addEventListener('click',function(){
     var t=b.getAttribute('data-copy'),old=b.textContent;
-    function done(){b.textContent=b.closest('[lang=ar]')?'تم النسخ':'Copied';b.classList.add('ok');setTimeout(function(){b.textContent=old;b.classList.remove('ok')},1600)}
+    function done(){b.textContent='تم النسخ';b.classList.add('ok');setTimeout(function(){b.textContent=old;b.classList.remove('ok')},1600)}
     function fallback(){try{var ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);done()}catch(e){}}
     try{navigator.clipboard.writeText(t).then(done,fallback)}catch(e){fallback()}
   });
 });
+{
+const tabs=document.querySelectorAll('[data-tab]'),cards=document.querySelectorAll('#home-grid .card');
+tabs.forEach(t=>t.addEventListener('click',()=>{
+  tabs.forEach(x=>x.setAttribute('aria-pressed',x===t?'true':'false'));
+  const c=t.dataset.tab;let n=0;
+  cards.forEach(k=>{const ok=c==='all'?n<8:k.dataset.cat===c;k.hidden=!ok;if(ok)n++;});
+}));
+document.querySelector('[data-tab="all"]').click();
+}
 </script>
 </body>
 </html>

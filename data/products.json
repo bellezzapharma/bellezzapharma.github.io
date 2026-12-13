@@ -1,0 +1,599 @@
+{
+ "updated_ar": "ديسمبر 2026",
+ "updated_en": "December 2026",
+ "categories": [
+  {
+   "id": "supplements",
+   "ar": "مكملات غذائية",
+   "en": "Food Supplements",
+   "img": "assets/photos/sup.jpg",
+   "blurb": "فيتا برو، شراب آيفي، أوميجا 3، نقط فيتامين د3 وألفا أميليز."
+  },
+  {
+   "id": "baby-care",
+   "ar": "منتجات الأطفال",
+   "en": "Baby Care",
+   "img": "assets/photos/baby.jpg",
+   "blurb": "سبراي بيبي لوكا للعناية بالسرة وسبراي بيدرو للعناية بالفم."
+  },
+  {
+   "id": "hair-care",
+   "ar": "العناية بالشعر",
+   "en": "Hair Care",
+   "img": "assets/photos/hair.jpg",
+   "blurb": "سيرم بالكافيين وشامبو ضد التساقط وبلسم بدون شطف للشعر الكيرلي."
+  },
+  {
+   "id": "skin-care",
+   "ar": "الوجه والبشرة",
+   "en": "Face and Skin Care",
+   "img": "assets/photos/skin.jpg",
+   "blurb": "تنظيف وعلاج وحماية من الشمس وميك أب."
+  },
+  {
+   "id": "body-care",
+   "ar": "العناية بالجسم",
+   "en": "Body Care",
+   "img": "assets/photos/body.jpg",
+   "blurb": "رول أون وسبراي سيفابيور، بودي ميست دياني جلام وغسول بيدرو النسائي."
+  }
+ ],
+ "brands": [
+  {
+   "id": "pedro",
+   "ar": "بيدرو",
+   "en": "Pedro"
+  },
+  {
+   "id": "suez",
+   "ar": "سويس",
+   "en": "Suez"
+  },
+  {
+   "id": "baby-locca",
+   "ar": "بيبي لوكا",
+   "en": "Baby Locca"
+  },
+  {
+   "id": "norgin",
+   "ar": "نورجين",
+   "en": "Norgin"
+  },
+  {
+   "id": "sevapure",
+   "ar": "سيفابيور",
+   "en": "Sevapure"
+  },
+  {
+   "id": "colors-lab",
+   "ar": "كولورز لاب",
+   "en": "Colors Lab"
+  },
+  {
+   "id": "bellezza",
+   "ar": "بليزا للمكملات",
+   "en": "Bellezza Supplements"
+  },
+  {
+   "id": "treo",
+   "ar": "تريو",
+   "en": "Treo"
+  },
+  {
+   "id": "jackstril",
+   "ar": "جاكستريل",
+   "en": "Jackstril"
+  },
+  {
+   "id": "strands",
+   "ar": "ستراندز أوف هيربز",
+   "en": "Strands of Herbs"
+  },
+  {
+   "id": "dianty-glam",
+   "ar": "دياني جلام",
+   "en": "Dianty-Glam"
+  }
+ ],
+ "products": [
+  {
+   "slug": "vita-pro",
+   "brand": "bellezza",
+   "cat": "supplements",
+   "name_en": "Vita Pro",
+   "name_ar": "فيتا برو",
+   "img": "assets/products/vitapro.jpg",
+   "desc_en": "Protein formula with whey protein, carbohydrates, vitamins and minerals. Chocolate flavour.",
+   "desc_ar": "تركيبة غنية بالبروتين (واي بروتين) والكربوهيدرات والفيتامينات والمعادن، بطعم الشوكولاتة.",
+   "variants": [
+    {
+     "size_ar": "150 جم",
+     "size_en": "150 g",
+     "price": 230
+    }
+   ],
+   "options": [],
+   "options_label": ""
+  },
+  {
+   "slug": "ivy-strawberry",
+   "brand": "bellezza",
+   "cat": "supplements",
+   "name_en": "Bellezza Ivy Syrup, Strawberry",
+   "name_ar": "بليزا آيفي شراب، فراولة",
+   "img": "assets/products/ivy-straw.jpg",
+   "desc_en": "Food supplement syrup that supports respiratory health. Strawberry flavour.",
+   "desc_ar": "شراب مكمل غذائي يدعم صحة الجهاز التنفسي، بطعم الفراولة.",
+   "variants": [
+    {
+     "size_ar": "120 مل",
+     "size_en": "120 ml",
+     "price": 69
+    }
+   ],
+   "options": [],
+   "options_label": ""
+  },
+  {
+   "slug": "ivy-mint",
+   "brand": "bellezza",
+   "cat": "supplements",
+   "name_en": "Bellezza Ivy Syrup, Mint",
+   "name_ar": "بليزا آيفي شراب، نعناع",
+   "img": "assets/products/ivy-menthol.jpg",
+   "desc_en": "Food supplement syrup that supports respiratory health. Mint flavour.",
+   "desc_ar": "شراب مكمل غذائي يدعم صحة الجهاز التنفسي، بطعم النعناع.",
+   "variants": [
+    {
+     "size_ar": "120 مل",
+     "size_en": "120 ml",
+     "price": 69
+    }
+   ],
+   "options": [],
+   "options_label": ""
+  },
+  {
+   "slug": "omega",
+   "brand": "bellezza",
+   "cat": "supplements",
+   "name_en": "Bellezza Omega",
+   "name_ar": "بليزا أوميجا",
+   "img": "assets/products/omega.jpg",
+   "desc_en": "Omega-3 (DHA, EPA) supplement with lemon flavour. Supports brain, heart and vision health.",
+   "desc_ar": "مكمل أوميجا 3 (DHA وEPA) بطعم الليمون، يدعم صحة المخ والقلب والإبصار.",
+   "variants": [
+    {
+     "size_ar": "120 مل",
+     "size_en": "120 ml",
+     "price": 105
+    }
+   ],
+   "options": [],
+   "options_label": ""
+  },
+  {
+   "slug": "vitamin-d3",
+   "brand": "bellezza",
+   "cat": "supplements",
+   "name_en": "Bellezza Vitamin D3 Drops",
+   "name_ar": "بليزا فيتامين د3 نقط",
+   "img": "assets/products/vitd.jpg",
+   "desc_en": "Vitamin D3 drops, 200 IU per drop. Supports bone health.",
+   "desc_ar": "نقط فيتامين د3، 200 وحدة دولية في النقطة، تدعم صحة العظام.",
+   "variants": [
+    {
+     "size_ar": "30 مل",
+     "size_en": "30 ml",
+     "price": 90
+    }
+   ],
+   "options": [],
+   "options_label": ""
+  },
+  {
+   "slug": "alpha-amylase",
+   "brand": "bellezza",
+   "cat": "supplements",
+   "name_en": "Bellezza Alpha Amylase",
+   "name_ar": "بليزا ألفا أميليز",
+   "img": "assets/products/amylase.jpg",
+   "desc_en": "Supplement syrup that supports digestive health. Orange flavour.",
+   "desc_ar": "شراب مكمل غذائي يدعم صحة الجهاز الهضمي، بطعم البرتقال.",
+   "variants": [
+    {
+     "size_ar": "120 مل",
+     "size_en": "120 ml",
+     "price": 58
+    }
+   ],
+   "options": [],
+   "options_label": ""
+  },
+  {
+   "slug": "baby-locca-60",
+   "brand": "baby-locca",
+   "cat": "baby-care",
+   "name_en": "Baby Locca Topical Spray",
+   "name_ar": "بيبي لوكا سبراي موضعي",
+   "img": "assets/products/locca-60.jpg",
+   "desc_en": "Ethyl alcohol 70% topical spray with antiseptic, soothing and protective ingredients, for newborn umbilical cord care.",
+   "desc_ar": "سبراي موضعي كحول إيثيلي 70% بمكونات مطهرة ومهدئة وواقية، للعناية بسرة حديثي الولادة.",
+   "variants": [
+    {
+     "size_ar": "60 مل",
+     "size_en": "60 ml",
+     "price": 60
+    }
+   ],
+   "options": [],
+   "options_label": ""
+  },
+  {
+   "slug": "baby-locca-100",
+   "brand": "baby-locca",
+   "cat": "baby-care",
+   "name_en": "Baby Locca Topical Spray",
+   "name_ar": "بيبي لوكا سبراي موضعي",
+   "img": "assets/products/locca-100.jpg",
+   "desc_en": "The same Baby Locca topical spray in a larger size.",
+   "desc_ar": "نفس سبراي بيبي لوكا بحجم أكبر.",
+   "variants": [
+    {
+     "size_ar": "100 مل",
+     "size_en": "100 ml",
+     "price": 75
+    }
+   ],
+   "options": [],
+   "options_label": ""
+  },
+  {
+   "slug": "pedro-oral-spray",
+   "brand": "pedro",
+   "cat": "baby-care",
+   "name_en": "Pedro Oral Care Spray",
+   "name_ar": "بيدرو سبراي للعناية بالفم",
+   "img": "assets/products/pedro-mouth.jpg",
+   "desc_en": "Mint oral care spray for fresh breath.",
+   "desc_ar": "سبراي بالنعناع للعناية بالفم ونَفَس منعش.",
+   "variants": [
+    {
+     "size_ar": "60 مل",
+     "size_en": "60 ml",
+     "price": 79
+    }
+   ],
+   "options": [],
+   "options_label": ""
+  },
+  {
+   "slug": "pedro-hair-serum-oil",
+   "brand": "pedro",
+   "cat": "hair-care",
+   "name_en": "Pedro Hair Serum Oil",
+   "name_ar": "بيدرو سيرم زيت للشعر",
+   "img": "assets/products/pedro-serum-150.jpg",
+   "desc_en": "Hair serum oil with caffeine that helps control hair loss.",
+   "desc_ar": "سيرم زيتي للشعر بالكافيين، يساعد على الحد من تساقط الشعر.",
+   "variants": [
+    {
+     "size_ar": "150 مل",
+     "size_en": "150 ml",
+     "price": 260
+    }
+   ],
+   "options": [],
+   "options_label": ""
+  },
+  {
+   "slug": "pedro-hair-serum",
+   "brand": "pedro",
+   "cat": "hair-care",
+   "name_en": "Pedro Hair Serum",
+   "name_ar": "بيدرو سيرم للشعر",
+   "img": "assets/products/pedro-serum-75.jpg",
+   "desc_en": "Silicone-based hair serum with caffeine that helps control hair loss.",
+   "desc_ar": "سيرم للشعر بتركيبة السيليكون والكافيين، يساعد على الحد من تساقط الشعر.",
+   "variants": [
+    {
+     "size_ar": "75 مل",
+     "size_en": "75 ml",
+     "price": 280
+    }
+   ],
+   "options": [],
+   "options_label": ""
+  },
+  {
+   "slug": "pedro-shampoo",
+   "brand": "pedro",
+   "cat": "hair-care",
+   "name_en": "Pedro Anti-Hair Fall Shampoo",
+   "name_ar": "بيدرو شامبو ضد تساقط الشعر",
+   "img": "assets/products/pedro-shampoo.jpg",
+   "desc_en": "Anti-hair fall and hydrating shampoo with Procapil and caffeine. For all hair types.",
+   "desc_ar": "شامبو ضد التساقط ومرطب بالبروكابيل والكافيين، لكل أنواع الشعر.",
+   "variants": [
+    {
+     "size_ar": "200 مل",
+     "size_en": "200 ml",
+     "price": 220
+    }
+   ],
+   "options": [],
+   "options_label": ""
+  },
+  {
+   "slug": "strands-leave-in",
+   "brand": "strands",
+   "cat": "hair-care",
+   "name_en": "Strands of Herbs Leave-In Conditioner",
+   "name_ar": "ستراندز أوف هيربز ليف إن",
+   "img": "assets/products/strands.jpg",
+   "desc_en": "Detangling leave-in conditioner for wavy and curly hair. Softens, adds shine and controls frizz.",
+   "desc_ar": "بلسم بدون شطف لفك تشابك الشعر المموج والكيرلي، ينعّم ويلمّع ويقلل الهيشان.",
+   "variants": [
+    {
+     "size_ar": "أنبوبة",
+     "size_en": "Tube",
+     "price": 225
+    }
+   ],
+   "options": [],
+   "options_label": ""
+  },
+  {
+   "slug": "jackstril-facial-wash",
+   "brand": "jackstril",
+   "cat": "skin-care",
+   "name_en": "Jackstril Facial Wash",
+   "name_ar": "جاكستريل غسول للوجه",
+   "img": "assets/products/jackstrill.jpg",
+   "desc_en": "Foaming facial wash with brush applicator. Special formula for acne-prone skin.",
+   "desc_ar": "غسول رغوي للوجه مع فرشاة، بتركيبة خاصة للبشرة المعرضة لحب الشباب.",
+   "variants": [
+    {
+     "size_ar": "150 مل",
+     "size_en": "150 ml",
+     "price": 260
+    }
+   ],
+   "options": [],
+   "options_label": ""
+  },
+  {
+   "slug": "treo-vitamin-c-serum",
+   "brand": "treo",
+   "cat": "skin-care",
+   "name_en": "Treo Vitamin C Serum",
+   "name_ar": "تريو سيرم فيتامين سي",
+   "img": "assets/products/treo.jpg",
+   "desc_en": "Vitamin C 10% and hyaluronic acid serum for face and neck: glow, moisture and anti-ageing care.",
+   "desc_ar": "سيرم فيتامين سي 10% وهيالورونيك أسيد للوجه والرقبة، للنضارة والترطيب.",
+   "variants": [
+    {
+     "size_ar": "30 مل",
+     "size_en": "30 ml",
+     "price": 290
+    }
+   ],
+   "options": [],
+   "options_label": ""
+  },
+  {
+   "slug": "pedro-whitening-cream",
+   "brand": "pedro",
+   "cat": "skin-care",
+   "name_en": "Pedro Whitening Cream",
+   "name_ar": "بيدرو كريم تفتيح",
+   "img": "assets/products/pedro-lightening.jpg",
+   "desc_en": "With alpha arbutin, kojic acid and liquorice extract for an even, spot-free tone with UV protection.",
+   "desc_ar": "بألفا أربوتين وحمض الكوجيك وخلاصة العرقسوس، لبشرة موحدة اللون مع حماية من الأشعة.",
+   "variants": [
+    {
+     "size_ar": "60 جم",
+     "size_en": "60 g",
+     "price": 200
+    }
+   ],
+   "options": [],
+   "options_label": ""
+  },
+  {
+   "slug": "suez-cream",
+   "brand": "suez",
+   "cat": "skin-care",
+   "name_en": "Suez Cream",
+   "name_ar": "سويس كريم",
+   "img": "assets/products/suez.jpg",
+   "desc_en": "Skin emollient cream that softens and moisturizes dry skin.",
+   "desc_ar": "كريم مُطرّي للبشرة، ينعّم ويرطب البشرة الجافة.",
+   "variants": [
+    {
+     "size_ar": "50 جم",
+     "size_en": "50 g",
+     "price": 78
+    },
+    {
+     "size_ar": "75 جم",
+     "size_en": "75 g",
+     "price": 110
+    }
+   ],
+   "options": [],
+   "options_label": ""
+  },
+  {
+   "slug": "norgin-sunscreen",
+   "brand": "norgin",
+   "cat": "skin-care",
+   "name_en": "Norgin Sunscreen SPF 50+",
+   "name_ar": "نورجين واقي شمس SPF 50+",
+   "img": "assets/products/norgin-50.jpg",
+   "desc_en": "Moisturizing sunscreen, SPF 50+ PA+++, broad spectrum UVA/UVB, water resistant, non-comedogenic.",
+   "desc_ar": "واقي شمس مرطب SPF 50+ PA+++، حماية واسعة، مقاوم للماء ولا يسد المسام.",
+   "variants": [
+    {
+     "size_ar": "50 جم",
+     "size_en": "50 g",
+     "price": 200
+    },
+    {
+     "size_ar": "100 جم",
+     "size_en": "100 g",
+     "price": 400
+    }
+   ],
+   "options": [],
+   "options_label": ""
+  },
+  {
+   "slug": "colors-lab-concealer",
+   "brand": "colors-lab",
+   "cat": "skin-care",
+   "name_en": "Colors-Lab Concealer",
+   "name_ar": "كولورز لاب كونسيلر",
+   "img": "assets/products/concealer.jpg",
+   "desc_en": "Full-coverage eye contour concealer. Reduces the look of dark circles, 24h wear.",
+   "desc_ar": "كونسيلر حول العين بتغطية كاملة، يخفي الهالات السوداء ويثبت 24 ساعة.",
+   "variants": [
+    {
+     "size_ar": "7 مل",
+     "size_en": "7 ml",
+     "price": 140
+    }
+   ],
+   "options": [
+    [
+     "فاتح",
+     "Light"
+    ],
+    [
+     "متوسط",
+     "Medium"
+    ]
+   ],
+   "options_label": "الدرجات"
+  },
+  {
+   "slug": "sevapure-roll-on",
+   "brand": "sevapure",
+   "cat": "body-care",
+   "name_en": "Sevapure Whitening Roll-On",
+   "name_ar": "سيفابيور رول أون مفتّح",
+   "img": "assets/products/seva-roll.jpg",
+   "desc_en": "Anti-perspirant, 48h protection, rich in vitamin C, alcohol free. Oud, Cotton Candy, Vanilla, Lavender, White Musk.",
+   "desc_ar": "مضاد للتعرق، حماية 48 ساعة، غني بفيتامين سي وخالٍ من الكحول. عود، كوتون كاندي، فانيليا، لافندر، مسك أبيض.",
+   "variants": [
+    {
+     "size_ar": "60 مل",
+     "size_en": "60 ml",
+     "price": 140
+    }
+   ],
+   "options": [
+    [
+     "عود",
+     "Oud"
+    ],
+    [
+     "كوتون كاندي",
+     "Cotton Candy"
+    ],
+    [
+     "فانيليا",
+     "Vanilla"
+    ],
+    [
+     "لافندر",
+     "Lavender"
+    ],
+    [
+     "مسك أبيض",
+     "White Musk"
+    ]
+   ],
+   "options_label": "الروائح"
+  },
+  {
+   "slug": "sevapure-spray",
+   "brand": "sevapure",
+   "cat": "body-care",
+   "name_en": "Sevapure Whitening Spray",
+   "name_ar": "سيفابيور سبراي مفتّح",
+   "img": "assets/products/seva-spray.jpg",
+   "desc_en": "Anti-perspirant spray, 48h protection, quick dry, with vitamin C. Cotton Rose Candy, Candied Vanilla.",
+   "desc_ar": "سبراي مضاد للتعرق، حماية 48 ساعة، سريع الجفاف، بفيتامين سي. كوتون روز كاندي، كانديد فانيليا.",
+   "variants": [
+    {
+     "size_ar": "200 مل",
+     "size_en": "200 ml",
+     "price": 160
+    }
+   ],
+   "options": [
+    [
+     "كوتون روز كاندي",
+     "Cotton Rose Candy"
+    ],
+    [
+     "كانديد فانيليا",
+     "Candied Vanilla"
+    ]
+   ],
+   "options_label": "الروائح"
+  },
+  {
+   "slug": "dianty-glam-body-mist",
+   "brand": "dianty-glam",
+   "cat": "body-care",
+   "name_en": "Dianty-Glam Body Mist",
+   "name_ar": "دياني جلام بودي ميست",
+   "img": "assets/products/bodymist.jpg",
+   "desc_en": "Long-lasting fragrance mist in Western, Herbal and Fruity scents.",
+   "desc_ar": "معطر للجسم بثبات طويل بروائح ويسترن، هيربال، فروتي.",
+   "variants": [
+    {
+     "size_ar": "250 مل",
+     "size_en": "250 ml",
+     "price": 150
+    }
+   ],
+   "options": [
+    [
+     "ويسترن",
+     "Western"
+    ],
+    [
+     "هيربال",
+     "Herbal"
+    ],
+    [
+     "فروتي",
+     "Fruity"
+    ]
+   ],
+   "options_label": "الروائح"
+  },
+  {
+   "slug": "pedro-feminine-wash",
+   "brand": "pedro",
+   "cat": "body-care",
+   "name_en": "Pedro Intimate Feminine Wash",
+   "name_ar": "بيدرو غسول نسائي",
+   "img": "assets/products/pedro-vd.jpg",
+   "desc_en": "Gentle intimate feminine wash for external use.",
+   "desc_ar": "غسول نسائي لطيف للمنطقة الحساسة، للاستخدام الخارجي.",
+   "variants": [
+    {
+     "size_ar": "250 مل",
+     "size_en": "250 ml",
+     "price": 80
+    }
+   ],
+   "options": [],
+   "options_label": ""
+  }
+ ]
+}
