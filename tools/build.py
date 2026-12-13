@@ -21,6 +21,11 @@ e = lambda s: html.escape(str(s), quote=True)
 ICON = {
  "wa": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2 .7 2.8.6.4-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.3z"/></svg>',
  "call": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg>',
+ "cart": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.6-1.4 2.4c-.1.3-.2.6-.2 1 0 1.1.9 2 2 2h12v-2H7.4c-.1 0-.2-.1-.2-.2v-.1l.9-1.7h7.5c.8 0 1.4-.4 1.7-1l3.6-6.5A1 1 0 0 0 20 4H5.2l-.9-2zm16 16c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>',
+ "truck": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h11v9H3zM14 8h4l3 3v3h-7zM6.5 15.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm11 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></svg>',
+ "shield": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.3 8 11 4.6-1.7 8-6 8-11V5zm-1.2 14.2-3.5-3.5 1.4-1.4 2.1 2.1 4.8-4.8 1.4 1.4z"/></svg>',
+ "pin": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>',
+ "card": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm-1 4v2h20V9zm3 6v2h5v-2z"/></svg>',
  "fb": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.5 1.6-1.5h1.7V4.4c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.1v2.4H7.7V14h2.7v8h3.1z"/></svg>',
  "ig": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7.3a4.7 4.7 0 1 0 0 9.4 4.7 4.7 0 0 0 0-9.4zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm6-7.9a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0zM12 4.6c2.4 0 2.7 0 3.6.1 2.4.1 3.6 1.3 3.7 3.7.1.9.1 1.2.1 3.6s0 2.7-.1 3.6c-.1 2.4-1.3 3.6-3.7 3.7-.9.1-1.2.1-3.6.1s-2.7 0-3.6-.1c-2.4-.1-3.6-1.3-3.7-3.7-.1-.9-.1-1.2-.1-3.6s0-2.7.1-3.6c.1-2.4 1.3-3.6 3.7-3.7.9-.1 1.2-.1 3.6-.1zM12 3c-2.4 0-2.8 0-3.7.1C5 3.2 3.2 5 3.1 8.3 3 9.2 3 9.6 3 12s0 2.8.1 3.7c.1 3.3 1.9 5.1 5.2 5.2.9.1 1.3.1 3.7.1s2.8 0 3.7-.1c3.3-.1 5.1-1.9 5.2-5.2.1-.9.1-1.3.1-3.7s0-2.8-.1-3.7C20.8 5 19 3.2 15.7 3.1 14.8 3 14.4 3 12 3z"/></svg>',
  "tt": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-1.8-2.5V9.7a5.7 5.7 0 1 0 4.9 5.7V9.1a7.3 7.3 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.2-1.6z"/></svg>',
@@ -66,11 +71,16 @@ def card(p, b):
     br = BRANDS[p["brand"]]
     search = " ".join([p["name_ar"], p["name_en"], br["ar"], br["en"], CATS[p["cat"]]["ar"], p["desc_ar"], p["desc_en"]]).lower()
     price = (f'<span class="from">من </span><b>{min_price(p)}</b> ج.م' if multi else f'<b>{min_price(p)}</b> ج.م')
+    if multi or p["options"]:
+        what = "الحجم" if multi else ("الرائحة" if p["options_label"] == "الروائح" else "الدرجة")
+        action = f'<a class="add" href="{b}p/{p["slug"]}.html">اختار {what}</a>'
+    else:
+        action = f'<button type="button" class="add" data-add="{p["slug"]}">{ICON["cart"]}أضف للسلة</button>'
     return f'''<article class="card" data-cat="{p['cat']}" data-brand="{p['brand']}" data-price="{min_price(p)}" data-s="{e(search)}">
 <a class="ph" href="{b}p/{p['slug']}.html" tabindex="-1" aria-hidden="true"><img src="{b}{p['img']}" alt="{e(p['name_ar'])}" width="720" height="720" loading="lazy"></a>
 <div class="cb"><span class="br">{e(br['ar'])}</span><h3><a href="{b}p/{p['slug']}.html">{e(p['name_ar'])}</a></h3><p class="en" dir="ltr">{e(p['name_en'])}</p>
 <div class="meta">{e(size_line(p))}</div><div class="pr">{price}</div>
-<a class="wa" href="{e(wa_link(order_text(p)))}" target="_blank" rel="noopener">{ICON['wa']}اطلب على واتساب</a></div></article>'''
+<div class="ca">{action}<a class="wa-i" href="{e(wa_link(order_text(p)))}" target="_blank" rel="noopener" aria-label="اطلب {e(p['name_ar'])} على واتساب">{ICON['wa']}</a></div></div></article>'''
 
 
 def head(title, desc, path, b, extra="", og_img="assets/photos/cover.jpg", search_meta=""):
@@ -96,7 +106,7 @@ def head(title, desc, path, b, extra="", og_img="assets/photos/cover.jpg", searc
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{b}assets/store.css">
 {extra}</head>
-<body>
+<body data-base="{b}">
 '''
 
 
@@ -118,6 +128,7 @@ def header(b, current=""):
    <a class="ib lang" href="{b}en/index.html" hreflang="en" lang="en">English</a>
    <a class="ib wa" href="{WA}" target="_blank" rel="noopener" aria-label="واتساب">{ICON['wa']}<span class="t">واتساب</span></a>
    <a class="ib call" href="tel:+201095033737" aria-label="اتصل {PHONE}">{ICON['call']}<span class="t" dir="ltr">{PHONE}</span></a>
+   <button type="button" class="ib cartb" id="cartBtn" aria-label="سلة الطلب">{ICON['cart']}<span class="t">السلة</span><span class="badge" id="cartN" hidden>0</span></button>
   </div>
  </div>
  <nav class="nv" aria-label="الأقسام"><div class="wrap"><ul>
@@ -141,10 +152,36 @@ def footer(b):
   <div><h4>الشركة</h4><ul><li><a href="{home}#brands">البراندات</a></li><li><a href="{home}#export">التصدير والتوزيع</a></li><li><a href="{home}#offices">فروعنا</a></li><li><a href="{home}#payment">طرق الدفع</a></li><li><a href="{CATALOGUE}" target="_blank" rel="noopener">الكتالوج (PDF)</a></li><li><a href="{b}en/index.html" lang="en">English</a></li></ul></div>
   <div><h4>تواصل معنا</h4><ul><li><a href="tel:+201095033737" dir="ltr">{PHONE}</a></li><li><a href="tel:+20403759602" dir="ltr">040 375 9602</a></li><li><a href="mailto:Bellezzapharma@gmail.com" dir="ltr">Bellezzapharma@gmail.com</a></li>{soc}</ul></div>
  </div>
+ <div class="wrap pays"><span>طرق الدفع:</span><b>فودافون كاش</b><b>تحويل بنكي CIB</b><b>إنستاباي</b><span>ومفيش دفع على الموقع، الطلب بيتأكد على واتساب.</span></div>
  <div class="wrap bot"><span>© بليزا فارما · Inspire confidence · تأسست 2015</span><span lang="en" dir="ltr">Lifestyle photos: Unsplash.</span></div>
 </footer>
 <a class="fab" href="{WA}" target="_blank" rel="noopener" aria-label="كلمنا على واتساب">{ICON['wa']}</a>
+<div class="ov" id="ov" hidden></div>
+<aside class="drawer" id="cart" aria-label="سلة الطلب" hidden>
+ <div class="dh"><h2>سلة الطلب</h2><button type="button" id="cartX" aria-label="اقفل السلة">×</button></div>
+ <div class="dl" id="cartList"></div>
+ <div class="df">
+  <div class="tot"><span>الإجمالي بسعر الجمهور</span><span><b id="cartTot">0</b> ج.م</span></div>
+  <p class="dn">هنأكد معاك الطلب والتوصيل على واتساب، ومفيش دفع على الموقع.</p>
+  <a class="btn" id="cartSend" href="{WA}" target="_blank" rel="noopener">{ICON['wa']}ابعت الطلب على واتساب</a>
+  <button type="button" class="lnk" id="cartClear">فضّي السلة</button>
+ </div>
+</aside>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="{b}assets/catalog.js"></script>
+<script src="{b}assets/store.js"></script>
 '''
+
+
+def recent():
+    return '''<section id="recent" hidden style="padding-top:8px"><div class="wrap"><div class="sh"><div><h2>شوفتها قبل كده</h2></div></div><div class="grid"></div></div></section>'''
+
+
+def build_catalog():
+    cat = {"p": {p["slug"]: {"ar": p["name_ar"], "en": p["name_en"], "img": p["img"], "br": BRANDS[p["brand"]]["ar"],
+                             "v": [[v["size_ar"], v["price"]] for v in p["variants"]], "o": p["options"]} for p in P}}
+    open(os.path.join(ROOT, "assets", "catalog.js"), "w", encoding="utf-8").write(
+        "/* built by tools/build.py from data/products.json */\nwindow.BZ_CAT=" + json.dumps(cat, ensure_ascii=False) + ";\n")
 
 
 COPY_JS = '''document.querySelectorAll('[data-copy]').forEach(function(b){
@@ -236,7 +273,22 @@ def build_index():
     brand_count = {}
     for p in P:
         brand_count[p["brand"]] = brand_count.get(p["brand"], 0) + 1
-    brands = "".join(f'<a href="products.html#brand-{x["id"]}"><b dir="ltr">{e(x["en"])}</b><span>{e(x["ar"])}</span><small>{count_ar(brand_count.get(x["id"],0))}</small></a>' for x in D["brands"])
+    first_img = {}
+    for p in P:
+        first_img.setdefault(p["brand"], p["img"])
+    first_img["pedro"] = "assets/products/pedro-shampoo.jpg"
+    brands = "".join(f'<a href="products.html#brand-{x["id"]}"><img src="{first_img[x["id"]]}" alt="" width="720" height="720" loading="lazy"><b dir="ltr">{e(x["en"])}</b><span>{e(x["ar"])} · {count_ar(brand_count.get(x["id"],0))}</span></a>' for x in D["brands"])
+    SL = [
+        ("assets/photos/cover.jpg", "center 40%", "h1", "عناية بالشعر والبشرة والصحة، صناعة مصرية", "من 2015 بنوفر مستحضرات التجميل والمكملات الغذائية للصيدليات ومحلات التجميل، من فروعنا في الجيزة وطنطا وسوهاج.", "products.html", "تسوق كل المنتجات"),
+        ("assets/photos/hair.jpg", "center 35%", "h2", "بيدرو للعناية بالشعر", "سيرم بالكافيين وشامبو بالبروكابيل، بيساعدوا على الحد من تساقط الشعر.", "products.html#brand-pedro", "شوف منتجات بيدرو"),
+        ("assets/photos/skin.jpg", "center 40%", "h2", "واقي شمس نورجين SPF 50+", "حماية واسعة من UVA وUVB، مرطب ومقاوم للماء ولا يسد المسام. 50 جم و100 جم.", "p/norgin-sunscreen.html", "شوف نورجين"),
+        ("assets/photos/body.jpg", "center 40%", "h2", "سيفابيور، حماية 48 ساعة", "رول أون وسبراي مضاد للتعرق بفيتامين سي، والرول أون بخمس روائح.", "products.html#brand-sevapure", "شوف سيفابيور"),
+        ("assets/photos/sup.jpg", "center 40%", "h2", "مكملات بليزا الغذائية", "فيتا برو، أوميجا 3، نقط فيتامين د3، شراب آيفي وألفا أميليز.", "products.html#supplements", "شوف المكملات"),
+        ("assets/photos/baby.jpg", "center 40%", "h2", "بيبي لوكا لحديثي الولادة", "سبراي موضعي للعناية بسرة المولود، 60 مل و100 مل.", "products.html#brand-baby-locca", "شوف بيبي لوكا"),
+    ]
+    wa_btn = f'<a class="btn ghost" href="{WA}" target="_blank" rel="noopener">{ICON["wa"]}اطلب على واتساب</a>'
+    slides = "".join(f'<div class="slide" role="group" aria-roledescription="slide" aria-label="{i+1} من {len(SL)}" style="background-image:url(\'{img}\');background-position:{pos}"><div class="st"><{h}>{t}</{h}><p>{d}</p><div class="b"><a class="btn wh" href="{u}">{c}</a>{wa_btn if i == 0 else ""}</div></div></div>' for i, (img, pos, h, t, d, u, c) in enumerate(SL))
+    dots = "".join(f'<button type="button" aria-label="الشريحة {i+1}"></button>' for i in range(len(SL)))
     cats = "".join(f'<a href="products.html#{c["id"]}"><div class="c" style="background-image:url(\'{c["img"]}\')" role="img" aria-label="{e(c["ar"])}"></div><b>{e(c["ar"])}</b><span>{count_ar(sum(1 for p in P if p["cat"]==c["id"]))}</span></a>' for c in D["categories"])
     tabs = '<button data-tab="all" aria-pressed="true">الكل</button>' + "".join(f'<button data-tab="{c["id"]}" aria-pressed="false">{e(c["ar"])}</button>' for c in D["categories"])
     grid = "".join(card(p, b) for p in P)
@@ -247,26 +299,19 @@ def build_index():
                "", b, ORG_LD, search_meta=meta_search)
     out += header(b)
     out += f'''<main>
-<section class="hero"><div class="wrap hg">
- <div class="hb">
-  <div class="tx">
-   <h1>عناية بالشعر والبشرة والصحة، صناعة مصرية</h1>
-   <p>من 2015 بنوفر مستحضرات التجميل والمكملات الغذائية للصيدليات ومحلات التجميل، من فروعنا في الجيزة وطنطا وسوهاج.</p>
-   <div class="b"><a class="btn wh" href="products.html">تسوق كل المنتجات</a><a class="btn ghost" href="{WA}" target="_blank" rel="noopener">{ICON['wa']}اطلب على واتساب</a></div>
-  </div>
-  <div class="ph" role="img" aria-label="سيرم وكريمات للعناية بالبشرة"></div>
- </div>
- <div class="side">
-  <a class="pt" href="products.html#hair-care" style="background-image:url('assets/photos/hair.jpg')"><div><b>العناية بالشعر</b><span>سيرم وشامبو بيدرو بالكافيين</span></div></a>
-  <a class="pt" href="p/norgin-sunscreen.html" style="background-image:url('assets/photos/skin.jpg')"><div><b>واقي شمس نورجين SPF 50+</b><span>50 جم و100 جم</span></div></a>
+<section class="hero"><div class="wrap">
+ <div class="car" role="region" aria-roledescription="carousel" aria-label="أهم منتجات بليزا فارما" tabindex="0">
+  <div class="slides">{slides}</div>
+  <button type="button" class="cnav prev" aria-label="السابق">›</button><button type="button" class="cnav next" aria-label="التالي">‹</button>
+  <div class="dots">{dots}</div>
  </div>
 </div></section>
 
 <div class="trust"><div class="wrap"><ul>
- <li><b>2015</b><span>سنة التأسيس</span></li>
- <li><b>33</b><span>صنف في المكملات والأطفال والتجميل</span></li>
- <li><b>3</b><span>فروع: الجيزة وطنطا وسوهاج</span></li>
- <li><b>3</b><span>طرق دفع: فودافون كاش وCIB وإنستاباي</span></li>
+ <li>{ICON['shield']}<div><b>من 2015</b><span>خبرة في التجميل والمكملات</span></div></li>
+ <li>{ICON['pin']}<div><b>3 فروع</b><span>الجيزة وطنطا وسوهاج</span></div></li>
+ <li>{ICON['truck']}<div><b>للصيدليات والمحلات</b><span>فرق مبيعات بتوصل لكل مكان</span></div></li>
+ <li>{ICON['card']}<div><b>دفع سهل</b><span>فودافون كاش وCIB وإنستاباي</span></div></li>
 </ul></div></div>
 
 <section id="brands"><div class="wrap">
@@ -285,6 +330,7 @@ def build_index():
  <div class="grid" id="home-grid">{grid}</div>
 </div></section>
 
+{recent()}
 <section class="trade"><div class="wrap">
  <div><h2>بتطلب لصيدلية أو محل تجميل؟</h2><p>كلم فريق المبيعات أو ابعتلنا على واتساب علشان شروط التعامل والتوصيل.</p></div>
  <div class="b"><a class="btn" href="tel:+201095033737">{ICON['call']}<span dir="ltr">{PHONE}</span></a><a class="btn line" href="{WA}" target="_blank" rel="noopener">{ICON['wa']}واتساب</a></div>
@@ -407,7 +453,16 @@ def build_product(p):
     br = BRANDS[p["brand"]]
     c = CATS[p["cat"]]
     multi = len(p["variants"]) > 1
-    price = (f'من {min_price(p)} <small>ج.م</small>' if multi else f'{min_price(p)} <small>ج.م</small>')
+    price = f'{p["variants"][0]["price"]} <small>ج.م</small>'
+    sizes = ""
+    if multi:
+        sizes = '<fieldset class="pick"><legend>الحجم</legend>' + "".join(
+            f'<label><input type="radio" name="v" value="{i}"{" checked" if i == 0 else ""}><span>{e(v["size_ar"])} · {v["price"]} ج.م</span></label>' for i, v in enumerate(p["variants"])) + "</fieldset>"
+    choose = ""
+    if p["options"]:
+        lab = "الرائحة" if p["options_label"] == "الروائح" else "الدرجة"
+        choose = f'<fieldset class="pick"><legend>اختار {lab}</legend>' + "".join(
+            f'<label><input type="radio" name="o" value="{i}"{" checked" if i == 0 else ""}><span>{e(a)} <small dir="ltr">{e(en)}</small></span></label>' for i, (a, en) in enumerate(p["options"])) + "</fieldset>"
     vs = "".join(f'<div class="v"><span>{e(v["size_ar"])} <span class="note" dir="ltr">{e(v["size_en"])}</span></span><b>{v["price"]} ج.م</b></div>' for v in p["variants"]) if multi else ""
     opts = ""
     if p["options"]:
@@ -437,18 +492,25 @@ def build_product(p):
   <a class="br" href="../products.html#brand-{br['id']}">{e(br['ar'])} · <span dir="ltr">{e(br['en'])}</span></a>
   <h1>{e(p['name_ar'])}</h1>
   <p class="en" dir="ltr">{e(p['name_en'])}</p>
-  <div class="price">{price}</div>
+  <div class="price" id="pprice">{price}</div>
   <p class="note">سعر الجمهور بالجنيه المصري، محدث {D['updated_ar']}{'' if multi else ' · ' + e(p['variants'][0]['size_ar'])}</p>
-  {'<div class="vs">' + vs + '</div>' if vs else ''}
-  {opts}
+  <form class="buyf" data-slug="{p['slug']}">
+   {sizes}{choose}
+   <div class="buyrow">
+    <div class="qty"><button type="button" data-q="1" aria-label="زوّد الكمية">+</button><label class="sr" for="qty">الكمية</label><input id="qty" type="number" min="1" max="99" value="1" inputmode="numeric"><button type="button" data-q="-1" aria-label="قلّل الكمية">−</button></div>
+    <button type="submit" class="btn">{ICON['cart']}أضف للسلة</button>
+    <a class="btn line wa-now" href="{e(wa_link(order_text(p)))}" target="_blank" rel="noopener">{ICON['wa']}اطلب على واتساب</a>
+   </div>
+  </form>
   <div class="desc"><h2>عن المنتج</h2><p>{e(p['desc_ar'])}</p><p dir="ltr" lang="en">{e(p['desc_en'])}</p></div>
-  <div class="buy"><a class="btn" href="{e(wa_link(order_text(p)))}" target="_blank" rel="noopener">{ICON['wa']}اطلب على واتساب</a><a class="btn line" href="tel:+201095033737">{ICON['call']}<span dir="ltr">{PHONE}</span></a></div>
-  <ul class="perks"><li>للصيدليات ومحلات التجميل: كلمنا علشان شروط التعامل والتوصيل.</li><li>الدفع بفودافون كاش أو تحويل على CIB أو إنستاباي. <a href="../index.html#payment">شوف طرق الدفع</a></li></ul>
+  <ul class="perks"><li>للصيدليات ومحلات التجميل: كلمنا على <a href="tel:+201095033737" dir="ltr">{PHONE}</a> علشان شروط التعامل والتوصيل.</li><li>مفيش دفع على الموقع. السلة بتتبعت لنا على واتساب ونأكد معاك الطلب.</li><li>الدفع بفودافون كاش أو تحويل على CIB أو إنستاباي. <a href="../index.html#payment">شوف طرق الدفع</a></li></ul>
  </div>
 </div>
 <div class="sh"><div><h2>منتجات ممكن تعجبك</h2></div><a class="all" href="../products.html#{c['id']}">كل {e(c['ar'])} ←</a></div>
-<div class="grid" style="margin-bottom:56px">{rel}</div>
-</div></main>
+<div class="grid" style="margin-bottom:24px">{rel}</div>
+</div>
+{recent()}
+</main>
 '''
     out += footer(b)
     out += "</body>\n</html>\n"
@@ -464,6 +526,7 @@ def build_sitemap():
 
 
 if __name__ == "__main__":
+    build_catalog()
     build_index()
     build_products()
     for p in P:
