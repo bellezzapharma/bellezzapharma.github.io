@@ -5,7 +5,7 @@ Run from the repository root:  python3 tools/build.py
 It writes index.html, products.html and p/<slug>.html, and refreshes sitemap.xml.
 To change a price or a product, edit data/products.json and run it again.
 """
-import json, os, html, urllib.parse
+import json, os, html, urllib.parse, hashlib
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://bellezzapharma.github.io/"
@@ -17,6 +17,12 @@ PHONE = "01095033737"
 WA = "https://wa.me/201095033737"
 CATALOGUE = SITE + "assets/docs/Bellezza-Pharma-Catalogue-2026.pdf"
 e = lambda s: html.escape(str(s), quote=True)
+
+
+def ver(name):
+    """Short content hash for assets/<name>, so phones load a changed file instead of an old cached copy."""
+    with open(os.path.join(ROOT, "assets", name), "rb") as f:
+        return hashlib.md5(f.read()).hexdigest()[:8]
 
 ICON = {
  "wa": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2 .7 2.8.6.4-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.3z"/></svg>',
@@ -104,7 +110,7 @@ def head(title, desc, path, b, extra="", og_img="assets/photos/cover.jpg", searc
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{b}assets/store.css">
+<link rel="stylesheet" href="{b}assets/store.css?v={ver('store.css')}">
 {extra}</head>
 <body data-base="{b}">
 '''
@@ -168,8 +174,8 @@ def footer(b):
  </div>
 </aside>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="{b}assets/catalog.js"></script>
-<script src="{b}assets/store.js"></script>
+<script src="{b}assets/catalog.js?v={ver('catalog.js')}"></script>
+<script src="{b}assets/store.js?v={ver('store.js')}"></script>
 '''
 
 
