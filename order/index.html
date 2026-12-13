@@ -22,8 +22,8 @@
   .step { display:flex; align-items:center; gap:8px; font-weight:700; margin-bottom:8px; }
   .step i { font-style:normal; background:var(--red); color:#fff; width:22px; height:22px; border-radius:50%; display:inline-grid; place-items:center; font-size:12px; }
   label { display:block; font-size:13px; color:var(--mut); margin:10px 0 4px; }
-  input, textarea { width:100%; padding:11px 12px; border:1px solid var(--line); border-radius:10px; font-size:16px; background:#fff; font-family:inherit; }
-  input:focus, textarea:focus { outline:2px solid var(--red); border-color:transparent; }
+  input, textarea, select { width:100%; padding:11px 12px; border:1px solid var(--line); border-radius:10px; font-size:16px; background:#fff; font-family:inherit; }
+  input:focus, textarea:focus, select:focus { outline:2px solid var(--red); border-color:transparent; }
   .sugg { border:1px solid var(--line); border-radius:10px; margin-top:4px; overflow:hidden; }
   .sugg button { display:block; width:100%; text-align:right; background:#fff; border:0; border-bottom:1px solid var(--line); padding:10px 12px; font-size:15px; font-family:inherit; }
   .sugg button:last-child { border-bottom:0; }
@@ -111,6 +111,12 @@
       <div id="sugg" class="sugg hide"></div>
       <label>رقم التليفون *</label>
       <input id="phone" inputmode="tel" maxlength="14" placeholder="01xxxxxxxxx">
+      <label>المحافظة *</label>
+      <select id="gov"></select>
+      <label>المركز *</label>
+      <input id="markaz" autocomplete="off" placeholder="مثال: طنطا">
+      <label>القرية (لو موجودة)</label>
+      <input id="village" autocomplete="off" placeholder="سيبها فاضية لو العميل في المدينة">
       <label>موقع العميل</label>
       <button class="locbtn" id="locBtn" onclick="getLoc()">📍 سجّل موقعي دلوقتي (وأنا عند العميل)</button>
       <div id="locInfo" class="pprice" style="margin-top:6px"></div>
@@ -174,6 +180,7 @@
   ['Colors Lab Concealer (Medium)', 140], ['Sevapure Spray (Candy)', 160], ['Sevapure Spray (Vanilla)', 160],
 ];
   const REP = { name: 'مندوب تجربة', office: 'الدلتا' };
+  const GOVS = ['القاهرة','الجيزة','القليوبية','الإسكندرية','البحيرة','الغربية','المنوفية','الدقهلية','كفر الشيخ','الشرقية','دمياط','بورسعيد','الإسماعيلية','السويس','الفيوم','بني سويف','المنيا','أسيوط','سوهاج','قنا','الأقصر','أسوان','البحر الأحمر','الوادي الجديد','مطروح','شمال سيناء','جنوب سيناء'];
   const WA_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2 .7 2.8.6.4-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.3z"/></svg>';
   let DB = { orders: [], items: [], seq: 0 };
   try { DB = JSON.parse(localStorage.getItem('bp_demo3')) || DB; } catch (e) {}
@@ -184,8 +191,8 @@
   const SERVER = {
     getInit(){
       const seen = {}, customers = [];
-      DB.orders.slice().reverse().forEach(o => { if (!seen[o.phone]) { seen[o.phone] = 1; customers.push({ name: o.customer, phone: o.phone, location: o.loc || '' }); } });
-      if (!customers.length) customers.push({ name: 'صيدلية الشفاء (عميل تجريبي)', phone: '01001234567', location: 'https://maps.google.com/?q=30.7865,31.0004' });
+      DB.orders.slice().reverse().forEach(o => { if (!seen[o.phone]) { seen[o.phone] = 1; customers.push({ name: o.customer, phone: o.phone, location: o.loc || '', gov: o.gov || '', markaz: o.markaz || '', village: o.village || '' }); } });
+      if (!customers.length) customers.push({ name: 'صيدلية الشفاء (عميل تجريبي)', phone: '01001234567', location: 'https://maps.google.com/?q=30.7865,31.0004', gov: 'الغربية', markaz: 'طنطا', village: 'ميت حبيش' });
       return { products: RAW.map((x, i) => ({ id: String(i + 1), name: x[0], price: x[1] })), payments: PAYMENTS_, myOrders: SERVER.getMyOrders(), customers };
     },
     getMyOrders(){
@@ -203,7 +210,7 @@
       const now = new Date(); DB.seq++; const od = order.orderDate || ymd(0);
       const id = 'B' + String(now.getFullYear()).slice(2) + pad(now.getMonth() + 1) + '-' + ('0000' + DB.seq).slice(-4);
       const date = od.split('-').reverse().join('/');
-      DB.orders.push({ id, date, month: od.slice(0, 7), rep: REP.name, office: REP.office, customer, phone, count: lines.length, total, discount: r2(total - net), net, payment, collected, remaining: r2(net - collected), notes: String(order.notes || '').trim(), loc: order.location ? order.location.link : '' });
+      DB.orders.push({ id, date, month: od.slice(0, 7), rep: REP.name, office: REP.office, customer, phone, gov: String(order.gov || ''), markaz: String(order.markaz || '').trim(), village: String(order.village || '').trim(), count: lines.length, total, discount: r2(total - net), net, payment, collected, remaining: r2(net - collected), notes: String(order.notes || '').trim(), loc: order.location ? order.location.link : '' });
       lines.forEach(l => DB.items.push(Object.assign({ id, customer }, l)));
       save();
       return { id, net, total, collected, remaining: r2(net - collected) };
@@ -220,8 +227,8 @@
   }
   const google = { script: { get run(){ return runner(); } } };
   function renderDemo(){
-    const H = ['رقم الأوردر','تاريخ الأوردر','المندوب','العميل','التليفون','قبل الخصم','الخصم','الصافي','التحصيل','المحصل','المتبقي','لوكيشن العميل'];
-    const rows = DB.orders.map(o => [o.id,o.date,o.rep,o.customer,o.phone,money(o.total),money(o.discount),money(o.net),o.payment,money(o.collected||0),money(o.remaining),o.loc ? '📍 لينك' : '']);
+    const H = ['رقم الأوردر','تاريخ الأوردر','المندوب','العميل','التليفون','المحافظة','المركز','القرية','قبل الخصم','الخصم','الصافي','التحصيل','المحصل','المتبقي','لوكيشن العميل'];
+    const rows = DB.orders.map(o => [o.id,o.date,o.rep,o.customer,o.phone,o.gov||'',o.markaz||'',o.village||'',money(o.total),money(o.discount),money(o.net),o.payment,money(o.collected||0),money(o.remaining),o.loc ? '📍 لينك' : '']);
     const H2 = ['رقم الأوردر','العميل','الصنف','الكمية','البونص','السعر','القيمة','الخصم %','الصافي'];
     const rows2 = DB.items.map(i => [i.id,i.customer,i.name,i.qty,i.bonus,money(i.price),money(i.value),(i.disc||0)+'%',money(i.net)]);
     const tbl = (h, r) => `<table style="border-collapse:collapse;font-size:12px;white-space:nowrap"><tr>${h.map(x=>`<th style="background:var(--red);color:#fff;padding:6px 8px">${x}</th>`).join('')}</tr>${r.map(x=>`<tr>${x.map(c=>`<td style="border-bottom:1px solid var(--line);padding:6px 8px">${esc(c)}</td>`).join('')}</tr>`).join('')}</table>`;
@@ -246,6 +253,7 @@
 
   function init(d){
     PRODUCTS = d.products; PAYMENTS = d.payments; CUSTOMERS = d.customers || [];
+    $('gov').innerHTML = '<option value="">اختار المحافظة</option>' + GOVS.map(g => `<option>${g}</option>`).join('');
     setDate(ymd(0)); renderPay(); renderProducts(); renderMine(d.myOrders);
     $('loading').classList.add('hide'); showTab('new');
   }
@@ -285,6 +293,7 @@
   function pickCustomer(i){
     const c = CUSTOMERS[i];
     $('customer').value = c.name; $('phone').value = c.phone; $('sugg').classList.add('hide');
+    if (c.gov) $('gov').value = c.gov; if (c.markaz) $('markaz').value = c.markaz; $('village').value = c.village || '';
     if (c.location && !loc) { loc = { link: c.location, saved: true }; showLoc(); }
   }
   document.addEventListener('click', e => { if (!e.target.closest('#sugg') && e.target.id !== 'customer') $('sugg').classList.add('hide'); });
@@ -390,6 +399,8 @@
     if (orderDate < ymd(31)) return 'تاريخ الأوردر أقدم من شهر، كلّم الإدارة';
     if (!$('customer').value.trim()) return 'اكتب اسم العميل';
     if (!/^01[0125]\d{8}$/.test(phone)) return 'رقم التليفون لازم 11 رقم ويبدأ بـ 010 / 011 / 012 / 015';
+    if (!$('gov').value) return 'اختار المحافظة';
+    if (!$('markaz').value.trim()) return 'اكتب المركز';
     if (!t.count) return 'اختار صنف واحد على الأقل بكمية';
     if (!payment) return 'اختار طريقة التحصيل';
     if (payment === 'تحصيل جزئى') { const c = n($('collected').value); if (c <= 0 || c >= t.net) return 'المبلغ المحصل لازم يكون أكبر من صفر وأقل من الصافي'; }
@@ -406,6 +417,7 @@
       <div class="sline"><span>التاريخ</span><span>${dm(orderDate)}${orderDate === ymd(0) ? ' (النهارده)' : ''}</span></div>
       <div class="sline"><span>العميل</span><span>${esc($('customer').value.trim())}</span></div>
       <div class="sline"><span>التليفون</span><span>${esc($('phone').value.trim())}</span></div>
+      <div class="sline"><span>العنوان</span><span>${esc(addr())}</span></div>
       <div class="sline"><span>الموقع</span><span>${loc ? '📍 متسجل' : 'مش متسجل'}</span></div>
       <hr style="border:0;border-top:1px solid var(--line)">${lines}<hr style="border:0;border-top:1px solid var(--line)">
       <div class="sline"><span>الإجمالي</span><span>${money(t.total)}</span></div>
@@ -422,38 +434,25 @@
   function closeModal(){ if (!busy) $('modal').classList.remove('on'); }
 
   /* ---------- رسالة الواتساب ---------- */
+  function addr(){
+    const v = $('village').value.trim(), m = $('markaz').value.trim(), g = $('gov').value;
+    return [v && 'قرية ' + v, m && 'مركز ' + m, g && 'محافظة ' + g].filter(Boolean).join(' - ');
+  }
   function waText(r, order){
-    const t = totals(), SEP = '━━━━━━━━━━━━━━';
+    const RL = '‏';
     const sel = PRODUCTS.filter(p => isSel(p.id));
-    const items = sel.map((p, i) => {
-      const q = qty[p.id] || 0, b = bonus[p.id] || 0, d = disc[p.id] || 0, v = r2(q * p.price), nv = r2(v * (1 - d / 100));
-      const parts = [`الكمية: ${q}`]; if (b) parts.push(`بونص: ${b}`); if (d) parts.push(`خصم: ${d}%`);
-      return [
-        `${i + 1}. *${p.name}*`,
-        `     ${parts.join('  •  ')}`,
-        `     السعر: ${money(p.price)}  ←  ${d ? 'بعد الخصم' : 'القيمة'}: *${money(nv)} ج*`
-      ].join('\n');
-    }).join('\n\n');
-    const L = [
-      '🧾 *أوردر Bellezza Pharma*',
-      SEP,
-      `🔖 رقم الأوردر: *${r.id}*`,
-      `📅 التاريخ: ${orderDate.split('-').reverse().join('/')}`,
-      `👔 المندوب: ${REP.name}`,
-      '',
-      '👤 *بيانات العميل*',
-      `الاسم: ${order.customer.trim()}`,
-      `التليفون: ${order.phone.trim()}`
-    ];
-    if (loc) L.push(`📍 الموقع: ${loc.link}`);
-    L.push('', `📦 *الأصناف (${sel.length})*`, items, '', SEP);
-    L.push(`الإجمالي: ${money(t.total)} ج`);
-    if (t.discAmt) L.push(`الخصم: ${money(t.discAmt)} ج`);
-    L.push(`✅ *الصافي: ${money(r.net)} ج*`, SEP, '');
-    L.push(`💰 *التحصيل:* ${payment}`);
-    if (r.collected) L.push(`المحصل: ${money(r.collected)} ج`);
-    if (r.remaining > 0) L.push(`المتبقي: *${money(r.remaining)} ج*`);
-    if (order.notes && order.notes.trim()) L.push('', `📝 *ملاحظات:* ${order.notes.trim()}`);
+    const items = sel.map(p => RL + `${qty[p.id] || 0}${bonus[p.id] ? ` (+${bonus[p.id]} بونص)` : ''}  ${p.name}`).join('\n');
+    const dl = sel.filter(p => disc[p.id] > 0);
+    let discTxt;
+    if (!dl.length) discTxt = RL + '*الخصم:* بدون خصم';
+    else if (dl.length === sel.length && dl.every(p => disc[p.id] === disc[dl[0].id])) discTxt = RL + `*الخصم:* ${disc[dl[0].id]}% على كل الأصناف`;
+    else discTxt = RL + '*الخصم:*\n' + dl.map(p => RL + `${disc[p.id]}%  ${p.name}`).join('\n');
+    let pay = payment;
+    if (payment === 'تحصيل جزئى') pay += ` (المحصل ${money(r.collected)} ج - المتبقي ${money(r.remaining)} ج)`;
+    if (payment === 'تحصيل كاش') pay += ` (${money(r.collected)} ج)`;
+    const L = [RL + `*${order.customer.trim()}*`, RL + addr(), '', items, '', discTxt, RL + `*طريقة التحصيل:* ${pay}`];
+    if (order.notes && order.notes.trim()) L.push(RL + `*الكومنتات:* ${order.notes.trim()}`);
+    if (loc) L.push(RL + `*اللوكيشن:* ${loc.link}`);
     return L.join('\n');
   }
   function waLink(text, phone){
@@ -465,7 +464,7 @@
     if (busy) return; busy = true;
     $('sendBtn').disabled = true; $('sendBtn').textContent = 'جاري التسجيل…';
     const order = {
-      requestId, orderDate, customer: $('customer').value, phone: $('phone').value, payment, collected: $('collected').value, notes: $('notes').value,
+      requestId, orderDate, customer: $('customer').value, phone: $('phone').value, gov: $('gov').value, markaz: $('markaz').value, village: $('village').value, payment, collected: $('collected').value, notes: $('notes').value,
       location: loc ? { link: loc.link, acc: loc.acc || '' } : null,
       items: PRODUCTS.filter(p => isSel(p.id)).map(p => ({ id: p.id, qty: qty[p.id] || 0, bonus: bonus[p.id] || 0, discount: disc[p.id] || 0 }))
     };
@@ -475,7 +474,7 @@
       const msg = waText(r, order);
       const old = CUSTOMERS.find(c => c.phone === ph);
       CUSTOMERS = CUSTOMERS.filter(c => c.phone !== ph);
-      CUSTOMERS.unshift({ name: order.customer.trim(), phone: ph, location: loc ? loc.link : (old ? old.location : '') });
+      CUSTOMERS.unshift({ name: order.customer.trim(), phone: ph, location: loc ? loc.link : (old ? old.location : ''), gov: order.gov, markaz: order.markaz.trim(), village: order.village.trim() });
       $('sheet').innerHTML = `<div class="done"><div class="big">✅</div><h3>اتسجل الأوردر</h3>
         <div>رقم ${esc(r.id)} — الصافي ${money(r.net)} ج</div></div>
         <a class="btn wa" href="${esc(waLink(msg))}" target="_blank" rel="noopener">${WA_ICON}شير الأوردر على واتساب</a>
@@ -490,7 +489,7 @@
 
   function resetForm(){
     qty = {}; bonus = {}; disc = {}; openId = null; payment = ''; loc = null; requestId = newReq();
-    ['customer', 'phone', 'collected', 'notes', 'search', 'mapLink'].forEach(id => $(id).value = '');
+    ['customer', 'phone', 'gov', 'markaz', 'village', 'collected', 'notes', 'search', 'mapLink'].forEach(id => $(id).value = '');
     $('linkBox').classList.add('hide'); $('dateOther').value = ''; setDate(ymd(0));
     $('modal').classList.remove('on');
     setFilter(false); renderPay(); showLoc(); calc(); window.scrollTo(0, 0);
