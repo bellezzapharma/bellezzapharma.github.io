@@ -165,7 +165,7 @@ def footer(a, l, ar_link):
    <p>Bellezza Pharma, cosmetics and food supplements since 2015. We supply pharmacies and beauty shops from our offices in Giza, Tanta and Sohag.</p></div>
   <div><h4>Categories</h4><ul><li><a href="{l}products.html">All products</a></li>{cats}</ul></div>
   <div><h4>Company</h4><ul><li><a href="{home}#brands">Brands</a></li><li><a href="{home}#export">Export and distribution</a></li><li><a href="{home}#offices">Offices</a></li><li><a href="{home}#payment">Payment</a></li><li><a href="{CATALOGUE}" target="_blank" rel="noopener">Catalogue (PDF)</a></li><li><a href="{a}{ar_link}" lang="ar">العربية</a></li></ul></div>
-  <div><h4>Contact</h4><ul><li><a href="tel:+201095033737">{PHONE}</a></li><li><a href="tel:+20403759602">040 375 9602</a></li><li><a href="mailto:Bellezzapharma@gmail.com">Bellezzapharma@gmail.com</a></li>{soc}</ul></div>
+  <div><h4>Contact</h4><ul><li><a href="tel:+201095033737">{PHONE}</a></li><li><a href="tel:+20403759602">040 375 9602</a></li><li><a href="mailto:info@bellezzapharma.com">info@bellezzapharma.com</a></li>{soc}</ul></div>
  </div>
  <div class="wrap pays"><span>Payment:</span><b>Vodafone Cash</b><b>CIB bank transfer</b><b>InstaPay</b><span>No payment on the website. Orders are confirmed on WhatsApp.</span></div>
  <div class="wrap bot"><span>© Bellezza Pharma · Inspire confidence · Founded 2015</span><span>Lifestyle photos: Unsplash.</span></div>
@@ -276,7 +276,7 @@ def build_index():
    <li>Marketing material for every product</li>
    <li>Samples, registration documents and quotations on request</li>
   </ul>
-  <div class="b"><a class="btn wh" href="{CATALOGUE}" target="_blank" rel="noopener">Download the catalogue (PDF)</a><a class="btn ghost" href="mailto:Bellezzapharma@gmail.com?subject=Export%20enquiry">Send an enquiry</a></div>
+  <div class="b"><a class="btn wh" href="{CATALOGUE}" target="_blank" rel="noopener">Download the catalogue (PDF)</a><a class="btn ghost" href="mailto:info@bellezzapharma.com?subject=Export%20enquiry">Send an enquiry</a></div>
  </div>
  <div class="ph" role="img" aria-label="Woman applying face cream"></div>
 </div></section>
@@ -295,7 +295,7 @@ def build_index():
  <div class="ct">
   <div class="ci"><div class="k">Mobile and WhatsApp</div><a class="v" href="tel:+201095033737">{PHONE}</a></div>
   <div class="ci"><div class="k">Landline</div><a class="v" href="tel:+20403759602">040 375 9602</a></div>
-  <div class="ci"><div class="k">Email</div><a class="v" href="mailto:Bellezzapharma@gmail.com" style="font-size:18px">Bellezzapharma@gmail.com</a></div>
+  <div class="ci"><div class="k">Email</div><a class="v" href="mailto:info@bellezzapharma.com" style="font-size:18px">info@bellezzapharma.com</a></div>
  </div>
  <div class="socials">{soc}</div>
 </div></section>

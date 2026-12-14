@@ -157,7 +157,7 @@ def footer(b):
    <p>بليزا فارما لمستحضرات التجميل والمكملات الغذائية، من 2015. بنوصل منتجاتنا للصيدليات ومحلات التجميل من فروعنا في الجيزة وطنطا وسوهاج.</p></div>
   <div><h4>الأقسام</h4><ul><li><a href="{b}products.html">كل المنتجات</a></li>{cats}</ul></div>
   <div><h4>الشركة</h4><ul><li><a href="{home}#brands">البراندات</a></li><li><a href="{home}#export">التصدير والتوزيع</a></li><li><a href="{home}#offices">فروعنا</a></li><li><a href="{home}#payment">طرق الدفع</a></li><li><a href="{CATALOGUE}" target="_blank" rel="noopener">الكتالوج (PDF)</a></li><li><a href="{b}en/index.html" lang="en">English</a></li></ul></div>
-  <div><h4>تواصل معنا</h4><ul><li><a href="tel:+201095033737" dir="ltr">{PHONE}</a></li><li><a href="tel:+20403759602" dir="ltr">040 375 9602</a></li><li><a href="mailto:Bellezzapharma@gmail.com" dir="ltr">Bellezzapharma@gmail.com</a></li>{soc}</ul></div>
+  <div><h4>تواصل معنا</h4><ul><li><a href="tel:+201095033737" dir="ltr">{PHONE}</a></li><li><a href="tel:+20403759602" dir="ltr">040 375 9602</a></li><li><a href="mailto:info@bellezzapharma.com" dir="ltr">info@bellezzapharma.com</a></li>{soc}</ul></div>
  </div>
  <div class="wrap pays"><span>طرق الدفع:</span><b>فودافون كاش</b><b>تحويل بنكي CIB</b><b>إنستاباي</b><span>ومفيش دفع على الموقع، الطلب بيتأكد على واتساب.</span></div>
  <div class="wrap bot"><span>© بليزا فارما · Inspire confidence · تأسست 2015</span><span lang="en" dir="ltr">Lifestyle photos: Unsplash.</span></div>
@@ -251,7 +251,7 @@ ORG_LD = '''<script type="application/ld+json">
   "disambiguatingDescription": "Bellezza Pharma, spelled with a double z (Bellezza), the Egyptian cosmetics and food supplements company founded in 2015 with offices in Giza, Tanta and Sohag.",
   "areaServed": "EG",
   "contactPoint": {"@type": "ContactPoint", "contactType": "sales", "telephone": "+201095033737", "areaServed": "EG", "availableLanguage": ["Arabic", "English"]},
-  "email": "Bellezzapharma@gmail.com",
+  "email": "info@bellezzapharma.com",
   "telephone": "+201095033737",
   "sameAs": [
     "https://www.facebook.com/BellezaPharma",
@@ -368,7 +368,7 @@ def build_index():
    <li>مواد تسويقية لكل منتج</li>
    <li>عينات وأوراق التسجيل وعروض أسعار عند الطلب</li>
   </ul>
-  <div class="b"><a class="btn wh" href="{CATALOGUE}" target="_blank" rel="noopener">حمّل الكتالوج (PDF)</a><a class="btn ghost" href="mailto:Bellezzapharma@gmail.com?subject=Export%20enquiry">ابعت استفسار</a></div>
+  <div class="b"><a class="btn wh" href="{CATALOGUE}" target="_blank" rel="noopener">حمّل الكتالوج (PDF)</a><a class="btn ghost" href="mailto:info@bellezzapharma.com?subject=Export%20enquiry">ابعت استفسار</a></div>
  </div>
  <div class="ph" role="img" aria-label="سيدة بتحط كريم على وشها"></div>
 </div></section>
@@ -387,7 +387,7 @@ def build_index():
  <div class="ct">
   <div class="ci"><div class="k">موبايل وواتساب</div><a class="v" href="tel:+201095033737" dir="ltr">{PHONE}</a></div>
   <div class="ci"><div class="k">تليفون أرضي</div><a class="v" href="tel:+20403759602" dir="ltr">040 375 9602</a></div>
-  <div class="ci"><div class="k">الإيميل</div><a class="v" href="mailto:Bellezzapharma@gmail.com" dir="ltr" style="font-size:18px">Bellezzapharma@gmail.com</a></div>
+  <div class="ci"><div class="k">الإيميل</div><a class="v" href="mailto:info@bellezzapharma.com" dir="ltr" style="font-size:18px">info@bellezzapharma.com</a></div>
  </div>
  <div class="socials">{soc}</div>
 </div></section>
