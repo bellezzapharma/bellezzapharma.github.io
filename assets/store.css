@@ -367,4 +367,3 @@ html[dir=ltr] .drawer{transform:translateX(-100%)}
 html[dir=ltr] .drawer.on{transform:none}
 html[dir=ltr] .fab{inset-inline-start:auto;inset-inline-end:16px}
 @media (max-width:700px){html[dir=ltr] .slide::before{background:linear-gradient(to top,rgba(74,9,16,.96) 0%,rgba(74,9,16,.8) 45%,rgba(74,9,16,.05) 80%)}}
-.pay-ar{direction:rtl;text-align:right}

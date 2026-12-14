@@ -18,8 +18,42 @@ BLURB = {
     "skin-care": "Jackstril facial wash, Treo vitamin C serum, whitening cream, Suez, Norgin SPF 50+ and Colors-Lab concealer.",
     "body-care": "Sevapure roll-ons and sprays, Dianty-Glam body mists and Pedro intimate wash.",
 }
-# The payment details stay exactly as on the Arabic page, in Arabic.
-PAYMENT = B.PAYMENT.replace('<section id="payment">', '<section id="payment" class="pay-ar" lang="ar" dir="rtl">', 1)
+# Payment details: the same numbers, account and beneficiary name as the Arabic page, with English wording.
+PAYMENT = '''<section id="payment">
+  <div class="wrap">
+    <div class="sh"><div>
+      <h2>Payment</h2>
+      <p>You can pay your invoice by Vodafone Cash, by bank transfer to our account at CIB, or by InstaPay.</p>
+    </div></div>
+    <div class="paygrid">
+      <div class="pm">
+        <h3>Vodafone Cash</h3>
+        <div class="prw"><div class="t"><div class="v">01000069431</div></div><button class="copy-btn" data-copy="01000069431">Copy</button></div>
+        <div class="prw"><div class="t"><div class="v">01036315989</div></div><button class="copy-btn" data-copy="01036315989">Copy</button></div>
+        <div class="prw"><div class="t"><div class="v">01022874520</div></div><button class="copy-btn" data-copy="01022874520">Copy</button></div>
+        <p class="pnote">There is a 1% transfer fee. To pay EGP 1,000, transfer EGP 1,010.</p>
+      </div>
+      <div class="pm">
+        <h3>Bank transfer — CIB</h3>
+        <div class="prw"><div class="t"><div class="k">Account number</div><div class="v">100069957093</div></div><button class="copy-btn" data-copy="100069957093">Copy</button></div>
+        <div class="prw"><div class="t"><div class="k">Beneficiary name (in Arabic, exactly as registered at the bank)</div><div class="v" lang="ar" dir="rtl">شركة بليزا فارما لمستحضرات التجميل والمكملات الغذائية</div></div><button class="copy-btn" data-copy="شركة بليزا فارما لمستحضرات التجميل والمكملات الغذائية">Copy</button></div>
+        <div class="prw"><div class="t"><div class="k">Bank</div><div class="v">Commercial International Bank (CIB)</div></div></div>
+      </div>
+      <div class="pm">
+        <h3>InstaPay</h3>
+        <ol class="steps">
+          <li>Open the InstaPay app and choose <b>Send money</b>.</li>
+          <li>Choose <b>Bank account</b>, then choose <b>CIB</b>.</li>
+          <li>Enter the account number <b>100069957093</b> and the beneficiary name shown under bank transfer.</li>
+        </ol>
+        <button class="copy-btn" data-copy="100069957093" style="margin-top:14px">Copy account number</button>
+      </div>
+    </div>
+    <p class="after">After paying, send a screenshot of the transfer on WhatsApp to <a href="https://wa.me/201095033737">01095033737</a> so we can confirm the payment.</p>
+  </div>
+</section>'''
+COPY_JS = B.COPY_JS.replace("'تم النسخ'", "'Copied'")
+assert COPY_JS != B.COPY_JS
 
 
 def count_en(n):
@@ -271,7 +305,7 @@ def build_index():
 </main>
 '''
     out += footer(a, l, "index.html")
-    out += f"<script>\n{B.COPY_JS}\n{B.TABS_JS}\n</script>\n</body>\n</html>\n"
+    out += f"<script>\n{COPY_JS}\n{B.TABS_JS}\n</script>\n</body>\n</html>\n"
     write("en/index.html", out)
 
 
