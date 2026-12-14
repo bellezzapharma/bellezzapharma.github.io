@@ -162,14 +162,18 @@
   /* رابط الـ API (Google Apps Script المنشور من شيت "أوردرات المناديب - Bellezza Pharma") */
   const API = 'https://script.google.com/macros/s/AKfycbwefwZ0YKu7s4UZs1d6G9HYi6j6VWnmOpYWa__u7N8-PpqPwEk9zlHcsRZjwsdn-GRZ/exec';
   const TOKEN = new URLSearchParams(location.search).get('r') || '';
+  const PIN_KEY = 'bp_pin_' + TOKEN;
+  let PIN = '';
+  try { PIN = localStorage.getItem(PIN_KEY) || ''; } catch (e) {}
+  function savePin(v){ PIN = v; try { v ? localStorage.setItem(PIN_KEY, v) : localStorage.removeItem(PIN_KEY); } catch (e) {} }
   const GOVS = ['القاهرة','الجيزة','القليوبية','الإسكندرية','البحيرة','الغربية','المنوفية','الدقهلية','كفر الشيخ','الشرقية','دمياط','بورسعيد','الإسماعيلية','السويس','الفيوم','بني سويف','المنيا','أسيوط','سوهاج','قنا','الأقصر','أسوان','البحر الأحمر','الوادي الجديد','مطروح','شمال سيناء','جنوب سيناء'];
   const WA_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2 .7 2.8.6.4-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.3z"/></svg>';
   function call(fn, args){
     if (!API || API.indexOf('https://') !== 0) return Promise.reject(new Error('الصفحة لسه بتتجهز، جرّب كمان شوية'));
-    return fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn, args }) })
+    return fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn, args, pin: PIN }) })
       .catch(() => { throw new Error('النت فصل؟ جرّب تاني'); })
       .then(r => r.json().catch(() => { throw new Error('حصلت مشكلة في السيرفر، جرّب تاني'); }))
-      .then(j => { if (!j.ok) throw new Error(j.error || 'حصلت مشكلة، جرّب تاني'); return j.data; });
+      .then(j => { if (!j.ok) { const e = new Error(j.error || 'حصلت مشكلة، جرّب تاني'); e.pin = !!j.pin; throw e; } return j.data; });
   }
   function runner(){
     let ok = () => {}, bad = () => {};
@@ -200,12 +204,31 @@
 
   function init(d){
     PRODUCTS = d.products; PAYMENTS = d.payments; CUSTOMERS = d.customers || [];
+    document.querySelector('.tabs').classList.remove('hide');
     if (d.rep) $('who').textContent = d.rep.name + (d.rep.office ? ' — ' + d.rep.office : '');
     $('gov').innerHTML = '<option value="">اختار المحافظة</option>' + GOVS.map(g => `<option>${g}</option>`).join('');
     setDate(ymd(0)); renderPay(); renderProducts(); renderMine(d.myOrders);
     $('loading').classList.add('hide'); showTab('new');
   }
-  function fail(e){ $('loading').innerHTML = esc((e && e.message) || 'حصلت مشكلة، جرّب تاني') + '<br><button class="btn ghost" style="margin-top:14px" onclick="location.reload()">جرّب تاني</button>'; $('bar').classList.add('hide'); }
+  function askPin(msg){
+    $('bar').classList.add('hide'); document.querySelector('.tabs').classList.add('hide');
+    $('loading').innerHTML = `<div class="card" style="text-align:right;max-width:340px;margin:0 auto">
+      <div class="step"><i>🔒</i>الرقم السري</div>
+      <div style="color:var(--mut);font-size:13px">اكتب الرقم السري بتاعك. هتكتبه مرة واحدة بس على الموبايل ده.</div>
+      <input id="pinIn" type="password" inputmode="numeric" maxlength="8" autocomplete="off" style="margin-top:10px;text-align:center;font-size:22px;letter-spacing:8px" onkeydown="if(event.key==='Enter')tryPin()">
+      <div class="err" id="pinErr" style="margin-top:8px">${msg ? esc(msg) : ''}</div>
+      <button class="btn" style="width:100%;margin-top:10px" id="pinBtn" onclick="tryPin()">دخول</button></div>`;
+    setTimeout(() => { try { $('pinIn').focus(); } catch (e) {} }, 50);
+  }
+  function tryPin(){
+    const v = String($('pinIn').value).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\D/g, '');
+    if (!v) { $('pinErr').textContent = 'اكتب الرقم السري'; return; }
+    savePin(v); $('pinBtn').disabled = true; $('pinBtn').textContent = 'لحظة…';
+    google.script.run.withSuccessHandler(init).withFailureHandler(fail).getInit(TOKEN);
+  }
+  function fail(e){
+    if (e && e.pin) { const had = !!PIN; savePin(''); askPin(had && e.message.indexOf(':') < 0 ? e.message : (e.message.indexOf('محاولات') === 0 ? e.message : '')); return; }
+    $('loading').innerHTML = esc((e && e.message) || 'حصلت مشكلة، جرّب تاني') + '<br><button class="btn ghost" style="margin-top:14px" onclick="location.reload()">جرّب تاني</button>'; $('bar').classList.add('hide'); }
 
   function showTab(t){
     [['new', 'pNew', 'tNew'], ['mine', 'pMine', 'tMine']].forEach(([k, p, b]) => {
@@ -438,7 +461,8 @@
     }).withFailureHandler(err => {
       busy = false;
       $('sendBtn').disabled = false; $('sendBtn').textContent = 'تأكيد وتسجيل';
-      $('mErr').textContent = (err && err.message) || 'النت فصل؟ جرّب تاني';
+      if (err && err.pin) savePin('');
+      $('mErr').textContent = err && err.pin ? 'الرقم السري اتغير. افتح اللينك تاني واكتب الرقم الجديد' : ((err && err.message) || 'النت فصل؟ جرّب تاني');
     }).submitOrder(TOKEN, order);
   }
 
