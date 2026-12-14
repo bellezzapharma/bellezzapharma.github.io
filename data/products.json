@@ -121,7 +121,7 @@
    "cat": "supplements",
    "name_en": "Bellezza Ivy Syrup, Strawberry",
    "name_ar": "بليزا آيفي شراب، فراولة",
-   "img": "assets/products/ivy-straw.jpg",
+   "img": "assets/products/ivy-syrup-box.jpg",
    "desc_en": "Food supplement syrup that supports respiratory health. Strawberry flavour.",
    "desc_ar": "شراب مكمل غذائي يدعم صحة الجهاز التنفسي، بطعم الفراولة.",
    "variants": [
@@ -140,7 +140,7 @@
    "cat": "supplements",
    "name_en": "Bellezza Ivy Syrup, Mint",
    "name_ar": "بليزا آيفي شراب، نعناع",
-   "img": "assets/products/ivy-menthol.jpg",
+   "img": "assets/products/ivy-syrup-box.jpg",
    "desc_en": "Food supplement syrup that supports respiratory health. Mint flavour.",
    "desc_ar": "شراب مكمل غذائي يدعم صحة الجهاز التنفسي، بطعم النعناع.",
    "variants": [
