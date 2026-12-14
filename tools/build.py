@@ -239,12 +239,18 @@ ORG_LD = '''<script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Organization",
+  "@id": "https://bellezzapharma.github.io/#organization",
   "name": "Bellezza Pharma",
+  "legalName": "شركة بليزا فارما لمستحضرات التجميل والمكملات الغذائية",
   "alternateName": ["بليزا فارما", "شركة بليزا فارما لمستحضرات التجميل والمكملات الغذائية"],
   "url": "https://bellezzapharma.github.io/",
   "logo": "https://bellezzapharma.github.io/assets/logo.png",
   "slogan": "Inspire Confidence",
   "foundingDate": "2015",
+  "description": "Bellezza Pharma (بليزا فارما) is an Egyptian cosmetics and food supplements company founded in 2015, with offices in Giza, Tanta and Sohag. Brands include Pedro, Suez, Baby Locca, Ivy, Omega, Sevapure, Norgin and Colors Lab.",
+  "disambiguatingDescription": "Bellezza Pharma, spelled with a double z (Bellezza), the Egyptian cosmetics and food supplements company founded in 2015 with offices in Giza, Tanta and Sohag.",
+  "areaServed": "EG",
+  "contactPoint": {"@type": "ContactPoint", "contactType": "sales", "telephone": "+201095033737", "areaServed": "EG", "availableLanguage": ["Arabic", "English"]},
   "email": "Bellezzapharma@gmail.com",
   "telephone": "+201095033737",
   "sameAs": [
@@ -254,12 +260,22 @@ ORG_LD = '''<script type="application/ld+json">
   ],
   "location": [
     {"@type": "Place", "name": "Bellezza Pharma — Head Office, Giza",
-     "address": {"@type": "PostalAddress", "streetAddress": "Al Salam Tower, 2nd Floor, Al Taawon Area, King Faisal Main Street", "addressLocality": "Giza", "addressCountry": "EG"}},
+     "address": {"@type": "PostalAddress", "streetAddress": "Al Salam Tower, 2nd Floor, Al Taawon Area, King Faisal Main Street", "addressLocality": "Giza", "addressCountry": "EG"}, "hasMap": "https://www.google.com/maps/search/?api=1&query=Al+Salam+Tower%2C+King+Faisal+Main+Street%2C+Al+Taawon%2C+Giza%2C+Egypt"},
     {"@type": "Place", "name": "Bellezza Pharma — Delta Branch, Tanta",
-     "address": {"@type": "PostalAddress", "streetAddress": "Al Taqwa Tower, 2nd Floor, Al Wafaa Street, Stadium Area", "addressLocality": "Tanta", "addressRegion": "Gharbia", "addressCountry": "EG"}},
+     "address": {"@type": "PostalAddress", "streetAddress": "Al Taqwa Tower, 2nd Floor, Al Wafaa Street, Stadium Area", "addressLocality": "Tanta", "addressRegion": "Gharbia", "addressCountry": "EG"}, "hasMap": "https://www.google.com/maps/search/?api=1&query=Al+Taqwa+Tower%2C+Al+Wafaa+Street%2C+Stadium+Area%2C+Tanta%2C+Gharbia%2C+Egypt"},
     {"@type": "Place", "name": "Bellezza Pharma — Upper Egypt Branch, Sohag",
-     "address": {"@type": "PostalAddress", "streetAddress": "Al Tahrir Tower, 3rd Floor, Al Tahrir Street, Al Malek City Area", "addressLocality": "Sohag", "addressCountry": "EG"}}
+     "address": {"@type": "PostalAddress", "streetAddress": "Al Tahrir Tower, 3rd Floor, Al Tahrir Street, Al Malek City Area", "addressLocality": "Sohag", "addressCountry": "EG"}, "hasMap": "https://www.google.com/maps/search/?api=1&query=Al+Tahrir+Tower%2C+Al+Tahrir+Street%2C+Sohag%2C+Egypt"}
   ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Bellezza Pharma",
+  "alternateName": ["بليزا فارما", "Bellezza Pharma Egypt"],
+  "url": "https://bellezzapharma.github.io/",
+  "publisher": {"@id": "https://bellezzapharma.github.io/#organization"}
 }
 </script>
 '''
@@ -301,7 +317,7 @@ def build_index():
     grid = "".join(card(p, b) for p in P)
     soc = "".join(f'<a href="{u}" target="_blank" rel="noopener">{ICON[i]}{n}</a>' for u, i, n in SOCIAL)
     meta_search = '<meta name="claude:search" content="Arabic right-to-left website for an Egyptian cosmetics and food supplements company, laid out like an online beauty store. Visitors search products, browse categories and brands, see product cards with consumer prices in Egyptian pounds and order on WhatsApp. Red and white brand look with offices, contact and payment details.">\n'
-    out = head("بليزا فارما | مستحضرات تجميل ومكملات غذائية مصرية",
+    out = head("بليزا فارما Bellezza Pharma | مستحضرات تجميل ومكملات غذائية مصرية",
                "بليزا فارما (Bellezza Pharma) شركة مصرية لمستحضرات التجميل والمكملات الغذائية من 2015. منتجات بيدرو وسويس وبيبي لوكا ونورجين وسيفابيور وكولورز لاب بأسعار الجمهور، وفروع في الجيزة وطنطا وسوهاج.",
                "", b, ORG_LD, search_meta=meta_search)
     out += header(b)
