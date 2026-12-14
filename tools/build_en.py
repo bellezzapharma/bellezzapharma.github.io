@@ -284,11 +284,10 @@ def build_index():
 <section id="offices"><div class="wrap">
  <div class="sh"><div><h2>Our offices</h2><p>Three offices so our teams can reach pharmacies across the country.</p></div></div>
  <div class="offs">
-  <div class="off"><h3>Giza</h3><div class="rg">Head office</div><address>Al Salam Tower, 2nd Floor, Al Taawon Area, King Faisal Main Street, Giza</address></div>
-  <div class="off"><h3>Tanta</h3><div class="rg">Delta branch</div><address>Al Taqwa Tower, 2nd Floor, Al Wafaa Street, Stadium Area, Tanta, Gharbia</address></div>
-  <div class="off"><h3>Sohag</h3><div class="rg">Upper Egypt branch</div><address>Al Tahrir Tower, 3rd Floor, Al Tahrir Street, Al Malek City Area, Sohag</address></div>
+  <div class="off"><h3>Giza</h3><div class="rg">Head office</div><address>Al Salam Tower, 2nd Floor, Al Taawon Area, King Faisal Main Street, Giza</address><a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=Al+Salam+Tower%2C+King+Faisal+Main+Street%2C+Al+Taawon%2C+Giza%2C+Egypt" target="_blank" rel="noopener">Open in Google Maps</a></div>
+  <div class="off"><h3>Tanta</h3><div class="rg">Delta branch</div><address>Al Taqwa Tower, 2nd Floor, Al Wafaa Street, Stadium Area, Tanta, Gharbia</address><a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=Al+Taqwa+Tower%2C+Al+Wafaa+Street%2C+Stadium+Area%2C+Tanta%2C+Gharbia%2C+Egypt" target="_blank" rel="noopener">Open in Google Maps</a></div>
+  <div class="off"><h3>Sohag</h3><div class="rg">Upper Egypt branch</div><address>Al Tahrir Tower, 3rd Floor, Al Tahrir Street, Al Malek City Area, Sohag</address><a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=Al+Tahrir+Tower%2C+Al+Tahrir+Street%2C+Sohag%2C+Egypt" target="_blank" rel="noopener">Open in Google Maps</a></div>
  </div>
- <a class="btn line" href="https://share.google/cEU23NBuKIfzssGTL" target="_blank" rel="noopener">Open in Google Maps</a>
 </div></section>
 
 <section id="contact"><div class="wrap">

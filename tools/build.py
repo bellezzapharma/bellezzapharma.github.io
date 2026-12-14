@@ -360,11 +360,10 @@ def build_index():
 <section id="offices"><div class="wrap">
  <div class="sh"><div><h2>فروعنا</h2><p>تلات فروع علشان فرقنا توصل للصيدليات في كل مكان.</p></div></div>
  <div class="offs">
-  <div class="off"><h3>الجيزة</h3><div class="rg">المقر الرئيسي</div><address>برج السلام، الدور التاني، منطقة التعاون، شارع الملك فيصل الرئيسي، الجيزة</address><p class="en" lang="en" dir="ltr">Al Salam Tower, 2nd Floor, Al Taawon Area, King Faisal Main Street, Giza</p></div>
-  <div class="off"><h3>طنطا</h3><div class="rg">فرع الدلتا</div><address>برج التقوى، الدور التاني، شارع الوفاء، منطقة الاستاد، طنطا، الغربية</address><p class="en" lang="en" dir="ltr">Al Taqwa Tower, 2nd Floor, Al Wafaa Street, Stadium Area, Tanta, Gharbia</p></div>
-  <div class="off"><h3>سوهاج</h3><div class="rg">فرع الصعيد</div><address>برج التحرير، الدور التالت، شارع التحرير، منطقة مدينة الملك، سوهاج</address><p class="en" lang="en" dir="ltr">Al Tahrir Tower, 3rd Floor, Al Tahrir Street, Al Malek City Area, Sohag</p></div>
+  <div class="off"><h3>الجيزة</h3><div class="rg">المقر الرئيسي</div><address>برج السلام، الدور التاني، منطقة التعاون، شارع الملك فيصل الرئيسي، الجيزة</address><p class="en" lang="en" dir="ltr">Al Salam Tower, 2nd Floor, Al Taawon Area, King Faisal Main Street, Giza</p><a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=Al+Salam+Tower%2C+King+Faisal+Main+Street%2C+Al+Taawon%2C+Giza%2C+Egypt" target="_blank" rel="noopener">افتح على الخريطة</a></div>
+  <div class="off"><h3>طنطا</h3><div class="rg">فرع الدلتا</div><address>برج التقوى، الدور التاني، شارع الوفاء، منطقة الاستاد، طنطا، الغربية</address><p class="en" lang="en" dir="ltr">Al Taqwa Tower, 2nd Floor, Al Wafaa Street, Stadium Area, Tanta, Gharbia</p><a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=Al+Taqwa+Tower%2C+Al+Wafaa+Street%2C+Stadium+Area%2C+Tanta%2C+Gharbia%2C+Egypt" target="_blank" rel="noopener">افتح على الخريطة</a></div>
+  <div class="off"><h3>سوهاج</h3><div class="rg">فرع الصعيد</div><address>برج التحرير، الدور التالت، شارع التحرير، منطقة مدينة الملك، سوهاج</address><p class="en" lang="en" dir="ltr">Al Tahrir Tower, 3rd Floor, Al Tahrir Street, Al Malek City Area, Sohag</p><a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=Al+Tahrir+Tower%2C+Al+Tahrir+Street%2C+Sohag%2C+Egypt" target="_blank" rel="noopener">افتح على الخريطة</a></div>
  </div>
- <a class="btn line" href="https://share.google/cEU23NBuKIfzssGTL" target="_blank" rel="noopener">افتح على خرائط جوجل</a>
 </div></section>
 
 <section id="contact"><div class="wrap">

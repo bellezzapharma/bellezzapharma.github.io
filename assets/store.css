@@ -240,7 +240,9 @@ a.add:hover{background:#000}
 .off .rg{color:var(--red2);font-weight:700;font-size:15px;margin-bottom:8px}
 .off address{font-style:normal}
 .off .en{font-size:13px;color:var(--grey);margin-top:8px;text-align:left;line-height:1.5}
-.offs+.btn{margin-top:22px}
+.off .map{display:inline-flex;align-items:center;gap:6px;margin-top:14px;padding:9px 16px;border:1.5px solid var(--red2);border-radius:999px;color:var(--red2);font-weight:700;font-size:14px;text-decoration:none}
+.off .map::before{content:'📍'}
+.off .map:hover{background:var(--red2);color:#fff}
 @media (max-width:800px){.offs{grid-template-columns:1fr}}
 
 /* contact */
