@@ -162,7 +162,8 @@ def footer(a, l, ar_link):
     return f'''<footer class="ft">
  <div class="wrap cols">
   <div><a class="lg" href="{home}"><img src="{a}assets/logo.png" alt="Bellezza Pharma" width="74" height="49"></a>
-   <p>Bellezza Pharma, cosmetics and food supplements since 2015. We supply pharmacies and beauty shops from our offices in Giza, Tanta and Sohag.</p></div>
+   <p>Bellezza Pharma, cosmetics and food supplements since 2015. We supply pharmacies and beauty shops from our offices in Giza, Tanta and Sohag.</p>
+   <p>Our name is spelled <b>Bellezza</b>, with a double z. Head office: King Faisal Street, Giza.</p></div>
   <div><h4>Categories</h4><ul><li><a href="{l}products.html">All products</a></li>{cats}</ul></div>
   <div><h4>Company</h4><ul><li><a href="{home}#brands">Brands</a></li><li><a href="{home}#export">Export and distribution</a></li><li><a href="{home}#offices">Offices</a></li><li><a href="{home}#payment">Payment</a></li><li><a href="{CATALOGUE}" target="_blank" rel="noopener">Catalogue (PDF)</a></li><li><a href="{a}{ar_link}" lang="ar">العربية</a></li></ul></div>
   <div><h4>Contact</h4><ul><li><a href="tel:+201095033737">{PHONE}</a></li><li><a href="tel:+20403759602">040 375 9602</a></li><li><a href="mailto:info@bellezzapharma.com">info@bellezzapharma.com</a></li>{soc}</ul></div>
@@ -367,7 +368,7 @@ def build_product(p):
     offers = [{"@type": "Offer", "price": str(v["price"]), "priceCurrency": "EGP", "name": v["size_en"]} for v in p["variants"]]
     ld = {"@context": "https://schema.org", "@type": "Product", "name": p["name_en"], "alternateName": p["name_ar"],
           "image": SITE + p["img"], "description": p["desc_en"], "category": c["en"],
-          "brand": {"@type": "Brand", "name": br["en"]}, "manufacturer": {"@type": "Organization", "name": "Bellezza Pharma"},
+          "brand": {"@type": "Brand", "name": br["en"]}, "manufacturer": {"@type": "Organization", "@id": SITE + "#organization", "name": "Bellezza Pharma", "url": SITE},
           "offers": offers[0] if len(offers) == 1 else offers}
     bc = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "Bellezza Pharma", "item": SITE + "en/"},

@@ -154,7 +154,8 @@ def footer(b):
     return f'''<footer class="ft">
  <div class="wrap cols">
   <div><a class="lg" href="{home}"><img src="{b}assets/logo.png" alt="Bellezza Pharma" width="74" height="49"></a>
-   <p>بليزا فارما لمستحضرات التجميل والمكملات الغذائية، من 2015. بنوصل منتجاتنا للصيدليات ومحلات التجميل من فروعنا في الجيزة وطنطا وسوهاج.</p></div>
+   <p>بليزا فارما لمستحضرات التجميل والمكملات الغذائية، من 2015. بنوصل منتجاتنا للصيدليات ومحلات التجميل من فروعنا في الجيزة وطنطا وسوهاج.</p>
+   <p>اسمنا بالإنجليزي <b dir="ltr">Bellezza Pharma</b> بحرفين z، ومقرنا الرئيسي في شارع الملك فيصل بالجيزة.</p></div>
   <div><h4>الأقسام</h4><ul><li><a href="{b}products.html">كل المنتجات</a></li>{cats}</ul></div>
   <div><h4>الشركة</h4><ul><li><a href="{home}#brands">البراندات</a></li><li><a href="{home}#export">التصدير والتوزيع</a></li><li><a href="{home}#offices">فروعنا</a></li><li><a href="{home}#payment">طرق الدفع</a></li><li><a href="{CATALOGUE}" target="_blank" rel="noopener">الكتالوج (PDF)</a></li><li><a href="{b}en/index.html" lang="en">English</a></li></ul></div>
   <div><h4>تواصل معنا</h4><ul><li><a href="tel:+201095033737" dir="ltr">{PHONE}</a></li><li><a href="tel:+20403759602" dir="ltr">040 375 9602</a></li><li><a href="mailto:info@bellezzapharma.com" dir="ltr">info@bellezzapharma.com</a></li>{soc}</ul></div>
@@ -242,7 +243,7 @@ ORG_LD = '''<script type="application/ld+json">
   "@id": "https://bellezzapharma.github.io/#organization",
   "name": "Bellezza Pharma",
   "legalName": "شركة بليزا فارما لمستحضرات التجميل والمكملات الغذائية",
-  "alternateName": ["بليزا فارما", "شركة بليزا فارما لمستحضرات التجميل والمكملات الغذائية"],
+  "alternateName": ["بليزا فارما", "شركة بليزا فارما لمستحضرات التجميل والمكملات الغذائية", "Bellezza Pharma Egypt", "بليزا فارما مصر"],
   "url": "https://bellezzapharma.github.io/",
   "logo": "https://bellezzapharma.github.io/assets/logo.png",
   "slogan": "Inspire Confidence",
@@ -253,6 +254,8 @@ ORG_LD = '''<script type="application/ld+json">
   "contactPoint": {"@type": "ContactPoint", "contactType": "sales", "telephone": "+201095033737", "areaServed": "EG", "availableLanguage": ["Arabic", "English"]},
   "email": "info@bellezzapharma.com",
   "telephone": "+201095033737",
+  "address": {"@type": "PostalAddress", "streetAddress": "Al Salam Tower, 2nd Floor, Al Taawon Area, King Faisal Main Street", "addressLocality": "Giza", "addressRegion": "Giza", "addressCountry": "EG"},
+  "brand": __BRANDS__,
   "sameAs": [
     "https://www.facebook.com/BellezzaPharmaEG",
     "https://www.instagram.com/bellezzapharma",
@@ -279,6 +282,8 @@ ORG_LD = '''<script type="application/ld+json">
 }
 </script>
 '''
+
+ORG_LD = ORG_LD.replace("__BRANDS__", json.dumps([{"@type": "Brand", "name": x["en"]} for x in D["brands"]], ensure_ascii=False))
 
 TABS_JS = '''{
 const tabs=document.querySelectorAll('[data-tab]'),cards=document.querySelectorAll('#home-grid .card');
@@ -496,7 +501,7 @@ def build_product(p):
     offers = [{"@type": "Offer", "price": str(v["price"]), "priceCurrency": "EGP", "name": v["size_en"]} for v in p["variants"]]
     ld = {"@context": "https://schema.org", "@type": "Product", "name": p["name_en"], "alternateName": p["name_ar"],
           "image": SITE + p["img"], "description": p["desc_ar"] + " " + p["desc_en"], "category": c["en"],
-          "brand": {"@type": "Brand", "name": br["en"]}, "manufacturer": {"@type": "Organization", "name": "Bellezza Pharma"},
+          "brand": {"@type": "Brand", "name": br["en"]}, "manufacturer": {"@type": "Organization", "@id": SITE + "#organization", "name": "Bellezza Pharma", "url": SITE},
           "offers": offers[0] if len(offers) == 1 else offers}
     bc = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "بليزا فارما", "item": SITE},
