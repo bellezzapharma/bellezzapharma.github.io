@@ -36,7 +36,7 @@ ICON = {
  "ig": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7.3a4.7 4.7 0 1 0 0 9.4 4.7 4.7 0 0 0 0-9.4zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm6-7.9a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0zM12 4.6c2.4 0 2.7 0 3.6.1 2.4.1 3.6 1.3 3.7 3.7.1.9.1 1.2.1 3.6s0 2.7-.1 3.6c-.1 2.4-1.3 3.6-3.7 3.7-.9.1-1.2.1-3.6.1s-2.7 0-3.6-.1c-2.4-.1-3.6-1.3-3.7-3.7-.1-.9-.1-1.2-.1-3.6s0-2.7.1-3.6c.1-2.4 1.3-3.6 3.7-3.7.9-.1 1.2-.1 3.6-.1zM12 3c-2.4 0-2.8 0-3.7.1C5 3.2 3.2 5 3.1 8.3 3 9.2 3 9.6 3 12s0 2.8.1 3.7c.1 3.3 1.9 5.1 5.2 5.2.9.1 1.3.1 3.7.1s2.8 0 3.7-.1c3.3-.1 5.1-1.9 5.2-5.2.1-.9.1-1.3.1-3.7s0-2.8-.1-3.7C20.8 5 19 3.2 15.7 3.1 14.8 3 14.4 3 12 3z"/></svg>',
  "tt": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-1.8-2.5V9.7a5.7 5.7 0 1 0 4.9 5.7V9.1a7.3 7.3 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.2-1.6z"/></svg>',
 }
-SOCIAL = [("https://www.facebook.com/BellezaPharma", "fb", "فيسبوك"),
+SOCIAL = [("https://www.facebook.com/BellezzaPharmaEG", "fb", "فيسبوك"),
           ("https://www.instagram.com/bellezzapharma", "ig", "إنستجرام"),
           ("https://www.tiktok.com/@bellezza.pharma", "tt", "تيك توك")]
 
@@ -254,7 +254,7 @@ ORG_LD = '''<script type="application/ld+json">
   "email": "info@bellezzapharma.com",
   "telephone": "+201095033737",
   "sameAs": [
-    "https://www.facebook.com/BellezaPharma",
+    "https://www.facebook.com/BellezzaPharmaEG",
     "https://www.instagram.com/bellezzapharma",
     "https://www.tiktok.com/@bellezza.pharma"
   ],
