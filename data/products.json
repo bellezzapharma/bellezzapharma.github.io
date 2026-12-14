@@ -197,7 +197,7 @@
    "cat": "supplements",
    "name_en": "Bellezza Alpha Amylase",
    "name_ar": "بليزا ألفا أميليز",
-   "img": "assets/products/amylase.jpg",
+   "img": "assets/products/alpha-amylase-box.jpg",
    "desc_en": "Supplement syrup that supports digestive health. Orange flavour.",
    "desc_ar": "شراب مكمل غذائي يدعم صحة الجهاز الهضمي، بطعم البرتقال.",
    "variants": [
@@ -216,7 +216,7 @@
    "cat": "baby-care",
    "name_en": "Baby Locca Topical Spray",
    "name_ar": "بيبي لوكا سبراي موضعي",
-   "img": "assets/products/locca-60.jpg",
+   "img": "assets/products/baby-locca-60-box.jpg",
    "desc_en": "Ethyl alcohol 70% topical spray with antiseptic, soothing and protective ingredients, for newborn umbilical cord care.",
    "desc_ar": "سبراي موضعي كحول إيثيلي 70% بمكونات مطهرة ومهدئة وواقية، للعناية بسرة حديثي الولادة.",
    "variants": [
@@ -454,7 +454,7 @@
    "cat": "skin-care",
    "name_en": "Colors-Lab Concealer",
    "name_ar": "كولورز لاب كونسيلر",
-   "img": "assets/products/concealer.jpg",
+   "img": "assets/products/colors-lab-concealer-box.jpg",
    "desc_en": "Full-coverage eye contour concealer. Reduces the look of dark circles, 24h wear.",
    "desc_ar": "كونسيلر حول العين بتغطية كاملة، يخفي الهالات السوداء ويثبت 24 ساعة.",
    "variants": [
