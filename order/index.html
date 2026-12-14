@@ -414,27 +414,23 @@
     return [v && 'قرية ' + v, m && 'مركز ' + m, g && 'محافظة ' + g].filter(Boolean).join(' - ');
   }
   function waText(r, order){
-    const RL = '‏';
+    const RL = '\u200f';
+    const clean = (x, w) => x.replace(new RegExp('^' + w + '\\s+'), '').trim();
+    const place = [order.customer.trim(), clean($('village').value.trim(), 'قري[ةه]'), clean($('markaz').value.trim(), 'مركز'), $('gov').value].filter(Boolean).join(' ');
     const sel = PRODUCTS.filter(p => qty[p.id] > 0 || bonus[p.id] > 0);
-    const qb = p => `${qty[p.id] || 0}${bonus[p.id] ? '/' + bonus[p.id] : ''}`;
     const dl = sel.filter(p => disc[p.id] > 0);
     const same = dl.length && dl.length === sel.length && dl.every(p => disc[p.id] === disc[dl[0].id]);
-    const amt = p => money(r2((qty[p.id] || 0) * p.price * (disc[p.id] || 0) / 100));
-    const L = [RL + `*${order.customer.trim()}*`, RL + addr(), '', RL + '*الأصناف (الكمية/البونص):*'];
-    sel.forEach(p => L.push(RL + `${qb(p)}  ${p.name}`));
-    L.push('');
-    if (!dl.length) L.push(RL + '*الخصم:* بدون خصم');
-    else if (same) L.push(RL + `*الخصم:* ${disc[dl[0].id]}% على كل الأصناف (${money(totals().discAmt)} ج)`);
-    else {
-      L.push(RL + '*الخصم:*');
-      sel.forEach(p => L.push(RL + (disc[p.id] > 0 ? `${disc[p.id]}% (${amt(p)} ج)  ${p.name}` : `بدون خصم  ${p.name}`)));
-    }
+    const mixed = dl.length && !same;
+    const L = [RL + place];
+    sel.forEach(p => L.push(RL + `(${qty[p.id] || 0}${bonus[p.id] ? '/' + bonus[p.id] : ''}) ${p.name}` + (mixed ? (disc[p.id] > 0 ? ` - خصم ${disc[p.id]}%` : ' - بدون خصم') : '')));
+    if (!dl.length) L.push(RL + 'بدون خصم');
+    else if (same) L.push(RL + `خصم ${disc[dl[0].id]}%`);
+    L.push(RL + `قيمة الأوردر: ${money(r.net)} ج`);
     let pay = payment;
     if (payment === 'تحصيل جزئى') pay += ` (المحصل ${money(r.collected)} ج - المتبقي ${money(r.remaining)} ج)`;
-    if (payment === 'تحصيل كاش') pay += ` (${money(r.collected)} ج)`;
-    L.push(RL + `*طريقة التحصيل:* ${pay}`);
-    if (order.notes && order.notes.trim()) L.push(RL + `*ملاحظات:* ${order.notes.trim()}`);
-    if (loc) L.push(RL + `*اللوكيشن:* ${loc.link}`);
+    L.push(RL + `طريقة التحصيل: ${pay}`);
+    if (order.notes && order.notes.trim()) L.push(RL + `ملاحظات: ${order.notes.trim()}`);
+    if (loc) L.push(RL + `اللوكيشن: ${loc.link}`);
     return L.join('\n');
   }
   function waLink(text, phone){
