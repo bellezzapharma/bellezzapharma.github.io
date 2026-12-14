@@ -254,7 +254,7 @@
    "cat": "baby-care",
    "name_en": "Pedro Oral Care Spray",
    "name_ar": "بيدرو سبراي للعناية بالفم",
-   "img": "assets/products/pedro-mouth.jpg",
+   "img": "assets/products/pedro-oral-spray-box.jpg",
    "desc_en": "Mint oral care spray for fresh breath.",
    "desc_ar": "سبراي بالنعناع للعناية بالفم ونَفَس منعش.",
    "variants": [
@@ -273,7 +273,7 @@
    "cat": "hair-care",
    "name_en": "Pedro Hair Serum Oil",
    "name_ar": "بيدرو سيرم زيت للشعر",
-   "img": "assets/products/pedro-serum-150.jpg",
+   "img": "assets/products/pedro-serum-oil-150-box.jpg",
    "desc_en": "Hair serum oil with caffeine that helps control hair loss.",
    "desc_ar": "سيرم زيتي للشعر بالكافيين، يساعد على الحد من تساقط الشعر.",
    "variants": [
@@ -582,7 +582,7 @@
    "cat": "body-care",
    "name_en": "Pedro Intimate Feminine Wash",
    "name_ar": "بيدرو غسول نسائي",
-   "img": "assets/products/pedro-vd.jpg",
+   "img": "assets/products/pedro-feminine-wash-box.jpg",
    "desc_en": "Gentle intimate feminine wash for external use.",
    "desc_ar": "غسول نسائي لطيف للمنطقة الحساسة، للاستخدام الخارجي.",
    "variants": [
