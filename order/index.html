@@ -382,23 +382,31 @@
 
   /* ---------- رسالة الواتساب ---------- */
   function addr(){
-    const v = $('village').value.trim(), m = $('markaz').value.trim(), g = $('gov').value;
+    const strip = (x, w) => x.replace(new RegExp('^' + w + '\\s+'), '').trim();
+    const v = strip($('village').value.trim(), 'قري[ةه]'), m = strip($('markaz').value.trim(), 'مركز'), g = $('gov').value;
     return [v && 'قرية ' + v, m && 'مركز ' + m, g && 'محافظة ' + g].filter(Boolean).join(' - ');
   }
   function waText(r, order){
     const RL = '‏';
-    const sel = PRODUCTS.filter(p => isSel(p.id));
-    const items = sel.map(p => RL + `${qty[p.id] || 0}${bonus[p.id] ? ` (+${bonus[p.id]} بونص)` : ''}  ${p.name}`).join('\n');
+    const sel = PRODUCTS.filter(p => qty[p.id] > 0 || bonus[p.id] > 0);
+    const qb = p => `${qty[p.id] || 0}${bonus[p.id] ? '/' + bonus[p.id] : ''}`;
     const dl = sel.filter(p => disc[p.id] > 0);
-    let discTxt;
-    if (!dl.length) discTxt = RL + '*الخصم:* بدون خصم';
-    else if (dl.length === sel.length && dl.every(p => disc[p.id] === disc[dl[0].id])) discTxt = RL + `*الخصم:* ${disc[dl[0].id]}% على كل الأصناف`;
-    else discTxt = RL + '*الخصم:*\n' + dl.map(p => RL + `${disc[p.id]}%  ${p.name}`).join('\n');
+    const same = dl.length && dl.length === sel.length && dl.every(p => disc[p.id] === disc[dl[0].id]);
+    const amt = p => money(r2((qty[p.id] || 0) * p.price * (disc[p.id] || 0) / 100));
+    const L = [RL + `*${order.customer.trim()}*`, RL + addr(), '', RL + '*الأصناف (الكمية/البونص):*'];
+    sel.forEach(p => L.push(RL + `${qb(p)}  ${p.name}`));
+    L.push('');
+    if (!dl.length) L.push(RL + '*الخصم:* بدون خصم');
+    else if (same) L.push(RL + `*الخصم:* ${disc[dl[0].id]}% على كل الأصناف (${money(totals().discAmt)} ج)`);
+    else {
+      L.push(RL + '*الخصم:*');
+      sel.forEach(p => L.push(RL + (disc[p.id] > 0 ? `${disc[p.id]}% (${amt(p)} ج)  ${p.name}` : `بدون خصم  ${p.name}`)));
+    }
     let pay = payment;
     if (payment === 'تحصيل جزئى') pay += ` (المحصل ${money(r.collected)} ج - المتبقي ${money(r.remaining)} ج)`;
     if (payment === 'تحصيل كاش') pay += ` (${money(r.collected)} ج)`;
-    const L = [RL + `*${order.customer.trim()}*`, RL + addr(), '', items, '', discTxt, RL + `*طريقة التحصيل:* ${pay}`];
-    if (order.notes && order.notes.trim()) L.push(RL + `*الكومنتات:* ${order.notes.trim()}`);
+    L.push(RL + `*طريقة التحصيل:* ${pay}`);
+    if (order.notes && order.notes.trim()) L.push(RL + `*ملاحظات:* ${order.notes.trim()}`);
     if (loc) L.push(RL + `*اللوكيشن:* ${loc.link}`);
     return L.join('\n');
   }
