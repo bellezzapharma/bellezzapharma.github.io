@@ -350,16 +350,16 @@
     const q = $('search').value.trim().toLowerCase();
     const list = PRODUCTS.filter(p => (!q || p.name.toLowerCase().includes(q)) && (!onlySel || isSel(p.id)));
     $('plist').innerHTML = list.map(p => {
-      const sel = isSel(p.id), open = openId === p.id, d = disc[p.id] || 0, other = d && DISCS.indexOf(d) < 0;
-      const badge = sel ? `<span class="badge">${qty[p.id] || 0}${bonus[p.id] ? ' + ' + bonus[p.id] : ''}${d ? ' • ' + (offer[p.id] ? 'عرض ' : '') + d + '%' : ''}</span>` : `<span class="plus">${open ? '−' : '+'}</span>`;
+      const sel = isSel(p.id), open = openId === p.id, d = disc[p.id], other = d > 0 && DISCS.indexOf(d) < 0;
+      const badge = sel ? `<span class="badge">${qty[p.id] || 0}${bonus[p.id] ? ' + ' + bonus[p.id] : ''}${d > 0 ? ' • ' + (offer[p.id] ? 'عرض ' : '') + d + '%' : d === 0 && !offer[p.id] ? '' : ' • الخصم؟'}</span>` : `<span class="plus">${open ? '−' : '+'}</span>`;
       return `<div class="prod ${sel ? 'sel' : ''} ${open ? 'open' : ''}">
         <button class="phead" onclick="toggleP('${p.id}')"><div class="nm"><div class="pname">${esc(p.name)}</div><div class="pprice">${money(p.price)} ج</div></div>${badge}</button>
         ${open ? `<div class="pbody">
-          <div class="ctl"><span>الكمية</span>${stepper(p.id, 'q', qty[p.id])}</div>
+          <div class="ctl"><span>الكمية *</span>${stepper(p.id, 'q', qty[p.id])}</div>
           <div class="ctl"><span></span><div class="chips qchips">${QTYS.map(x => `<button class="chip ${qty[p.id] === x ? 'on' : ''}" onclick="setV('${p.id}','q',${x})">${x}</button>`).join('')}</div></div>
           <div class="ctl"><span>بونص</span>${stepper(p.id, 'b', bonus[p.id])}</div>
           <div class="ctl"><span>النوع</span><div class="seg"><button class="${offer[p.id] ? '' : 'on'}" onclick="setOffer('${p.id}',false)">خصم</button><button class="${offer[p.id] ? 'on' : ''}" onclick="setOffer('${p.id}',true)">عرض</button></div></div>
-          <div class="ctl"><span>${offer[p.id] ? 'نسبة العرض' : 'خصم'}</span><div class="chips qchips">${DISCS.filter(x => x || !offer[p.id]).map(x => `<button class="chip ${d === x ? 'on' : ''}" onclick="setV('${p.id}','d',${x})">${x}%</button>`).join('')}<button class="chip ${other ? 'on' : ''}" onclick="otherDisc('${p.id}')">${other ? d + '%' : 'نسبة تانية'}</button></div></div>
+          <div class="ctl"><span>${offer[p.id] ? 'نسبة العرض *' : 'الخصم *'}</span><div class="chips qchips">${DISCS.filter(x => x || !offer[p.id]).map(x => `<button class="chip ${d === x ? 'on' : ''}" onclick="setV('${p.id}','d',${x})">${x ? x + '%' : 'بدون خصم'}</button>`).join('')}<button class="chip ${other ? 'on' : ''}" onclick="otherDisc('${p.id}')">${other ? d + '%' : 'نسبة تانية'}</button></div></div>
           <div id="od${p.id}" class="ctl hide"><span></span><input inputmode="decimal" placeholder="اكتب النسبة %" onchange="setV('${p.id}','d',this.value)"></div>
           <div class="ctl"><span></span><button class="btn" style="padding:10px 18px;font-size:14px" onclick="toggleP('${p.id}')">تمام</button>${sel ? `<button class="lnk" onclick="removeP('${p.id}')">شيل الصنف</button>` : ''}</div>
         </div>` : ''}</div>`;
@@ -372,7 +372,7 @@
   function toggleP(id){ openId = openId === id ? null : id; renderProducts(); }
   function bump(id, k, d){ const m = k === 'q' ? qty : bonus; setV(id, k, Math.max(0, (m[id] || 0) + d)); }
   function setV(id, k, v){
-    if (k === 'd') disc[id] = Math.min(100, Math.max(0, n(v)));
+    if (k === 'd') { if (/[0-9٠-٩]/.test(String(v))) disc[id] = Math.min(100, Math.max(0, n(v))); else delete disc[id]; }
     else (k === 'q' ? qty : bonus)[id] = Math.max(0, Math.floor(n(v))) || 0;
     renderProducts(); calc();
   }
@@ -409,6 +409,13 @@
     $('err').textContent = '';
   }
 
+  /* يفتح الصنف اللي ناقصه بيانات قدام المندوب ويرجّع رسالة الخطأ */
+  function openP(id, msg){
+    openId = id; $('search').value = ''; setFilter(false);
+    const el = document.querySelector('#plist .prod.open'); if (el) el.scrollIntoView({ block: 'center' });
+    return msg;
+  }
+
   function validate(){
     const t = totals();
     const phone = String($('phone').value).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\D/g, '');
@@ -420,9 +427,13 @@
     if (!/^01[0125]\d{8}$/.test(phone)) return 'رقم التليفون لازم 11 رقم ويبدأ بـ 010 / 011 / 012 / 015';
     if (!$('gov').value) return 'اختار المحافظة';
     if (!$('markaz').value.trim()) return 'اكتب المركز';
+    const noQty = PRODUCTS.find(p => bonus[p.id] > 0 && !(qty[p.id] > 0));
+    if (noQty) return openP(noQty.id, 'مفيش بونص من غير كمية. اكتب كمية لصنف ' + noQty.name);
     if (!t.count) return 'اختار صنف واحد على الأقل بكمية';
     const noPct = PRODUCTS.find(p => isSel(p.id) && offer[p.id] && !(disc[p.id] > 0));
-    if (noPct) return 'اختار نسبة العرض لصنف ' + noPct.name;
+    if (noPct) return openP(noPct.id, 'اختار نسبة العرض لصنف ' + noPct.name);
+    const noDisc = PRODUCTS.find(p => isSel(p.id) && disc[p.id] === undefined);
+    if (noDisc) return openP(noDisc.id, 'اختار نسبة الخصم لصنف ' + noDisc.name + ' (أو بدون خصم)');
     if (!payment) return 'اختار طريقة التحصيل';
     if (payment === 'تحصيل جزئى') { const c = n($('collected').value); if (c <= 0 || c >= t.net) return 'المبلغ المحصل لازم يكون أكبر من صفر وأقل من الصافي'; }
     return '';
