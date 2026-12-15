@@ -15,6 +15,9 @@
   header { display:flex; align-items:center; justify-content:space-between; gap:12px; }
   .logo { height:58px; width:auto; display:block; }
   .who { margin-top:0 !important; font-size:14px !important; font-weight:600; color:var(--ink) !important; text-align:left; }
+  .who b { display:block; font-size:15px; }
+  .who .tt { display:block; font-size:12px; font-weight:600; color:var(--red); direction:ltr; text-align:left; }
+  .who .ar { display:block; font-size:12px; font-weight:400; color:var(--mut); line-height:1.45; }
   .brand { font-weight:800; color:var(--red); font-size:20px; letter-spacing:.5px; direction:ltr; text-align:right; }
   .brand small { color:var(--ink); font-weight:400; letter-spacing:3px; font-size:11px; display:block; }
   .who { margin-top:4px; color:var(--mut); font-size:13px; }
@@ -218,7 +221,7 @@
   function init(d){
     PRODUCTS = d.products; PAYMENTS = d.payments; CUSTOMERS = d.customers || [];
     document.querySelector('.tabs').classList.remove('hide');
-    if (d.rep) $('who').textContent = d.rep.name + (d.rep.office ? ' — ' + d.rep.office : '');
+    if (d.rep) $('who').innerHTML = `<b>${esc(d.rep.name)}</b>${d.rep.title ? `<span class="tt">${esc(d.rep.title)}</span>` : ''}${d.rep.area || d.rep.office ? `<span class="ar">${esc(d.rep.area || d.rep.office)}</span>` : ''}`;
     $('gov').innerHTML = '<option value="">اختار المحافظة</option>' + GOVS.map(g => `<option>${g}</option>`).join('');
     setDate(ymd(0)); renderType(); renderPay(); renderProducts(); renderMine(d.myOrders);
     $('loading').classList.add('hide'); showTab('new');
