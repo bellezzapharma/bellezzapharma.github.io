@@ -59,6 +59,9 @@
   .stepper { display:flex; align-items:center; border:1px solid var(--line); border-radius:12px; background:#fff; overflow:hidden; }
   .stepper button { width:46px; height:44px; border:0; background:#fff; font-size:22px; color:var(--red); font-family:inherit; }
   .stepper input { width:58px; border:0; border-inline:1px solid var(--line); border-radius:0; text-align:center; padding:10px 2px; font-weight:700; }
+  .seg { display:flex; flex:1; border:1px solid var(--line); border-radius:12px; overflow:hidden; background:#fff; }
+  .seg button { flex:1; border:0; background:#fff; padding:10px 6px; font-size:14px; font-weight:600; font-family:inherit; color:var(--mut); }
+  .seg button.on { background:var(--red); color:#fff; }
   .qchips { flex:1; }
   .qchips .chip { padding:6px 10px; min-height:34px; font-size:13px; }
   .bar { position:fixed; bottom:0; left:0; right:0; background:#fff; border-top:1px solid var(--line); padding:10px 16px calc(10px + env(safe-area-inset-bottom)); z-index:6; }
@@ -200,7 +203,7 @@
   const CTYPES = ['صيدلية', 'عيادة', 'مركز', 'مستشفى', 'مخزن', 'مستحضرات'];
   let ctype = '';
   let PRODUCTS = [], PAYMENTS = [], CUSTOMERS = [];
-  let qty = {}, bonus = {}, disc = {}, openId = null, onlySel = false, payment = '', loc = null, orderDate = '', dateIsOther = false;
+  let qty = {}, bonus = {}, disc = {}, offer = {}, openId = null, onlySel = false, payment = '', loc = null, orderDate = '', dateIsOther = false;
   let busy = false, requestId = newReq();
 
   function newReq(){ return Date.now().toString(36) + Math.random().toString(36).slice(2, 10); }
@@ -329,14 +332,15 @@
     const list = PRODUCTS.filter(p => (!q || p.name.toLowerCase().includes(q)) && (!onlySel || isSel(p.id)));
     $('plist').innerHTML = list.map(p => {
       const sel = isSel(p.id), open = openId === p.id, d = disc[p.id] || 0, other = d && DISCS.indexOf(d) < 0;
-      const badge = sel ? `<span class="badge">${qty[p.id] || 0}${bonus[p.id] ? ' + ' + bonus[p.id] : ''}${d ? ' • ' + d + '%' : ''}</span>` : `<span class="plus">${open ? '−' : '+'}</span>`;
+      const badge = sel ? `<span class="badge">${qty[p.id] || 0}${bonus[p.id] ? ' + ' + bonus[p.id] : ''}${d ? ' • ' + (offer[p.id] ? 'عرض ' : '') + d + '%' : ''}</span>` : `<span class="plus">${open ? '−' : '+'}</span>`;
       return `<div class="prod ${sel ? 'sel' : ''} ${open ? 'open' : ''}">
         <button class="phead" onclick="toggleP('${p.id}')"><div class="nm"><div class="pname">${esc(p.name)}</div><div class="pprice">${money(p.price)} ج</div></div>${badge}</button>
         ${open ? `<div class="pbody">
           <div class="ctl"><span>الكمية</span>${stepper(p.id, 'q', qty[p.id])}</div>
           <div class="ctl"><span></span><div class="chips qchips">${QTYS.map(x => `<button class="chip ${qty[p.id] === x ? 'on' : ''}" onclick="setV('${p.id}','q',${x})">${x}</button>`).join('')}</div></div>
           <div class="ctl"><span>بونص</span>${stepper(p.id, 'b', bonus[p.id])}</div>
-          <div class="ctl"><span>خصم</span><div class="chips qchips">${DISCS.map(x => `<button class="chip ${d === x ? 'on' : ''}" onclick="setV('${p.id}','d',${x})">${x}%</button>`).join('')}<button class="chip ${other ? 'on' : ''}" onclick="otherDisc('${p.id}')">${other ? d + '%' : 'نسبة تانية'}</button></div></div>
+          <div class="ctl"><span>النوع</span><div class="seg"><button class="${offer[p.id] ? '' : 'on'}" onclick="setOffer('${p.id}',false)">خصم</button><button class="${offer[p.id] ? 'on' : ''}" onclick="setOffer('${p.id}',true)">عرض</button></div></div>
+          <div class="ctl"><span>${offer[p.id] ? 'نسبة العرض' : 'خصم'}</span><div class="chips qchips">${DISCS.filter(x => x || !offer[p.id]).map(x => `<button class="chip ${d === x ? 'on' : ''}" onclick="setV('${p.id}','d',${x})">${x}%</button>`).join('')}<button class="chip ${other ? 'on' : ''}" onclick="otherDisc('${p.id}')">${other ? d + '%' : 'نسبة تانية'}</button></div></div>
           <div id="od${p.id}" class="ctl hide"><span></span><input inputmode="decimal" placeholder="اكتب النسبة %" onchange="setV('${p.id}','d',this.value)"></div>
           <div class="ctl"><span></span><button class="btn" style="padding:10px 18px;font-size:14px" onclick="toggleP('${p.id}')">تمام</button>${sel ? `<button class="lnk" onclick="removeP('${p.id}')">شيل الصنف</button>` : ''}</div>
         </div>` : ''}</div>`;
@@ -353,8 +357,10 @@
     else (k === 'q' ? qty : bonus)[id] = Math.max(0, Math.floor(n(v))) || 0;
     renderProducts(); calc();
   }
+  function setOffer(id, v){ if (v) offer[id] = true; else delete offer[id]; renderProducts(); calc(); }
+  function discTxt(id){ return disc[id] > 0 ? (offer[id] ? 'عرض خصم ' : 'خصم ') + disc[id] + '%' : 'بدون خصم'; }
   function otherDisc(id){ const r = $('od' + id); r.classList.remove('hide'); r.querySelector('input').focus(); }
-  function removeP(id){ delete qty[id]; delete bonus[id]; delete disc[id]; openId = null; renderProducts(); calc(); }
+  function removeP(id){ delete qty[id]; delete bonus[id]; delete disc[id]; delete offer[id]; openId = null; renderProducts(); calc(); }
 
   /* ---------- التحصيل ---------- */
   function renderPay(){
@@ -396,6 +402,8 @@
     if (!$('gov').value) return 'اختار المحافظة';
     if (!$('markaz').value.trim()) return 'اكتب المركز';
     if (!t.count) return 'اختار صنف واحد على الأقل بكمية';
+    const noPct = PRODUCTS.find(p => isSel(p.id) && offer[p.id] && !(disc[p.id] > 0));
+    if (noPct) return 'اختار نسبة العرض لصنف ' + noPct.name;
     if (!payment) return 'اختار طريقة التحصيل';
     if (payment === 'تحصيل جزئى') { const c = n($('collected').value); if (c <= 0 || c >= t.net) return 'المبلغ المحصل لازم يكون أكبر من صفر وأقل من الصافي'; }
     return '';
@@ -405,7 +413,7 @@
     const e = validate(); if (e) { $('err').textContent = e; return; }
     const t = totals();
     const lines = PRODUCTS.filter(p => isSel(p.id)).map(p =>
-      `<div class="sline"><span style="direction:ltr">${esc(p.name)}</span><span>${qty[p.id] || 0}${bonus[p.id] ? ' + ' + bonus[p.id] + ' بونص' : ''}${disc[p.id] ? ' • ' + disc[p.id] + '%' : ''}</span></div>`).join('');
+      `<div class="sline"><span style="direction:ltr">${esc(p.name)}</span><span>${qty[p.id] || 0}${bonus[p.id] ? ' + ' + bonus[p.id] + ' بونص' : ''}${disc[p.id] ? ' • ' + discTxt(p.id) : ''}</span></div>`).join('');
     $('sheet').innerHTML = `
       <h3 style="margin-top:0">راجع الأوردر</h3>
       <div class="sline"><span>التاريخ</span><span>${dm(orderDate)}${orderDate === ymd(0) ? ' (النهارده)' : ''}</span></div>
@@ -440,12 +448,12 @@
     const place = [typedName(order.customer), clean($('village').value.trim(), 'قري[ةه]'), clean($('markaz').value.trim(), 'مركز'), $('gov').value].filter(Boolean).join(' ');
     const sel = PRODUCTS.filter(p => qty[p.id] > 0 || bonus[p.id] > 0);
     const dl = sel.filter(p => disc[p.id] > 0);
-    const same = dl.length && dl.length === sel.length && dl.every(p => disc[p.id] === disc[dl[0].id]);
+    const same = dl.length && dl.length === sel.length && dl.every(p => discTxt(p.id) === discTxt(dl[0].id));
     const mixed = dl.length && !same;
     const L = [RL + place];
-    sel.forEach(p => L.push(RL + `(${qty[p.id] || 0}${bonus[p.id] ? '/' + bonus[p.id] : ''}) ${p.name}` + (mixed ? (disc[p.id] > 0 ? ` - خصم ${disc[p.id]}%` : ' - بدون خصم') : '')));
+    sel.forEach(p => L.push(RL + `(${qty[p.id] || 0}${bonus[p.id] ? '/' + bonus[p.id] : ''}) ${p.name}` + (mixed ? ' - ' + discTxt(p.id) : '')));
     if (!dl.length) L.push(RL + 'بدون خصم');
-    else if (same) L.push(RL + `خصم ${disc[dl[0].id]}%`);
+    else if (same) L.push(RL + discTxt(dl[0].id));
     L.push(RL + `قيمة الأوردر: ${money(r.net)} ج`);
     let pay = payment;
     if (payment === 'تحصيل جزئى') pay += ` (المحصل ${money(r.collected)} ج - المتبقي ${money(r.remaining)} ج)`;
@@ -465,7 +473,7 @@
     const order = {
       requestId, orderDate, ctype, customer: $('customer').value, phone: $('phone').value, gov: $('gov').value, markaz: $('markaz').value, village: $('village').value, payment, collected: $('collected').value, notes: $('notes').value,
       location: loc ? { link: loc.link, acc: loc.acc || '' } : null,
-      items: PRODUCTS.filter(p => isSel(p.id)).map(p => ({ id: p.id, qty: qty[p.id] || 0, bonus: bonus[p.id] || 0, discount: disc[p.id] || 0 }))
+      items: PRODUCTS.filter(p => isSel(p.id)).map(p => ({ id: p.id, qty: qty[p.id] || 0, bonus: bonus[p.id] || 0, discount: disc[p.id] || 0, offer: !!(offer[p.id] && disc[p.id] > 0) }))
     };
     google.script.run.withSuccessHandler(r => {
       busy = false;
@@ -488,7 +496,7 @@
   }
 
   function resetForm(){
-    qty = {}; bonus = {}; disc = {}; openId = null; payment = ''; ctype = ''; loc = null; requestId = newReq();
+    qty = {}; bonus = {}; disc = {}; offer = {}; openId = null; payment = ''; ctype = ''; loc = null; requestId = newReq();
     ['customer', 'phone', 'gov', 'markaz', 'village', 'collected', 'notes', 'search', 'mapLink'].forEach(id => $(id).value = '');
     $('linkBox').classList.add('hide'); $('dateOther').value = ''; setDate(ymd(0));
     $('modal').classList.remove('on');
