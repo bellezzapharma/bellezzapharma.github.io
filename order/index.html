@@ -222,9 +222,25 @@
     PRODUCTS = d.products; PAYMENTS = d.payments; CUSTOMERS = d.customers || [];
     document.querySelector('.tabs').classList.remove('hide');
     if (d.rep) $('who').innerHTML = `<b>${esc(d.rep.name)}</b>${d.rep.title ? `<span class="tt">${esc(d.rep.title)}</span>` : ''}${d.rep.area || d.rep.office ? `<span class="ar">${esc(d.rep.area || d.rep.office)}</span>` : ''}`;
-    $('gov').innerHTML = '<option value="">اختار المحافظة</option>' + GOVS.map(g => `<option>${g}</option>`).join('');
+    renderGov(d.rep && d.rep.area);
     setDate(ymd(0)); renderType(); renderPay(); renderProducts(); renderMine(d.myOrders);
     $('loading').classList.add('hide'); showTab('new');
+  }
+  /* محافظات المندوب (من منطقته في تاب تقسيم المحافظات) تظهر الأول، وباقي المحافظات تحتها */
+  const AREA_ALIAS = { 'المنصورة': ['الدقهلية'], 'الغردقة': ['البحر الأحمر'], 'الصعيد': ['المنيا', 'أسيوط', 'سوهاج', 'قنا', 'الأقصر', 'أسوان', 'البحر الأحمر', 'الوادي الجديد'] };
+  function myGovs(area){
+    area = String(area || '');
+    const has = w => new RegExp('(^|[^\u0621-\u064A])و?' + w + '($|[^\u0621-\u064A])').test(area);
+    const set = GOVS.filter(has);
+    Object.keys(AREA_ALIAS).forEach(k => { if (has(k)) set.push(...AREA_ALIAS[k]); });
+    if ((has('مدن') || has('المدن')) && !/مدن 3/.test(area)) set.push('الإسماعيلية', 'السويس');
+    return GOVS.filter(g => set.indexOf(g) >= 0);
+  }
+  function renderGov(area){
+    const mine = myGovs(area), opt = g => `<option>${g}</option>`;
+    $('gov').innerHTML = '<option value="">اختار المحافظة</option>' + (mine.length && mine.length < GOVS.length
+      ? `<optgroup label="محافظاتك">${mine.map(opt).join('')}</optgroup><optgroup label="باقي المحافظات">${GOVS.filter(g => mine.indexOf(g) < 0).map(opt).join('')}</optgroup>`
+      : GOVS.map(opt).join(''));
   }
   function askPin(msg){
     $('bar').classList.add('hide'); document.querySelector('.tabs').classList.add('hide');
