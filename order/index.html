@@ -38,6 +38,8 @@
   .chip.on { background:var(--red); border-color:var(--red); color:#fff; font-weight:700; }
   .pay { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
   .pay .chip { border-radius:12px; padding:14px 8px; font-size:15px; font-weight:600; }
+  .ctype { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+  .ctype .chip { border-radius:12px; padding:11px 4px; font-weight:600; }
   .locbtn { width:100%; border:1px dashed var(--red); background:var(--red-50); color:var(--red); border-radius:12px; padding:13px; font-size:15px; font-weight:700; font-family:inherit; }
   .locbtn.ok { border-style:solid; border-color:var(--ok); background:var(--ok-50); color:var(--ok); }
   .lnk { color:var(--red); font-size:13px; background:none; border:0; padding:6px 0; font-family:inherit; text-decoration:underline; }
@@ -108,6 +110,8 @@
       <label>تاريخ الأوردر *</label>
       <div class="chips" id="dateChips"></div>
       <input type="date" id="dateOther" class="hide" style="margin-top:8px" onchange="setDate(this.value, true)">
+      <label>نوع العميل *</label>
+      <div class="ctype" id="typeBox"></div>
       <label>اسم العميل *</label>
       <input id="customer" autocomplete="off" placeholder="اكتب أول حروف الاسم" oninput="suggest()" onfocus="suggest()">
       <div id="sugg" class="sugg hide"></div>
@@ -193,6 +197,8 @@
   const DISCS = [0, 5, 10, 15, 20, 25, 30];
   const QTYS = [6, 12, 24, 48];
   const LOC_TXT = '📍 سجّل موقعي دلوقتي (وأنا عند العميل)';
+  const CTYPES = ['صيدلية', 'عيادة', 'مركز', 'مستشفى', 'مخزن', 'مستحضرات'];
+  let ctype = '';
   let PRODUCTS = [], PAYMENTS = [], CUSTOMERS = [];
   let qty = {}, bonus = {}, disc = {}, openId = null, onlySel = false, payment = '', loc = null, orderDate = '', dateIsOther = false;
   let busy = false, requestId = newReq();
@@ -211,7 +217,7 @@
     document.querySelector('.tabs').classList.remove('hide');
     if (d.rep) $('who').textContent = d.rep.name + (d.rep.office ? ' — ' + d.rep.office : '');
     $('gov').innerHTML = '<option value="">اختار المحافظة</option>' + GOVS.map(g => `<option>${g}</option>`).join('');
-    setDate(ymd(0)); renderPay(); renderProducts(); renderMine(d.myOrders);
+    setDate(ymd(0)); renderType(); renderPay(); renderProducts(); renderMine(d.myOrders);
     $('loading').classList.add('hide'); showTab('new');
   }
   function askPin(msg){
@@ -258,6 +264,19 @@
   function pickOther(){ const inp = $('dateOther'); inp.classList.remove('hide'); try { inp.showPicker(); } catch (e) { inp.focus(); } }
 
   /* ---------- العميل ---------- */
+  function renderType(){
+    $('typeBox').innerHTML = CTYPES.map(t => `<button class="chip ${ctype === t ? 'on' : ''}" onclick="setType('${t}')">${t}</button>`).join('');
+  }
+  function setType(t){ ctype = t; renderType(); $('err').textContent = ''; }
+  /* اسم العميل ومعاه نوعه، من غير تكرار لو المندوب كاتب النوع في الاسم (ص / صيدلية ...) */
+  function typedName(name){
+    name = String(name || '').trim();
+    if (!ctype) return name;
+    const norm = x => x.replace(/ة/g, 'ه').replace(/ى/g, 'ي');
+    if (norm(name).indexOf(norm(ctype)) === 0) return name;
+    if (ctype === 'صيدلية') name = name.replace(/^ص(\s*[.\/]\s*|\s+)/, '');
+    return ctype + ' ' + name;
+  }
   function suggest(){
     const q = $('customer').value.trim();
     const list = q ? CUSTOMERS.filter(c => c.name.includes(q) || c.phone.includes(q)).slice(0, 5) : [];
@@ -266,7 +285,7 @@
   }
   function pickCustomer(i){
     const c = CUSTOMERS[i];
-    $('customer').value = c.name; $('phone').value = c.phone; $('sugg').classList.add('hide');
+    $('customer').value = c.name; $('phone').value = c.phone; if (CTYPES.indexOf(c.type) >= 0) setType(c.type); $('sugg').classList.add('hide');
     if (c.gov) $('gov').value = c.gov; if (c.markaz) $('markaz').value = c.markaz; $('village').value = c.village || '';
     if (c.location && !loc) { loc = { link: c.location, saved: true }; showLoc(); }
   }
@@ -371,6 +390,7 @@
     if (!orderDate) return 'اختار تاريخ الأوردر';
     if (orderDate > ymd(0)) return 'تاريخ الأوردر مينفعش يكون بكرة أو بعده';
     if (orderDate < ymd(31)) return 'تاريخ الأوردر أقدم من شهر، كلّم الإدارة';
+    if (!ctype) return 'اختار نوع العميل';
     if (!$('customer').value.trim()) return 'اكتب اسم العميل';
     if (!/^01[0125]\d{8}$/.test(phone)) return 'رقم التليفون لازم 11 رقم ويبدأ بـ 010 / 011 / 012 / 015';
     if (!$('gov').value) return 'اختار المحافظة';
@@ -389,6 +409,7 @@
     $('sheet').innerHTML = `
       <h3 style="margin-top:0">راجع الأوردر</h3>
       <div class="sline"><span>التاريخ</span><span>${dm(orderDate)}${orderDate === ymd(0) ? ' (النهارده)' : ''}</span></div>
+      <div class="sline"><span>نوع العميل</span><span>${esc(ctype)}</span></div>
       <div class="sline"><span>العميل</span><span>${esc($('customer').value.trim())}</span></div>
       <div class="sline"><span>التليفون</span><span>${esc($('phone').value.trim())}</span></div>
       <div class="sline"><span>العنوان</span><span>${esc(addr())}</span></div>
@@ -416,7 +437,7 @@
   function waText(r, order){
     const RL = '\u200f';
     const clean = (x, w) => x.replace(new RegExp('^' + w + '\\s+'), '').trim();
-    const place = [order.customer.trim(), clean($('village').value.trim(), 'قري[ةه]'), clean($('markaz').value.trim(), 'مركز'), $('gov').value].filter(Boolean).join(' ');
+    const place = [typedName(order.customer), clean($('village').value.trim(), 'قري[ةه]'), clean($('markaz').value.trim(), 'مركز'), $('gov').value].filter(Boolean).join(' ');
     const sel = PRODUCTS.filter(p => qty[p.id] > 0 || bonus[p.id] > 0);
     const dl = sel.filter(p => disc[p.id] > 0);
     const same = dl.length && dl.length === sel.length && dl.every(p => disc[p.id] === disc[dl[0].id]);
@@ -442,7 +463,7 @@
     if (busy) return; busy = true;
     $('sendBtn').disabled = true; $('sendBtn').textContent = 'جاري التسجيل…';
     const order = {
-      requestId, orderDate, customer: $('customer').value, phone: $('phone').value, gov: $('gov').value, markaz: $('markaz').value, village: $('village').value, payment, collected: $('collected').value, notes: $('notes').value,
+      requestId, orderDate, ctype, customer: $('customer').value, phone: $('phone').value, gov: $('gov').value, markaz: $('markaz').value, village: $('village').value, payment, collected: $('collected').value, notes: $('notes').value,
       location: loc ? { link: loc.link, acc: loc.acc || '' } : null,
       items: PRODUCTS.filter(p => isSel(p.id)).map(p => ({ id: p.id, qty: qty[p.id] || 0, bonus: bonus[p.id] || 0, discount: disc[p.id] || 0 }))
     };
@@ -452,7 +473,7 @@
       const msg = waText(r, order);
       const old = CUSTOMERS.find(c => c.phone === ph);
       CUSTOMERS = CUSTOMERS.filter(c => c.phone !== ph);
-      CUSTOMERS.unshift({ name: order.customer.trim(), phone: ph, location: loc ? loc.link : (old ? old.location : ''), gov: order.gov, markaz: order.markaz.trim(), village: order.village.trim() });
+      CUSTOMERS.unshift({ type: order.ctype, name: order.customer.trim(), phone: ph, location: loc ? loc.link : (old ? old.location : ''), gov: order.gov, markaz: order.markaz.trim(), village: order.village.trim() });
       $('sheet').innerHTML = `<div class="done"><div class="big">✅</div><h3>اتسجل الأوردر</h3>
         <div>رقم ${esc(r.id)} — الصافي ${money(r.net)} ج</div>${r.code ? `<div class="m" style="color:var(--mut);font-size:13px;margin-top:4px">كود العميل ${esc(r.code)}</div>` : ''}${r.duplicate ? '<div style="color:var(--mut);font-size:13px">الأوردر ده كان اتسجل قبل كده، متكررش</div>' : ''}</div>
         <a class="btn wa" href="${esc(waLink(msg))}" target="_blank" rel="noopener">${WA_ICON}شير الأوردر على واتساب</a>
@@ -467,11 +488,11 @@
   }
 
   function resetForm(){
-    qty = {}; bonus = {}; disc = {}; openId = null; payment = ''; loc = null; requestId = newReq();
+    qty = {}; bonus = {}; disc = {}; openId = null; payment = ''; ctype = ''; loc = null; requestId = newReq();
     ['customer', 'phone', 'gov', 'markaz', 'village', 'collected', 'notes', 'search', 'mapLink'].forEach(id => $(id).value = '');
     $('linkBox').classList.add('hide'); $('dateOther').value = ''; setDate(ymd(0));
     $('modal').classList.remove('on');
-    setFilter(false); renderPay(); showLoc(); calc(); window.scrollTo(0, 0);
+    setFilter(false); renderType(); renderPay(); showLoc(); calc(); window.scrollTo(0, 0);
   }
 
   function renderMine(d){
