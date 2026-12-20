@@ -215,7 +215,7 @@ def build_index():
     first_img["pedro"] = "assets/products/pedro-shampoo.jpg"
     brands = "".join(f'<a href="products.html#brand-{x["id"]}"><img src="{a}{first_img[x["id"]]}" alt="" width="720" height="720" loading="lazy"><b>{e(x["en"])}</b><span>{count_en(brand_count.get(x["id"],0))}</span></a>' for x in D["brands"])
     SL = [
-        ("assets/photos/cover.jpg", "center 40%", "h1", "Hair, skin and wellness care, made in Egypt", "Bellezza Pharma has supplied cosmetics and food supplements to pharmacies and beauty shops since 2015, from offices in Giza, Tanta and Sohag.", "products.html", "Shop all products"),
+        ("assets/photos/cover.jpg", "center 40%", "h1", "Bellezza Pharma: hair, skin and wellness care, made in Egypt", "Bellezza Pharma has supplied cosmetics and food supplements to pharmacies and beauty shops since 2015, from offices in Giza, Tanta and Sohag.", "products.html", "Shop all products"),
         ("assets/photos/hair.jpg", "center 35%", "h2", "Pedro hair care", "Caffeine hair serums and a Procapil shampoo that help control hair loss.", "products.html#brand-pedro", "See Pedro products"),
         ("assets/photos/skin.jpg", "center 40%", "h2", "Norgin sunscreen SPF 50+", "Broad spectrum UVA/UVB, moisturizing, water resistant and non-comedogenic. 50 g and 100 g.", "p/norgin-sunscreen.html", "See Norgin"),
         ("assets/photos/body.jpg", "center 40%", "h2", "Sevapure, 48h protection", "Anti-perspirant roll-ons and sprays with vitamin C. The roll-on comes in five scents.", "products.html#brand-sevapure", "See Sevapure"),

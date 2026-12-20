@@ -243,7 +243,7 @@ ORG_LD = '''<script type="application/ld+json">
   "@id": "https://bellezzapharma.github.io/#organization",
   "name": "Bellezza Pharma",
   "legalName": "شركة بليزا فارما لمستحضرات التجميل والمكملات الغذائية",
-  "alternateName": ["بليزا فارما", "شركة بليزا فارما لمستحضرات التجميل والمكملات الغذائية", "Bellezza Pharma Egypt", "بليزا فارما مصر"],
+  "alternateName": ["بليزا فارما", "بيليزا فارما", "بلليزا فارما", "BellezzaPharma", "شركة بليزا فارما لمستحضرات التجميل والمكملات الغذائية", "Bellezza Pharma Egypt", "بليزا فارما مصر"],
   "url": "https://bellezzapharma.github.io/",
   "logo": "https://bellezzapharma.github.io/assets/logo.png",
   "slogan": "Inspire Confidence",
@@ -276,7 +276,7 @@ ORG_LD = '''<script type="application/ld+json">
   "@context": "https://schema.org",
   "@type": "WebSite",
   "name": "Bellezza Pharma",
-  "alternateName": ["بليزا فارما", "Bellezza Pharma Egypt"],
+  "alternateName": ["بليزا فارما", "بيليزا فارما", "Bellezza Pharma Egypt"],
   "url": "https://bellezzapharma.github.io/",
   "publisher": {"@id": "https://bellezzapharma.github.io/#organization"}
 }
@@ -307,7 +307,7 @@ def build_index():
     first_img["pedro"] = "assets/products/pedro-shampoo.jpg"
     brands = "".join(f'<a href="products.html#brand-{x["id"]}"><img src="{first_img[x["id"]]}" alt="" width="720" height="720" loading="lazy"><b dir="ltr">{e(x["en"])}</b><span>{e(x["ar"])} · {count_ar(brand_count.get(x["id"],0))}</span></a>' for x in D["brands"])
     SL = [
-        ("assets/photos/cover.jpg", "center 40%", "h1", "عناية بالشعر والبشرة والصحة، صناعة مصرية", "من 2015 بنوفر مستحضرات التجميل والمكملات الغذائية للصيدليات ومحلات التجميل، من فروعنا في الجيزة وطنطا وسوهاج.", "products.html", "تسوق كل المنتجات"),
+        ("assets/photos/cover.jpg", "center 40%", "h1", "بليزا فارما، عناية بالشعر والبشرة والصحة صناعة مصرية", "بليزا فارما (Bellezza Pharma، وبتتكتب كمان بيليزا فارما) من 2015 بتوفر مستحضرات التجميل والمكملات الغذائية للصيدليات ومحلات التجميل، من فروعنا في الجيزة وطنطا وسوهاج.", "products.html", "تسوق كل المنتجات"),
         ("assets/photos/hair.jpg", "center 35%", "h2", "بيدرو للعناية بالشعر", "سيرم بالكافيين وشامبو بالبروكابيل، بيساعدوا على الحد من تساقط الشعر.", "products.html#brand-pedro", "شوف منتجات بيدرو"),
         ("assets/photos/skin.jpg", "center 40%", "h2", "واقي شمس نورجين SPF 50+", "حماية واسعة من UVA وUVB، مرطب ومقاوم للماء ولا يسد المسام. 50 جم و100 جم.", "p/norgin-sunscreen.html", "شوف نورجين"),
         ("assets/photos/body.jpg", "center 40%", "h2", "سيفابيور، حماية 48 ساعة", "رول أون وسبراي مضاد للتعرق بفيتامين سي، والرول أون بخمس روائح.", "products.html#brand-sevapure", "شوف سيفابيور"),
@@ -547,7 +547,8 @@ def build_product(p):
 
 def build_sitemap():
     urls = ["", "products.html"] + [f"p/{p['slug']}.html" for p in P] + ["en/", "en/products.html"] + [f"en/p/{p['slug']}.html" for p in P]
-    body = "".join(f"  <url><loc>{SITE}{u}</loc></url>\n" for u in urls)
+    today = __import__("datetime").date.today().isoformat()
+    body = "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{today}</lastmod></url>\n" for u in urls)
     open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8").write(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + body + "</urlset>\n")
 
