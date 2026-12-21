@@ -28,7 +28,6 @@ PAYMENT = '''<section id="payment">
     <div class="paygrid">
       <div class="pm">
         <h3>Vodafone Cash</h3>
-        <div class="prw"><div class="t"><div class="v">01000069431</div></div><button class="copy-btn" data-copy="01000069431">Copy</button></div>
         <div class="prw"><div class="t"><div class="v">01036315989</div></div><button class="copy-btn" data-copy="01036315989">Copy</button></div>
         <div class="prw"><div class="t"><div class="v">01022874520</div></div><button class="copy-btn" data-copy="01022874520">Copy</button></div>
         <p class="pnote">There is a 1% transfer fee. To pay EGP 1,000, transfer EGP 1,010.</p>
