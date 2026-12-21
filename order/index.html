@@ -128,7 +128,7 @@
       <label>اسم العميل *</label>
       <input id="customer" autocomplete="off" placeholder="اكتب أول حروف الاسم" oninput="suggest()" onfocus="suggest()">
       <div id="sugg" class="sugg hide"></div>
-      <label>رقم التليفون *</label>
+      <label>رقم التليفون (اختياري)</label>
       <input id="phone" inputmode="tel" maxlength="14" placeholder="01xxxxxxxxx">
       <label>المحافظة *</label>
       <select id="gov"></select>
@@ -311,7 +311,7 @@
     const q = $('customer').value.trim();
     const list = q ? CUSTOMERS.filter(c => c.name.includes(q) || c.phone.includes(q)).slice(0, 5) : [];
     $('sugg').classList.toggle('hide', !list.length);
-    $('sugg').innerHTML = list.map(c => `<button onclick="pickCustomer(${CUSTOMERS.indexOf(c)})">${esc(c.name)}<small>${esc(c.phone)}${c.location ? ' • 📍 موقعه متسجل' : ''}</small></button>`).join('');
+    $('sugg').innerHTML = list.map(c => `<button onclick="pickCustomer(${CUSTOMERS.indexOf(c)})">${esc(c.name)}<small>${esc(c.phone || [c.markaz, c.gov].filter(Boolean).join(' - '))}${c.location ? ' • 📍 موقعه متسجل' : ''}</small></button>`).join('');
   }
   function pickCustomer(i){
     const c = CUSTOMERS[i];
@@ -432,7 +432,7 @@
     if (orderDate < ymd(31)) return 'تاريخ الأوردر أقدم من شهر، كلّم الإدارة';
     if (!ctype) return 'اختار نوع العميل';
     if (!$('customer').value.trim()) return 'اكتب اسم العميل';
-    if (!/^01[0125]\d{8}$/.test(phone)) return 'رقم التليفون لازم 11 رقم ويبدأ بـ 010 / 011 / 012 / 015';
+    if (phone && !/^01[0125]\d{8}$/.test(phone)) return 'رقم التليفون ناقص أو غلط. لازم 11 رقم ويبدأ بـ 010 / 011 / 012 / 015، أو سيبه فاضي';
     if (!$('gov').value) return 'اختار المحافظة';
     if (!$('markaz').value.trim()) return 'اكتب المركز';
     const noQty = PRODUCTS.find(p => bonus[p.id] > 0 && !(qty[p.id] > 0));
@@ -457,7 +457,7 @@
       <div class="sline"><span>التاريخ</span><span>${dm(orderDate)}${orderDate === ymd(0) ? ' (النهارده)' : ''}</span></div>
       <div class="sline"><span>نوع العميل</span><span>${esc(ctype)}</span></div>
       <div class="sline"><span>العميل</span><span>${esc($('customer').value.trim())}</span></div>
-      <div class="sline"><span>التليفون</span><span>${esc($('phone').value.trim())}</span></div>
+      <div class="sline"><span>التليفون</span><span>${esc($('phone').value.trim()) || 'مش متسجل'}</span></div>
       <div class="sline"><span>العنوان</span><span>${esc(addr())}</span></div>
       <div class="sline"><span>الموقع</span><span>${loc ? '📍 متسجل' : 'مش متسجل'}</span></div>
       <hr style="border:0;border-top:1px solid var(--line)">${lines}<hr style="border:0;border-top:1px solid var(--line)">
@@ -505,7 +505,7 @@
   function waButtons(o){
     const msg = waText(o);
     return `<a class="btn wa" href="${esc(waLink(msg))}" target="_blank" rel="noopener">${WA_ICON}شير الأوردر على واتساب</a>
-        <a class="btn wa ghost" href="${esc(waLink(msg, o.phone))}" target="_blank" rel="noopener">${WA_ICON}ابعته للعميل (${esc(o.phone)})</a>`;
+        ${o.phone ? `<a class="btn wa ghost" href="${esc(waLink(msg, o.phone))}" target="_blank" rel="noopener">${WA_ICON}ابعته للعميل (${esc(o.phone)})</a>` : ''}`;
   }
   function waLink(text, phone){
     const to = phone ? '2' + phone : '';
@@ -525,9 +525,11 @@
       const ph = order.phone.replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\D/g, '');
       const was = editing, full = Object.assign({}, order, { id: r.id, edited: !!was, phone: ph, net: r.net, collected: r.collected, remaining: r.remaining, location: loc ? loc.link : '',
         items: PRODUCTS.filter(p => isSel(p.id)).map(p => ({ name: p.name, qty: qty[p.id] || 0, bonus: bonus[p.id] || 0, disc: disc[p.id] || 0, offer: !!offer[p.id] })) });
-      const old = CUSTOMERS.find(c => c.phone === ph);
-      CUSTOMERS = CUSTOMERS.filter(c => c.phone !== ph && !(was && was.code === r.code && c.phone === was.phone));
-      CUSTOMERS.unshift({ type: order.ctype, name: order.customer.trim(), phone: ph, location: loc ? loc.link : (old ? old.location : ''), gov: order.gov, markaz: order.markaz.trim(), village: order.village.trim() });
+      /* العميل بيتعرف بالكود (السيرفر بيرجّعه)، عشان ممكن يكون من غير رقم */
+      const mine = c => c.code === r.code || (ph && c.phone === ph);
+      const old = CUSTOMERS.find(mine);
+      CUSTOMERS = CUSTOMERS.filter(c => !mine(c));
+      CUSTOMERS.unshift({ code: r.code, type: order.ctype, name: order.customer.trim(), phone: ph || (old && !was ? old.phone : ''), location: loc ? loc.link : (old ? old.location : ''), gov: order.gov, markaz: order.markaz.trim(), village: order.village.trim() });
       $('sheet').innerHTML = `<div class="done saved"><div class="big">✅</div><h3>${was ? 'اتحفظ التعديل' : 'اتسجل الأوردر'}</h3>
         <div>رقم ${esc(r.id)} — الصافي ${money(r.net)} ج</div>${r.code ? `<div class="m" style="color:var(--mut);font-size:13px;margin-top:4px">كود العميل ${esc(r.code)}</div>` : ''}${r.duplicate ? '<div style="color:var(--mut);font-size:13px">الأوردر ده كان اتسجل قبل كده، متكررش</div>' : ''}</div>
         ${waButtons(full)}
