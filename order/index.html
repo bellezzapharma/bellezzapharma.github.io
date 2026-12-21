@@ -85,6 +85,12 @@
   .ord { display:flex; justify-content:space-between; gap:8px; padding:10px 0; border-bottom:1px solid var(--line); font-size:14px; }
   .ord:last-child { border-bottom:0; }
   .ord .m { color:var(--mut); font-size:12px; }
+  .ord { flex-wrap:wrap; }
+  .oact { flex-basis:100%; display:flex; gap:8px; }
+  .oact button { flex:1; border:1px solid var(--line); background:#fff; border-radius:10px; min-height:42px; font-size:14px; font-weight:600; font-family:inherit; color:var(--ink); }
+  .oact .w { color:#128C4B; border-color:var(--wa); }
+  .oact button:disabled { opacity:.5; }
+  .editbar { display:flex; align-items:center; justify-content:space-between; gap:10px; background:#FFF7E0; border:1px solid #F0D48A; border-radius:12px; padding:10px 14px; margin-bottom:12px; font-weight:600; }
   .pill { display:inline-block; font-size:11px; padding:2px 8px; border-radius:20px; background:#eee; margin-top:3px; }
   .modal { position:fixed; inset:0; background:rgba(0,0,0,.45); display:none; align-items:flex-end; justify-content:center; z-index:10; }
   .modal.on { display:flex; }
@@ -111,6 +117,7 @@
   <div id="loading" class="center">جاري التحميل…</div>
 
   <section id="pNew" class="hide">
+    <div class="editbar hide" id="editBar"><span id="editTxt"></span><button class="lnk" onclick="cancelEdit()">إلغاء التعديل</button></div>
     <div class="card">
       <div class="step"><i>1</i>العميل</div>
       <label>تاريخ الأوردر *</label>
@@ -208,6 +215,7 @@
   let PRODUCTS = [], PAYMENTS = [], CUSTOMERS = [];
   let qty = {}, bonus = {}, disc = {}, offer = {}, openId = null, onlySel = false, payment = '', loc = null, orderDate = '', dateIsOther = false;
   let busy = false, requestId = newReq();
+  let editing = null, livePrices = null; /* الأوردر اللي بيتعدّل، وقايمة الأسعار الحالية لحد ما التعديل يخلص */
 
   function newReq(){ return Date.now().toString(36) + Math.random().toString(36).slice(2, 10); }
   function n(v){ v = String(v == null ? '' : v).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[٫,]/g, '.'); const x = parseFloat(v); return isNaN(x) ? 0 : x; }
@@ -291,7 +299,7 @@
   }
   function setType(t){ ctype = t; renderType(); $('err').textContent = ''; }
   /* اسم العميل ومعاه نوعه، من غير تكرار لو المندوب كاتب النوع في الاسم (ص / صيدلية ...) */
-  function typedName(name){
+  function typedName(name, ctype){
     name = String(name || '').trim();
     if (!ctype) return name;
     const norm = x => x.replace(/ة/g, 'ه').replace(/ى/g, 'ي');
@@ -445,7 +453,7 @@
     const lines = PRODUCTS.filter(p => isSel(p.id)).map(p =>
       `<div class="sline"><span style="direction:ltr">${esc(p.name)}</span><span>${qty[p.id] || 0}${bonus[p.id] ? ' + ' + bonus[p.id] + ' بونص' : ''}${disc[p.id] ? ' • ' + discTxt(p.id) : ''}</span></div>`).join('');
     $('sheet').innerHTML = `
-      <h3 style="margin-top:0">راجع الأوردر</h3>
+      <h3 style="margin-top:0">${editing ? 'راجع التعديل — ' + esc(editing.id) : 'راجع الأوردر'}</h3>
       <div class="sline"><span>التاريخ</span><span>${dm(orderDate)}${orderDate === ymd(0) ? ' (النهارده)' : ''}</span></div>
       <div class="sline"><span>نوع العميل</span><span>${esc(ctype)}</span></div>
       <div class="sline"><span>العميل</span><span>${esc($('customer').value.trim())}</span></div>
@@ -459,12 +467,12 @@
       <div class="sline"><span>التحصيل</span><span>${esc(payment)}${payment === 'تحصيل جزئى' ? ' — ' + money(n($('collected').value)) : ''}</span></div>
       <div class="err" id="mErr"></div>
       <div style="display:flex;gap:10px;margin-top:12px">
-        <button class="btn ghost" style="flex:1" onclick="closeModal()">تعديل</button>
-        <button class="btn" style="flex:2" id="sendBtn" onclick="send()">تأكيد وتسجيل</button>
+        <button class="btn ghost" style="flex:1" onclick="closeModal()">رجوع</button>
+        <button class="btn" style="flex:2" id="sendBtn" onclick="send()">${editing ? 'حفظ التعديل' : 'تأكيد وتسجيل'}</button>
       </div>`;
     $('modal').classList.add('on');
   }
-  function closeModal(){ if (!busy) $('modal').classList.remove('on'); }
+  function closeModal(){ if (busy) return; if ($('sheet').querySelector('.done.saved')) { const e = editing; resetForm(); if (e) showTab('mine'); return; } $('modal').classList.remove('on'); }
 
   /* ---------- رسالة الواتساب ---------- */
   function addr(){
@@ -472,25 +480,32 @@
     const v = strip($('village').value.trim(), 'قري[ةه]'), m = strip($('markaz').value.trim(), 'مركز'), g = $('gov').value;
     return [v && 'قرية ' + v, m && 'مركز ' + m, g && 'محافظة ' + g].filter(Boolean).join(' - ');
   }
-  function waText(r, order){
+  /* o = الأوردر كامل (من الفورم أو من الشيت). التعديل بيبدأ برقم الأوردر عشان ما يتسلّمش مرتين */
+  function waText(o){
     const RL = '\u200f';
-    const clean = (x, w) => x.replace(new RegExp('^' + w + '\\s+'), '').trim();
-    const place = [typedName(order.customer), clean($('village').value.trim(), 'قري[ةه]'), clean($('markaz').value.trim(), 'مركز'), $('gov').value].filter(Boolean).join(' ');
-    const sel = PRODUCTS.filter(p => qty[p.id] > 0 || bonus[p.id] > 0);
-    const dl = sel.filter(p => disc[p.id] > 0);
-    const same = dl.length && dl.length === sel.length && dl.every(p => discTxt(p.id) === discTxt(dl[0].id));
+    const clean = (x, w) => String(x || '').trim().replace(new RegExp('^' + w + '\\s+'), '').trim();
+    const place = [typedName(o.customer, o.ctype), clean(o.village, 'قري[ةه]'), clean(o.markaz, 'مركز'), o.gov].filter(Boolean).join(' ');
+    const dt = x => (x.offer ? 'عرض خصم ' : 'خصم ') + x.disc + '%';
+    const sel = o.items, dl = sel.filter(x => x.disc > 0);
+    const same = dl.length && dl.length === sel.length && dl.every(x => dt(x) === dt(dl[0]));
     const mixed = dl.length && !same;
-    const L = [RL + place];
-    sel.forEach(p => L.push(RL + `(${qty[p.id] || 0}${bonus[p.id] ? '/' + bonus[p.id] : ''}) ${p.name}` + (mixed ? ' - ' + discTxt(p.id) : '')));
+    const L = o.edited ? [RL + `*تعديل أوردر رقم ${o.id}* (بدل اللي اتبعت قبل كده)`] : [];
+    L.push(RL + place);
+    sel.forEach(x => L.push(RL + `(${x.qty || 0}${x.bonus ? '/' + x.bonus : ''}) ${x.name}` + (mixed ? ' - ' + (x.disc > 0 ? dt(x) : 'بدون خصم') : '')));
     if (!dl.length) L.push(RL + 'بدون خصم');
-    else if (same) L.push(RL + discTxt(dl[0].id));
-    L.push(RL + `قيمة الأوردر: ${money(r.net)} ج`);
-    let pay = payment;
-    if (payment === 'تحصيل جزئى') pay += ` (المحصل ${money(r.collected)} ج - المتبقي ${money(r.remaining)} ج)`;
+    else if (same) L.push(RL + dt(dl[0]));
+    L.push(RL + `قيمة الأوردر: ${money(o.net)} ج`);
+    let pay = o.payment;
+    if (pay === 'تحصيل جزئى') pay += ` (المحصل ${money(o.collected)} ج - المتبقي ${money(o.remaining)} ج)`;
     L.push(RL + `طريقة التحصيل: ${pay}`);
-    if (order.notes && order.notes.trim()) L.push(RL + `ملاحظات: ${order.notes.trim()}`);
-    if (loc) L.push(RL + `اللوكيشن: ${loc.link}`);
+    if (o.notes && o.notes.trim()) L.push(RL + `ملاحظات: ${o.notes.trim()}`);
+    if (o.location) L.push(RL + `اللوكيشن: ${o.location}`);
     return L.join('\n');
+  }
+  function waButtons(o){
+    const msg = waText(o);
+    return `<a class="btn wa" href="${esc(waLink(msg))}" target="_blank" rel="noopener">${WA_ICON}شير الأوردر على واتساب</a>
+        <a class="btn wa ghost" href="${esc(waLink(msg, o.phone))}" target="_blank" rel="noopener">${WA_ICON}ابعته للعميل (${esc(o.phone)})</a>`;
   }
   function waLink(text, phone){
     const to = phone ? '2' + phone : '';
@@ -499,33 +514,92 @@
 
   function send(){
     if (busy) return; busy = true;
-    $('sendBtn').disabled = true; $('sendBtn').textContent = 'جاري التسجيل…';
+    $('sendBtn').disabled = true; $('sendBtn').textContent = editing ? 'جاري الحفظ…' : 'جاري التسجيل…';
     const order = {
       requestId, orderDate, ctype, customer: $('customer').value, phone: $('phone').value, gov: $('gov').value, markaz: $('markaz').value, village: $('village').value, payment, collected: $('collected').value, notes: $('notes').value,
       location: loc ? { link: loc.link, acc: loc.acc || '' } : null,
-      items: PRODUCTS.filter(p => isSel(p.id)).map(p => ({ id: p.id, qty: qty[p.id] || 0, bonus: bonus[p.id] || 0, discount: disc[p.id] || 0, offer: !!(offer[p.id] && disc[p.id] > 0) }))
+      items: PRODUCTS.filter(p => isSel(p.id)).map(p => ({ id: p.sid || p.id, qty: qty[p.id] || 0, bonus: bonus[p.id] || 0, discount: disc[p.id] || 0, offer: !!(offer[p.id] && disc[p.id] > 0) }))
     };
     google.script.run.withSuccessHandler(r => {
       busy = false;
       const ph = order.phone.replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\D/g, '');
-      const msg = waText(r, order);
+      const was = editing, full = Object.assign({}, order, { id: r.id, edited: !!was, phone: ph, net: r.net, collected: r.collected, remaining: r.remaining, location: loc ? loc.link : '',
+        items: PRODUCTS.filter(p => isSel(p.id)).map(p => ({ name: p.name, qty: qty[p.id] || 0, bonus: bonus[p.id] || 0, disc: disc[p.id] || 0, offer: !!offer[p.id] })) });
       const old = CUSTOMERS.find(c => c.phone === ph);
-      CUSTOMERS = CUSTOMERS.filter(c => c.phone !== ph);
+      CUSTOMERS = CUSTOMERS.filter(c => c.phone !== ph && !(was && was.code === r.code && c.phone === was.phone));
       CUSTOMERS.unshift({ type: order.ctype, name: order.customer.trim(), phone: ph, location: loc ? loc.link : (old ? old.location : ''), gov: order.gov, markaz: order.markaz.trim(), village: order.village.trim() });
-      $('sheet').innerHTML = `<div class="done"><div class="big">✅</div><h3>اتسجل الأوردر</h3>
+      $('sheet').innerHTML = `<div class="done saved"><div class="big">✅</div><h3>${was ? 'اتحفظ التعديل' : 'اتسجل الأوردر'}</h3>
         <div>رقم ${esc(r.id)} — الصافي ${money(r.net)} ج</div>${r.code ? `<div class="m" style="color:var(--mut);font-size:13px;margin-top:4px">كود العميل ${esc(r.code)}</div>` : ''}${r.duplicate ? '<div style="color:var(--mut);font-size:13px">الأوردر ده كان اتسجل قبل كده، متكررش</div>' : ''}</div>
-        <a class="btn wa" href="${esc(waLink(msg))}" target="_blank" rel="noopener">${WA_ICON}شير الأوردر على واتساب</a>
-        <a class="btn wa ghost" href="${esc(waLink(msg, ph))}" target="_blank" rel="noopener">${WA_ICON}ابعته للعميل (${esc(ph)})</a>
-        <button class="btn ghost" style="margin-top:10px;width:100%" onclick="resetForm()">أوردر جديد</button>`;
+        ${waButtons(full)}
+        <button class="btn ghost" style="margin-top:10px;width:100%" onclick="resetForm()${was ? ";showTab('mine')" : ''}">${was ? 'رجوع لأوردراتي' : 'أوردر جديد'}</button>`;
     }).withFailureHandler(err => {
       busy = false;
-      $('sendBtn').disabled = false; $('sendBtn').textContent = 'تأكيد وتسجيل';
+      $('sendBtn').disabled = false; $('sendBtn').textContent = editing ? 'حفظ التعديل' : 'تأكيد وتسجيل';
       if (err && err.pin) savePin('');
       $('mErr').textContent = err && err.pin ? 'الرقم السري اتغير. افتح اللينك تاني واكتب الرقم الجديد' : ((err && err.message) || 'النت فصل؟ جرّب تاني');
-    }).submitOrder(TOKEN, order);
+    })[editing ? 'updateOrder' : 'submitOrder'](...(editing ? [TOKEN, editing.id, order] : [TOKEN, order]));
+  }
+
+  /* ---------- تعديل أوردر من أوردراتي ---------- */
+  function openOrder(id, btn, done){
+    document.querySelectorAll('.oact button').forEach(b => b.disabled = true);
+    const txt = btn.textContent; btn.textContent = 'لحظة…';
+    const back = () => { document.querySelectorAll('.oact button').forEach(b => b.disabled = false); btn.textContent = txt; };
+    google.script.run.withSuccessHandler(o => { back(); done(o); }).withFailureHandler(e => {
+      back(); $('sheet').innerHTML = `<div class="center">${esc(e.message)}</div><button class="btn ghost" style="width:100%" onclick="closeModal()">تمام</button>`; $('modal').classList.add('on');
+    }).getOrder(TOKEN, id);
+  }
+  function shareOrder(id, edited, btn){
+    openOrder(id, btn, o => {
+      o.edited = edited;
+      $('sheet').innerHTML = `<div class="done"><h3 style="margin:0">${esc(o.customer)}</h3><div>رقم ${esc(o.id)} — الصافي ${money(o.net)} ج</div></div>${waButtons(o)}
+        <button class="btn ghost" style="margin-top:10px;width:100%" onclick="closeModal()">إغلاق</button>`;
+      $('modal').classList.add('on');
+    });
+  }
+  let pending = null;
+  function editOrder(id, btn){
+    openOrder(id, btn, o => {
+      const dirty = !editing && ($('customer').value.trim() || PRODUCTS.some(p => isSel(p.id)));
+      if (!dirty) return startEdit(o);
+      pending = o;
+      $('sheet').innerHTML = `<h3 style="margin-top:0">فيه أوردر جديد لسه ما اتسجلش</h3><div>لو كمّلت، البيانات اللي كتبتها في الأوردر الجديد هتتمسح.</div>
+        <div style="display:flex;gap:10px;margin-top:16px"><button class="btn ghost" style="flex:1" onclick="closeModal();showTab('new')">ارجع أسجله</button><button class="btn" style="flex:1" onclick="startEdit(pending)">كمّل التعديل</button></div>`;
+      $('modal').classList.add('on');
+    });
+  }
+  function startEdit(o){
+    resetForm();
+    editing = { id: o.id, code: o.code, phone: o.phone };
+    /* أصناف الأوردر بسعرها وقت التسجيل، حتى لو السعر اتغير أو الصنف وقف */
+    livePrices = PRODUCTS;
+    const old = {}; o.items.forEach(x => old[x.id] = x);
+    PRODUCTS = livePrices.map(p => old[p.id] ? Object.assign({}, p, { price: old[p.id].price }) : p);
+    o.items.forEach((x, i) => {
+      let id = x.id;
+      if (!livePrices.some(p => p.id === id)) { id = 'old' + i; PRODUCTS.push({ id, sid: x.id, name: x.name, price: x.price }); }
+      qty[id] = x.qty; if (x.bonus) bonus[id] = x.bonus; disc[id] = x.disc; if (x.offer) offer[id] = true;
+    });
+    $('customer').value = o.customer; $('phone').value = o.phone; $('gov').value = o.gov; $('markaz').value = o.markaz; $('village').value = o.village; $('notes').value = o.notes;
+    ctype = CTYPES.indexOf(o.ctype) >= 0 ? o.ctype : ''; payment = o.payment;
+    loc = o.location ? { link: o.location, acc: o.acc, saved: true } : null;
+    const std = [ymd(0), ymd(1), ymd(2)].indexOf(o.orderDate) >= 0;
+    if (!std) { $('dateOther').value = o.orderDate; $('dateOther').classList.remove('hide'); }
+    setDate(o.orderDate, !std); renderType(); renderPay(); showLoc(); setFilter(true); calc();
+    if (payment === 'تحصيل جزئى') { $('collected').value = o.collected; markColChip(); }
+    editMode(); showTab('new'); window.scrollTo(0, 0);
+  }
+  function cancelEdit(){ resetForm(); showTab('mine'); }
+  function editMode(){
+    $('editBar').classList.toggle('hide', !editing);
+    $('editTxt').textContent = editing ? '✏️ بتعدّل أوردر ' + editing.id : '';
+    $('tNew').textContent = editing ? 'تعديل الأوردر' : 'أوردر جديد';
+    $('reviewBtn').textContent = editing ? 'مراجعة التعديل' : 'مراجعة وتسجيل';
   }
 
   function resetForm(){
+    editing = null; pending = null; if (livePrices) { PRODUCTS = livePrices; livePrices = null; }
+    editMode();
     qty = {}; bonus = {}; disc = {}; offer = {}; openId = null; payment = ''; ctype = ''; loc = null; requestId = newReq();
     ['customer', 'phone', 'gov', 'markaz', 'village', 'collected', 'notes', 'search', 'mapLink'].forEach(id => $(id).value = '');
     $('linkBox').classList.add('hide'); $('dateOther').value = ''; setDate(ymd(0));
@@ -538,8 +612,9 @@
     const net = o.reduce((s, x) => s + x.net, 0), col = o.reduce((s, x) => s + x.collected, 0);
     $('mineStat').innerHTML = `<div>أوردرات<b>${o.length}</b></div><div>الصافي<b>${money(net)}</b></div><div>المحصل<b>${money(col)}</b></div>`;
     $('mineList').innerHTML = o.length ? o.map(x => `
-      <div class="ord"><div>${esc(x.customer)}<div class="m">${esc(x.id)} • ${esc(x.date)}</div><span class="pill">${esc(x.payment)}</span></div>
-      <div style="text-align:left"><b>${money(x.net)}</b>${x.remaining > 0 ? `<div class="m">متبقي ${money(x.remaining)}</div>` : ''}</div></div>`).join('')
+      <div class="ord"><div>${esc(x.customer)}<div class="m">${esc(x.id)} • ${esc(x.date)}</div><span class="pill">${esc(x.payment)}</span>${x.edited ? ' <span class="pill">اتعدّل</span>' : ''}</div>
+      <div style="text-align:left"><b>${money(x.net)}</b>${x.remaining > 0 ? `<div class="m">متبقي ${money(x.remaining)}</div>` : ''}</div>
+      <div class="oact"><button onclick="editOrder('${esc(x.id)}',this)">✏️ تعديل</button><button class="w" onclick="shareOrder('${esc(x.id)}',${!!x.edited},this)">واتساب</button></div></div>`).join('')
       : '<div class="center">لسه مفيش أوردرات الشهر ده</div>';
   }
 </script>
