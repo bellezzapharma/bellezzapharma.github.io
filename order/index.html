@@ -89,6 +89,9 @@
   .oact { flex-basis:100%; display:flex; gap:8px; }
   .oact button { flex:1; border:1px solid var(--line); background:#fff; border-radius:10px; min-height:42px; font-size:14px; font-weight:600; font-family:inherit; color:var(--ink); }
   .oact .w { color:#128C4B; border-color:var(--wa); }
+  .oact .x { color:var(--red); }
+  .ord.cx { opacity:.55; }
+  .ord.cx b { text-decoration:line-through; }
   .oact button:disabled { opacity:.5; }
   .editbar { display:flex; align-items:center; justify-content:space-between; gap:10px; background:#FFF7E0; border:1px solid #F0D48A; border-radius:12px; padding:10px 14px; margin-bottom:12px; font-weight:600; }
   .pill { display:inline-block; font-size:11px; padding:2px 8px; border-radius:20px; background:#eee; margin-top:3px; }
@@ -472,7 +475,7 @@
       </div>`;
     $('modal').classList.add('on');
   }
-  function closeModal(){ if (busy) return; if ($('sheet').querySelector('.done.saved')) { const e = editing; resetForm(); if (e) showTab('mine'); return; } $('modal').classList.remove('on'); }
+  function closeModal(){ if (busy) return; if ($('sheet').querySelector('.done.saved') && !$('sheet').querySelector('.big').textContent.includes('🚫')) { const e = editing; resetForm(); if (e) showTab('mine'); return; } $('modal').classList.remove('on'); }
 
   /* ---------- رسالة الواتساب ---------- */
   function addr(){
@@ -512,16 +515,25 @@
     return `https://wa.me/${to}?text=${encodeURIComponent(text)}`;
   }
 
-  function send(){
+  function send(force){
     if (busy) return; busy = true;
     $('sendBtn').disabled = true; $('sendBtn').textContent = editing ? 'جاري الحفظ…' : 'جاري التسجيل…';
     const order = {
-      requestId, orderDate, ctype, customer: $('customer').value, phone: $('phone').value, gov: $('gov').value, markaz: $('markaz').value, village: $('village').value, payment, collected: $('collected').value, notes: $('notes').value,
+      requestId, allowDup: !!force, orderDate, ctype, customer: $('customer').value, phone: $('phone').value, gov: $('gov').value, markaz: $('markaz').value, village: $('village').value, payment, collected: $('collected').value, notes: $('notes').value,
       location: loc ? { link: loc.link, acc: loc.acc || '' } : null,
       items: PRODUCTS.filter(p => isSel(p.id)).map(p => ({ id: p.sid || p.id, qty: qty[p.id] || 0, bonus: bonus[p.id] || 0, discount: disc[p.id] || 0, offer: !!(offer[p.id] && disc[p.id] > 0) }))
     };
     google.script.run.withSuccessHandler(r => {
       busy = false;
+      /* نفس العميل بنفس الأصناف اتسجل في نفس اليوم: المندوب يأكد الأول */
+      if (r.dupOf) {
+        const d = r.dupOf;
+        $('sheet').innerHTML = `<h3 style="margin-top:0">⚠️ الأوردر ده اتسجل قبل كده؟</h3>
+          <div style="line-height:1.7">فيه أوردر في نفس اليوم لنفس العميل بنفس الأصناف:<br><b>${esc(d.id)}</b> — ${esc(d.customer)}<br>سجّله ${esc(d.rep)}${d.time ? ' الساعة ' + esc(d.time) : ''}</div>
+          <div class="err" id="mErr"></div>
+          <div style="display:flex;gap:10px;margin-top:16px"><button class="btn ghost" style="flex:1" onclick="closeModal()">رجوع</button><button class="btn" style="flex:1" id="sendBtn" onclick="send(true)">سجّله برضه</button></div>`;
+        return;
+      }
       const ph = order.phone.replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\D/g, '');
       const was = editing, full = Object.assign({}, order, { id: r.id, edited: !!was, phone: ph, net: r.net, collected: r.collected, remaining: r.remaining, location: loc ? loc.link : '',
         items: PRODUCTS.filter(p => isSel(p.id)).map(p => ({ name: p.name, qty: qty[p.id] || 0, bonus: bonus[p.id] || 0, disc: disc[p.id] || 0, offer: !!offer[p.id] })) });
@@ -609,15 +621,46 @@
     setFilter(false); renderType(); renderPay(); showLoc(); calc(); window.scrollTo(0, 0);
   }
 
+  let MINE = [];
   function renderMine(d){
-    const o = d.orders || [];
-    const net = o.reduce((s, x) => s + x.net, 0), col = o.reduce((s, x) => s + x.collected, 0);
-    $('mineStat').innerHTML = `<div>أوردرات<b>${o.length}</b></div><div>الصافي<b>${money(net)}</b></div><div>المحصل<b>${money(col)}</b></div>`;
-    $('mineList').innerHTML = o.length ? o.map(x => `
-      <div class="ord"><div>${esc(x.customer)}<div class="m">${esc(x.id)} • ${esc(x.date)}</div><span class="pill">${esc(x.payment)}</span>${x.edited ? ' <span class="pill">اتعدّل</span>' : ''}</div>
-      <div style="text-align:left"><b>${money(x.net)}</b>${x.remaining > 0 ? `<div class="m">متبقي ${money(x.remaining)}</div>` : ''}</div>
-      <div class="oact"><button onclick="editOrder('${esc(x.id)}',this)">✏️ تعديل</button><button class="w" onclick="shareOrder('${esc(x.id)}',${!!x.edited},this)">واتساب</button></div></div>`).join('')
+    MINE = d.orders || [];
+    const live = MINE.filter(x => !x.cancelled);
+    const net = live.reduce((s, x) => s + x.net, 0), col = live.reduce((s, x) => s + x.collected, 0);
+    $('mineStat').innerHTML = `<div>أوردرات<b>${live.length}</b></div><div>الصافي<b>${money(net)}</b></div><div>المحصل<b>${money(col)}</b></div>`;
+    $('mineList').innerHTML = MINE.length ? MINE.map((x, i) => `
+      <div class="ord ${x.cancelled ? 'cx' : ''}"><div>${esc(x.customer)}<div class="m">${esc(x.id)} • ${esc(x.date)}</div>${x.cancelled ? '<span class="pill">ملغي</span>' : `<span class="pill">${esc(x.payment)}</span>${x.edited ? ' <span class="pill">اتعدّل</span>' : ''}`}</div>
+      <div style="text-align:left"><b>${money(x.net)}</b>${!x.cancelled && x.remaining > 0 ? `<div class="m">متبقي ${money(x.remaining)}</div>` : ''}</div>
+      ${x.cancelled ? '' : `<div class="oact"><button onclick="editOrder('${esc(x.id)}',this)">✏️ تعديل</button><button class="w" onclick="shareOrder('${esc(x.id)}',${!!x.edited},this)">واتساب</button><button class="x" onclick="askCancel(${i})">إلغاء</button></div>`}</div>`).join('')
       : '<div class="center">لسه مفيش أوردرات الشهر ده</div>';
+  }
+  /* ---------- إلغاء أوردر ---------- */
+  function askCancel(i){
+    const x = MINE[i];
+    $('sheet').innerHTML = `<h3 style="margin-top:0">إلغاء أوردر ${esc(x.id)}؟</h3>
+      <div>${esc(x.customer)} — الصافي ${money(x.net)} ج</div>
+      <div style="color:var(--mut);font-size:13px;margin-top:6px">الأوردر هيتمسح من الشيت ومش هينفع يرجع تاني.</div>
+      <label>سبب الإلغاء (اختياري)</label><textarea id="cxWhy" rows="2" placeholder="مثال: اتسجل مرتين / العميل رجع في كلامه"></textarea>
+      <div class="err" id="mErr"></div>
+      <div style="display:flex;gap:10px;margin-top:14px"><button class="btn ghost" style="flex:1" onclick="closeModal()">رجوع</button><button class="btn" style="flex:1" id="cxBtn" onclick="doCancel(${i})">إلغاء الأوردر</button></div>`;
+    $('modal').classList.add('on');
+  }
+  function doCancel(i){
+    if (busy) return;
+    const x = MINE[i], why = $('cxWhy').value.trim();
+    busy = true; $('cxBtn').disabled = true; $('cxBtn').textContent = 'لحظة…';
+    google.script.run.withSuccessHandler(() => {
+      busy = false;
+      if (editing && editing.id === x.id) resetForm();
+      const RL = '\u200f';
+      const msg = [`*إلغاء أوردر رقم ${x.id}*`, `العميل: ${x.customer}`, `قيمة الأوردر: ${money(x.net)} ج`].concat(why ? [`السبب: ${why}`] : []).map(l => RL + l).join('\n');
+      $('sheet').innerHTML = `<div class="done saved"><div class="big">🚫</div><h3>اتلغى الأوردر ${esc(x.id)}</h3><div style="color:var(--mut);font-size:13px">بلّغ الجروب عشان الأوردر ما يتسلّمش</div></div>
+        <a class="btn wa" href="${esc(waLink(msg))}" target="_blank" rel="noopener">${WA_ICON}بلّغ بالإلغاء على واتساب</a>
+        <button class="btn ghost" style="margin-top:10px;width:100%" onclick="closeModal();showTab('mine')">رجوع لأوردراتي</button>`;
+      showTab('mine'); $('bar').classList.add('hide');
+    }).withFailureHandler(e => {
+      busy = false; $('cxBtn').disabled = false; $('cxBtn').textContent = 'إلغاء الأوردر';
+      $('mErr').textContent = (e && e.message) || 'النت فصل؟ جرّب تاني';
+    }).cancelOrder(TOKEN, x.id, why);
   }
 </script>
 </body>
